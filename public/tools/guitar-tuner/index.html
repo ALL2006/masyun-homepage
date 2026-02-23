@@ -4,109 +4,859 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="基于 Web Audio API 的吉他调音器">
-    <meta name="theme-color" content="#2196F3">
+    <meta name="theme-color" content="#6366f1">
     <link rel="manifest" href="./manifest.json">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
-    <title>吉他调音器</title>
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg">
+    <title>吉他调音器 - 码上云开工</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-dark: #020617;
+            --bg-card: rgba(15, 23, 42, 0.8);
+            --bg-card-solid: #0f172a;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: rgba(51, 65, 85, 0.5);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #020617 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* 动态背景 */
+        .bg-animation {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-blob-1 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            top: -150px;
+            right: -150px;
+        }
+
+        .bg-blob-2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--secondary), #d946ef);
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* 返回链接 */
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 10px 16px;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+        }
+
+        /* 头部 */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), #d946ef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* 主调音面板 */
+        .tuner-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        /* 控制区 */
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(51, 65, 85, 0.5);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: rgba(51, 65, 85, 0.8);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .status-message {
+            flex: 1;
+            padding: 12px 20px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            color: var(--primary);
+            font-size: 0.9rem;
+            min-width: 200px;
+        }
+
+        .status-message.error {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .status-message.success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        /* 核心显示区 */
+        .tuner-display {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 700px) {
+            .tuner-display {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 左侧音符显示 */
+        .note-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .note-card {
+            background: var(--bg-card-solid);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .note-card.main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .note-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .note-name {
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .note-octave {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .info-card {
+            flex: 1;
+            background: var(--bg-card-solid);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .info-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* 右侧音高指示器 */
+        .pitch-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .pitch-indicator {
+            background: var(--bg-card-solid);
+            border-radius: 20px;
+            padding: 24px;
+            flex: 1;
+        }
+
+        .pitch-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .pitch-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .pitch-label.flat { color: var(--warning); }
+        .pitch-label.perfect { color: var(--success); }
+        .pitch-label.sharp { color: var(--danger); }
+
+        /* 圆形调音器 */
+        .circular-tuner {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+        }
+
+        .circular-bg {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 180deg,
+                var(--warning) 0deg,
+                var(--success) 90deg,
+                var(--success) 270deg,
+                var(--danger) 360deg
+            );
+            opacity: 0.3;
+        }
+
+        .circular-inner {
+            position: absolute;
+            inset: 20px;
+            border-radius: 50%;
+            background: var(--bg-card-solid);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cents-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .cents-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .needle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary));
+            transform-origin: left center;
+            transform: translateY(-50%) rotate(0deg);
+            transition: transform 0.15s ease-out;
+            border-radius: 2px;
+        }
+
+        /* 状态显示 */
+        .tune-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: rgba(51, 65, 85, 0.3);
+            color: var(--text-secondary);
+        }
+
+        .tune-status.flat {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .tune-status.sharp {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        .tune-status.perfect {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            animation: glow 1s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(16, 185, 129, 0.5); }
+        }
+
+        .status-icon {
+            font-size: 1.5rem;
+        }
+
+        /* 弦参考面板 */
+        .strings-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px;
+        }
+
+        .strings-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .strings-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .strings-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .string-card {
+            background: var(--bg-card-solid);
+            border-radius: 16px;
+            padding: 16px 12px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .string-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .string-card.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .string-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .string-note {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .string-freq {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .hint {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <!-- 左侧主调音区 -->
-        <div class="main-panel">
-            <header>
-                <h1>🎸 吉他调音器</h1>
-            </header>
-
-            <!-- 控制和状态 -->
-            <div class="control-section">
-                <div class="controls">
-                    <button id="startBtn" class="btn btn-primary">开始调音</button>
-                    <button id="stopBtn" class="btn btn-secondary" disabled>停止</button>
-                </div>
-                <div id="statusMessage" class="status-message">
-                    点击"开始调音"按钮并允许麦克风权限
-                </div>
-            </div>
-
-            <!-- 核心显示区 - 左右布局 -->
-            <div class="tuner-display-row">
-                <!-- 左侧：音符和频率 -->
-                <div class="tuner-left">
-                    <div class="note-display">
-                        <div class="note-label">音符</div>
-                        <div id="noteName" class="note-name">--</div>
-                    </div>
-                    <div class="string-display">
-                        <div class="string-label">弦号</div>
-                        <div id="stringNumber" class="string-number">--</div>
-                    </div>
-                    <div class="frequency-display">
-                        <div class="frequency-label">频率</div>
-                        <div id="frequency" class="frequency-value">-- Hz</div>
-                    </div>
-                </div>
-
-                <!-- 右侧：偏差指示器 -->
-                <div class="tuner-right">
-                    <div class="pitch-indicator">
-                        <div class="pitch-scale">
-                            <div class="pitch-marker pitch-flat">偏低</div>
-                            <div class="pitch-marker pitch-perfect">音准</div>
-                            <div class="pitch-marker pitch-sharp">偏高</div>
-                        </div>
-                        <div class="pitch-bar-container">
-                            <div id="pitchBar" class="pitch-bar"></div>
-                        </div>
-                        <div id="centsDisplay" class="cents-display">0 音分</div>
-                    </div>
-
-                    <!-- 音准状态 -->
-                    <div id="tuneStatus" class="tune-status neutral">
-                        <span class="status-icon">○</span>
-                        <span class="status-text">等待输入</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 右侧参考表 -->
-        <div class="side-panel">
-            <h3>标准调音</h3>
-            <div class="strings-list">
-                <div class="string-ref" data-string="6">
-                    <span class="string-name">6E</span>
-                    <span class="string-freq">82.4</span>
-                </div>
-                <div class="string-ref" data-string="5">
-                    <span class="string-name">5A</span>
-                    <span class="string-freq">110.0</span>
-                </div>
-                <div class="string-ref" data-string="4">
-                    <span class="string-name">4D</span>
-                    <span class="string-freq">146.8</span>
-                </div>
-                <div class="string-ref" data-string="3">
-                    <span class="string-name">3G</span>
-                    <span class="string-freq">196.0</span>
-                </div>
-                <div class="string-ref" data-string="2">
-                    <span class="string-name">2B</span>
-                    <span class="string-freq">246.9</span>
-                </div>
-                <div class="string-ref" data-string="1">
-                    <span class="string-name">1E</span>
-                    <span class="string-freq">329.6</span>
-                </div>
-            </div>
-            <div class="hint">当前弦会高亮显示</div>
-        </div>
+    <div class="bg-animation">
+        <div class="bg-blob bg-blob-1"></div>
+        <div class="bg-blob bg-blob-2"></div>
     </div>
 
-    <!-- 脚本加载 -->
+    <a href="/" class="back-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        返回首页
+    </a>
+
+    <div class="container">
+        <header class="header">
+            <h1>🎸 吉他调音器</h1>
+            <p>基于 Web Audio API 的实时调音工具</p>
+        </header>
+
+        <div class="tuner-panel">
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                    </svg>
+                    开始调音
+                </button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/>
+                    </svg>
+                    停止
+                </button>
+                <div id="statusMessage" class="status-message">
+                    点击"开始调音"并允许麦克风权限
+                </div>
+            </div>
+
+            <div class="tuner-display">
+                <div class="note-section">
+                    <div class="note-card main">
+                        <div class="note-label">检测到的音符</div>
+                        <div id="noteName" class="note-name">--</div>
+                        <div id="octave" class="note-octave"></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-card">
+                            <div id="stringNumber" class="info-value">--</div>
+                            <div class="info-label">弦号</div>
+                        </div>
+                        <div class="info-card">
+                            <div id="frequency" class="info-value">-- Hz</div>
+                            <div class="info-label">频率</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pitch-section">
+                    <div class="pitch-indicator">
+                        <div class="pitch-header">
+                            <span class="pitch-label flat">偏低 ↙</span>
+                            <span class="pitch-label perfect">音准 ✓</span>
+                            <span class="pitch-label sharp">偏高 ↗</span>
+                        </div>
+                        <div class="circular-tuner">
+                            <div class="circular-bg"></div>
+                            <div class="needle" id="needle"></div>
+                            <div class="circular-inner">
+                                <div id="centsValue" class="cents-value">0</div>
+                                <div class="cents-label">音分</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tuneStatus" class="tune-status">
+                        <span class="status-icon">○</span>
+                        <span class="status-text">等待输入...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="strings-panel">
+            <div class="strings-title">
+                <span>📋</span>
+                标准调音参考 (EADGBE)
+            </div>
+            <div class="strings-list strings-grid">
+                <div class="string-card" data-string="6">
+                    <div class="string-number">6</div>
+                    <div class="string-note">E2</div>
+                    <div class="string-freq">82.4 Hz</div>
+                </div>
+                <div class="string-card" data-string="5">
+                    <div class="string-number">5</div>
+                    <div class="string-note">A2</div>
+                    <div class="string-freq">110.0 Hz</div>
+                </div>
+                <div class="string-card" data-string="4">
+                    <div class="string-number">4</div>
+                    <div class="string-note">D3</div>
+                    <div class="string-freq">146.8 Hz</div>
+                </div>
+                <div class="string-card" data-string="3">
+                    <div class="string-number">3</div>
+                    <div class="string-note">G3</div>
+                    <div class="string-freq">196.0 Hz</div>
+                </div>
+                <div class="string-card" data-string="2">
+                    <div class="string-number">2</div>
+                    <div class="string-note">B3</div>
+                    <div class="string-freq">246.9 Hz</div>
+                </div>
+                <div class="string-card" data-string="1">
+                    <div class="string-number">1</div>
+                    <div class="string-note">E4</div>
+                    <div class="string-freq">329.6 Hz</div>
+                </div>
+            </div>
+            <div class="hint">当前检测到的弦会高亮显示</div>
+        </div>
+
+        <footer class="footer">
+            <a href="/">码上云开工</a> · Built with Web Audio API
+        </footer>
+    </div>
+
     <script src="./js/pitch-detect.js"></script>
-    <script src="./js/tuner.js"></script>
-    <script src="./js/audio.js"></script>
-    <script src="./js/ui.js"></script>
+    <script>
+        // 简化的调音器逻辑
+        const noteStrings = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+        const guitarStrings = [
+            { note: 'E', octave: 2, freq: 82.41, string: 6 },
+            { note: 'A', octave: 2, freq: 110.00, string: 5 },
+            { note: 'D', octave: 3, freq: 146.83, string: 4 },
+            { note: 'G', octave: 3, freq: 196.00, string: 3 },
+            { note: 'B', octave: 3, freq: 246.94, string: 2 },
+            { note: 'E', octave: 4, freq: 329.63, string: 1 }
+        ];
+
+        let audioContext = null;
+        let analyser = null;
+        let mediaStream = null;
+        let isRunning = false;
+        let animationId = null;
+
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const statusMessage = document.getElementById('statusMessage');
+        const noteName = document.getElementById('noteName');
+        const octave = document.getElementById('octave');
+        const stringNumber = document.getElementById('stringNumber');
+        const frequency = document.getElementById('frequency');
+        const centsValue = document.getElementById('centsValue');
+        const needle = document.getElementById('needle');
+        const tuneStatus = document.getElementById('tuneStatus');
+        const stringCards = document.querySelectorAll('.string-card');
+
+        function noteFromPitch(frequency) {
+            const noteNum = 12 * (Math.log(frequency / 440) / Math.log(2));
+            return Math.round(noteNum) + 69;
+        }
+
+        function frequencyFromNoteNumber(note) {
+            return 440 * Math.pow(2, (note - 69) / 12);
+        }
+
+        function centsOffFromPitch(frequency, note) {
+            return Math.floor(1200 * Math.log(frequency / frequencyFromNoteNumber(note)) / Math.log(2));
+        }
+
+        function findClosestString(freq) {
+            let closest = null;
+            let minDiff = Infinity;
+            for (const s of guitarStrings) {
+                const diff = Math.abs(freq - s.freq);
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closest = s;
+                }
+            }
+            return closest;
+        }
+
+        function autoCorrelate(buf, sampleRate) {
+            const SIZE = buf.length;
+            const MAX_SAMPLES = Math.floor(SIZE / 2);
+            let bestOffset = -1;
+            let bestCorrelation = 0;
+            let rms = 0;
+            let foundGoodCorrelation = false;
+            const correlations = new Array(MAX_SAMPLES);
+
+            for (let i = 0; i < SIZE; i++) {
+                const val = buf[i];
+                rms += val * val;
+            }
+            rms = Math.sqrt(rms / SIZE);
+
+            if (rms < 0.01) return -1;
+
+            let lastCorrelation = 1;
+            for (let offset = 0; offset < MAX_SAMPLES; offset++) {
+                let correlation = 0;
+
+                for (let i = 0; i < MAX_SAMPLES; i++) {
+                    correlation += Math.abs((buf[i]) - (buf[i + offset]));
+                }
+                correlation = 1 - (correlation / MAX_SAMPLES);
+                correlations[offset] = correlation;
+
+                if ((correlation > 0.9) && (correlation > lastCorrelation)) {
+                    foundGoodCorrelation = true;
+                    if (correlation > bestCorrelation) {
+                        bestCorrelation = correlation;
+                        bestOffset = offset;
+                    }
+                } else if (foundGoodCorrelation) {
+                    const shift = (correlations[bestOffset + 1] - correlations[bestOffset - 1]) / correlations[bestOffset];
+                    return sampleRate / (bestOffset + (8 * shift));
+                }
+                lastCorrelation = correlation;
+            }
+
+            if (bestCorrelation > 0.01) {
+                return sampleRate / bestOffset;
+            }
+            return -1;
+        }
+
+        function updateUI(note, freq, cents, closestString) {
+            noteName.textContent = noteStrings[note % 12];
+            octave.textContent = Math.floor(note / 12) - 1;
+            frequency.textContent = freq.toFixed(1) + ' Hz';
+
+            if (closestString) {
+                stringNumber.textContent = closestString.string + '弦';
+
+                stringCards.forEach(card => {
+                    card.classList.toggle('active', card.dataset.string == closestString.string);
+                });
+            }
+
+            centsValue.textContent = cents > 0 ? '+' + cents : cents;
+
+            const angle = Math.max(-45, Math.min(45, cents * 0.9));
+            needle.style.transform = `translateY(-50%) rotate(${angle}deg)`;
+
+            tuneStatus.classList.remove('flat', 'sharp', 'perfect');
+            if (Math.abs(cents) < 5) {
+                tuneStatus.classList.add('perfect');
+                tuneStatus.innerHTML = '<span class="status-icon">✓</span><span class="status-text">完美音准!</span>';
+                needle.style.background = 'linear-gradient(90deg, transparent, #10b981)';
+            } else if (cents < 0) {
+                tuneStatus.classList.add('flat');
+                tuneStatus.innerHTML = '<span class="status-icon">↙</span><span class="status-text">偏低 - 请调高</span>';
+                needle.style.background = 'linear-gradient(90deg, transparent, #f59e0b)';
+            } else {
+                tuneStatus.classList.add('sharp');
+                tuneStatus.innerHTML = '<span class="status-icon">↗</span><span class="status-text">偏高 - 请调低</span>';
+                needle.style.background = 'linear-gradient(90deg, transparent, #ef4444)';
+            }
+        }
+
+        function analyze() {
+            if (!isRunning) return;
+
+            const buffer = new Float32Array(analyser.fftSize);
+            analyser.getFloatTimeDomainData(buffer);
+
+            const freq = autoCorrelate(buffer, audioContext.sampleRate);
+
+            if (freq !== -1 && freq > 60 && freq < 400) {
+                const note = noteFromPitch(freq);
+                const cents = centsOffFromPitch(freq, note);
+                const closestString = findClosestString(freq);
+                updateUI(note, freq, cents, closestString);
+            }
+
+            animationId = requestAnimationFrame(analyze);
+        }
+
+        async function start() {
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+                const source = audioContext.createMediaStreamSource(mediaStream);
+                analyser = audioContext.createAnalyser();
+                analyser.fftSize = 2048;
+                source.connect(analyser);
+
+                isRunning = true;
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+                statusMessage.textContent = '正在监听...请弹奏琴弦';
+                statusMessage.classList.remove('error');
+                statusMessage.classList.add('success');
+
+                analyze();
+            } catch (err) {
+                statusMessage.textContent = '无法访问麦克风: ' + err.message;
+                statusMessage.classList.add('error');
+            }
+        }
+
+        function stop() {
+            isRunning = false;
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+            }
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+            }
+            if (audioContext) {
+                audioContext.close();
+            }
+
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            statusMessage.textContent = '已停止调音';
+            statusMessage.classList.remove('success');
+
+            noteName.textContent = '--';
+            octave.textContent = '';
+            stringNumber.textContent = '--';
+            frequency.textContent = '-- Hz';
+            centsValue.textContent = '0';
+            needle.style.transform = 'translateY(-50%) rotate(0deg)';
+            tuneStatus.classList.remove('flat', 'sharp', 'perfect');
+            tuneStatus.innerHTML = '<span class="status-icon">○</span><span class="status-text">等待输入...</span>';
+            stringCards.forEach(card => card.classList.remove('active'));
+        }
+
+        startBtn.addEventListener('click', start);
+        stopBtn.addEventListener('click', stop);
+    </script>
 </body>
 </html>
