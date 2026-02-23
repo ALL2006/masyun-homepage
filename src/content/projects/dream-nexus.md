@@ -7,7 +7,6 @@ tags: ["Next.js 14", "React 18", "Three.js", "FastAPI", "Supabase", "DeepSeek"]
 highlights: ["五阶段对话引导", "3D梦境可视化", "Vercel部署", "真实用户使用"]
 heroImage: "/projects/dream-nexus.jpg"
 demo: "https://dreamnexus-4i305tcc9-hbjs-projects-c6bd175f.vercel.app/"
-github: null
 techStack:
   - category: "前端"
     techs: ["Next.js 14", "React 18", "TypeScript"]
