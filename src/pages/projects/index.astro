@@ -1,12 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
 
-// 从Content Collections获取项目
-const projectsCollection = await getCollection('projects');
-
-// 静态项目数据（用于没有Markdown内容的额外项目）
-const staticProjects = [
+// 全部项目数据（静态）
+const allProjects = [
+  {
+    id: 'shanxi-tourism',
+    name: '山西文旅智慧助手',
+    description: '第五届梧桐杯智能体大赛山西省一等奖作品。基于运营商位置信令数据的智慧文旅AI智能体系统，实现三端应用架构，支持3D可视化、数据大屏与智能问答。',
+    tags: ['React 19', 'Three.js', 'FastAPI', 'RAG', '知识图谱'],
+    status: '省一等奖',
+    statusColor: 'warning' as const,
+    highlights: ['山西省一等奖', '3D地图可视化', '三端应用架构'],
+    link: '/projects/shanxi-tourism',
+    demo: null,
+    github: 'https://github.com/haobinjun/shanxi-travel-agent'
+  },
   {
     id: 'tourism-finance',
     name: '文旅财经智能体',
@@ -16,6 +24,30 @@ const staticProjects = [
     statusColor: 'info' as const,
     highlights: ['8家上市公司数据', '智能问数系统', '股票行情分析'],
     link: '/projects/tourism-finance',
+    demo: null,
+    github: null
+  },
+  {
+    id: 'dream-nexus',
+    name: '梦境解析平台',
+    description: '五阶段引导式梦境深度分析应用，融合心理学理论与AI对话技术。采用 Next.js + Three.js 构建3D可视化梦境世界，已部署上线。',
+    tags: ['Next.js 14', 'React 18', 'Three.js', 'FastAPI', 'Supabase'],
+    status: '已上线',
+    statusColor: 'success' as const,
+    highlights: ['五阶段对话引导', '3D梦境可视化', 'Vercel部署'],
+    link: '/projects/dream-nexus',
+    demo: 'https://dreamnexus-4i305tcc9-hbjs-projects-c6bd175f.vercel.app/',
+    github: null
+  },
+  {
+    id: 'pai-smart',
+    name: '派聪明 (PaiSmart)',
+    description: '企业级多租户RAG知识管理系统。支持文档上传智能解析、文本分块、向量化存储、混合检索、重排序和LLM生成。',
+    tags: ['Spring Boot 3', 'Vue 3', 'Elasticsearch', 'Redis', 'Kafka'],
+    status: '开发中',
+    statusColor: 'info' as const,
+    highlights: ['多租户SaaS架构', '完整RAG Pipeline', '企业级设计'],
+    link: '/projects/pai-smart',
     demo: null,
     github: null
   },
@@ -57,22 +89,6 @@ const staticProjects = [
   }
 ];
 
-// 合并项目数据
-const contentProjects = projectsCollection.map((p) => ({
-  id: p.slug,
-  name: p.data.title,
-  description: p.data.description,
-  tags: p.data.tags,
-  status: p.data.status,
-  statusColor: p.data.statusColor,
-  highlights: p.data.highlights,
-  link: `/projects/${p.slug}`,
-  demo: p.data.demo,
-  github: p.data.github
-}));
-
-const allProjects = [...contentProjects, ...staticProjects];
-
 const statusColors = {
   success: 'bg-accent-success/20 text-accent-success',
   warning: 'bg-accent-warning/20 text-accent-warning',
@@ -86,7 +102,7 @@ const statusColors = {
     <!-- 页面标题 -->
     <div class="mb-12">
       <h1 class="text-4xl font-bold text-dark-100 mb-4">项目展示</h1>
-      <p class="text-dark-400 text-lg">7个实战项目，涵盖 AI/RAG、全栈开发、移动端等多个领域</p>
+      <p class="text-dark-400 text-lg">9个实战项目，涵盖 AI/RAG、全栈开发、移动端等多个领域</p>
     </div>
 
     <!-- 项目筛选 -->
