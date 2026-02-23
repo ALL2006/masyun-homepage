@@ -54,7 +54,7 @@ const siteTitle = title === '码上云开工' ? title : `${title} | 码上云开
 
     <title>{siteTitle}</title>
 
-    <!-- 百度统计 - 请替换为您自己的统计ID -->
+    <!-- 百度统计 -->
     <script is:inline>
     var _hmt = _hmt || [];
     (function() {
@@ -65,12 +65,12 @@ const siteTitle = title === '码上云开工' ? title : `${title} | 码上云开
     })();
     </script>
   </head>
-  <body class="min-h-screen bg-dark-950">
-    <!-- 背景装饰 -->
-    <div class="fixed inset-0 -z-10 overflow-hidden">
-      <div class="absolute -top-40 -right-40 w-80 h-80 bg-accent-primary/10 rounded-full blur-3xl"></div>
-      <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-accent-secondary/10 rounded-full blur-3xl"></div>
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent-info/5 rounded-full blur-3xl"></div>
+  <body class="min-h-screen">
+    <!-- 动态背景 -->
+    <div class="animated-bg">
+      <div class="bg-blob bg-blob-1"></div>
+      <div class="bg-blob bg-blob-2"></div>
+      <div class="bg-blob bg-blob-3"></div>
     </div>
 
     <!-- 导航栏 -->
@@ -78,7 +78,7 @@ const siteTitle = title === '码上云开工' ? title : `${title} | 码上云开
       <nav class="container mx-auto px-6 py-4">
         <div class="flex items-center justify-between">
           <a href="/" class="flex items-center gap-2 group">
-            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent-primary to-accent-secondary flex items-center justify-center text-white font-bold text-lg">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent-primary to-accent-secondary flex items-center justify-center text-white font-bold text-lg transition-transform duration-300 group-hover:scale-110">
               M
             </div>
             <span class="text-lg font-semibold text-dark-100 group-hover:text-accent-primary transition-colors">
@@ -91,16 +91,22 @@ const siteTitle = title === '码上云开工' ? title : `${title} | 码上云开
             <a href="/projects" class="text-dark-300 hover:text-accent-primary transition-colors">项目</a>
             <a href="/blog" class="text-dark-300 hover:text-accent-primary transition-colors">博客</a>
             <a href="/about" class="text-dark-300 hover:text-accent-primary transition-colors">关于我</a>
-            <a href="/search" class="text-dark-300 hover:text-accent-primary transition-colors flex items-center gap-1">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              搜索
-            </a>
           </div>
 
-          <div class="flex items-center gap-4">
-            <!-- 主题切换按钮 -->
+          <div class="flex items-center gap-3">
+            <!-- GitHub -->
+            <a href="https://github.com/ALL2006" target="_blank" rel="noopener" class="text-dark-400 hover:text-dark-100 transition-all duration-300 hover:scale-110" title="GitHub">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            <!-- Gitee -->
+            <a href="https://gitee.com/haobinjun" target="_blank" rel="noopener" class="text-dark-400 hover:text-orange-400 transition-all duration-300 hover:scale-110" title="Gitee">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.984 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.016 0zm6.09 5.333c.328 0 .593.266.592.593v1.482a.594.594 0 0 1-.593.592H9.777c-.982 0-1.778.796-1.778 1.778v5.63c0 .327.266.592.593.592h5.63c.327 0 .593-.265.593-.593v-1.481a.593.593 0 0 0-.593-.593h-3.556a.593.593 0 0 1-.593-.593V9.778c0-.327.266-.593.593-.593h5.333c.327 0 .593.266.593.593v6.815a2.37 2.37 0 0 1-2.37 2.37H6.518a.593.593 0 0 1-.593-.593V9.778a4.444 4.444 0 0 1 4.444-4.445h7.705z"/>
+              </svg>
+            </a>
+            <!-- 主题切换 -->
             <button id="theme-toggle" class="text-dark-400 hover:text-dark-100 transition-colors p-2 rounded-lg hover:bg-dark-800" aria-label="切换主题">
               <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -109,11 +115,6 @@ const siteTitle = title === '码上云开工' ? title : `${title} | 码上云开
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
               </svg>
             </button>
-            <a href="https://github.com/haobinjun" target="_blank" rel="noopener" class="text-dark-400 hover:text-dark-100 transition-colors">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-              </svg>
-            </a>
             <a href="/resume" class="btn-primary text-sm py-2 px-4">
               简历
             </a>
@@ -134,19 +135,27 @@ const siteTitle = title === '码上云开工' ? title : `${title} | 码上云开
             <a href="/projects" class="text-dark-300 hover:text-accent-primary transition-colors">项目</a>
             <a href="/blog" class="text-dark-300 hover:text-accent-primary transition-colors">博客</a>
             <a href="/about" class="text-dark-300 hover:text-accent-primary transition-colors">关于我</a>
-            <a href="/search" class="text-dark-300 hover:text-accent-primary transition-colors flex items-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              搜索
-            </a>
+            <div class="flex gap-4 pt-2 border-t border-dark-700">
+              <a href="https://github.com/ALL2006" target="_blank" rel="noopener" class="text-dark-400 hover:text-dark-100 transition-colors flex items-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                GitHub
+              </a>
+              <a href="https://gitee.com/haobinjun" target="_blank" rel="noopener" class="text-dark-400 hover:text-orange-400 transition-colors flex items-center gap-2">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M11.984 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.016 0zm6.09 5.333c.328 0 .593.266.592.593v1.482a.594.594 0 0 1-.593.592H9.777c-.982 0-1.778.796-1.778 1.778v5.63c0 .327.266.592.593.592h5.63c.327 0 .593-.265.593-.593v-1.481a.593.593 0 0 0-.593-.593h-3.556a.593.593 0 0 1-.593-.593V9.778c0-.327.266-.593.593-.593h5.333c.327 0 .593.266.593.593v6.815a2.37 2.37 0 0 1-2.37 2.37H6.518a.593.593 0 0 1-.593-.593V9.778a4.444 4.444 0 0 1 4.444-4.445h7.705z"/>
+                </svg>
+                Gitee
+              </a>
+            </div>
           </div>
         </div>
       </nav>
     </header>
 
-    <!-- 主内容区 -->
-    <main class="pt-20">
+    <!-- 主内容区 - 带页面加载动画 -->
+    <main class="pt-20 page-load-animation">
       <slot />
     </main>
 
@@ -167,6 +176,19 @@ const siteTitle = title === '码上云开工' ? title : `${title} | 码上云开
               <br />
               专注于 RAG、Agent、企业级应用开发
             </p>
+            <!-- 社交链接 -->
+            <div class="flex gap-4 mt-4">
+              <a href="https://github.com/ALL2006" target="_blank" rel="noopener" class="text-dark-400 hover:text-dark-100 transition-all duration-300 hover:scale-110" title="GitHub">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+              </a>
+              <a href="https://gitee.com/haobinjun" target="_blank" rel="noopener" class="text-dark-400 hover:text-orange-400 transition-all duration-300 hover:scale-110" title="Gitee">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M11.984 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.016 0zm6.09 5.333c.328 0 .593.266.592.593v1.482a.594.594 0 0 1-.593.592H9.777c-.982 0-1.778.796-1.778 1.778v5.63c0 .327.266.592.593.592h5.63c.327 0 .593-.265.593-.593v-1.481a.593.593 0 0 0-.593-.593h-3.556a.593.593 0 0 1-.593-.593V9.778c0-.327.266-.593.593-.593h5.333c.327 0 .593.266.593.593v6.815a2.37 2.37 0 0 1-2.37 2.37H6.518a.593.593 0 0 1-.593-.593V9.778a4.444 4.444 0 0 1 4.444-4.445h7.705z"/>
+                </svg>
+              </a>
+            </div>
           </div>
 
           <!-- 快速链接 -->
@@ -187,13 +209,6 @@ const siteTitle = title === '码上云开工' ? title : `${title} | 码上云开
               <li class="text-dark-400 text-sm">3123391178@qq.com</li>
               <li class="text-dark-400 text-sm">山西农业大学</li>
             </ul>
-            <div class="flex gap-4 mt-4">
-              <a href="https://github.com/haobinjun" target="_blank" rel="noopener" class="text-dark-400 hover:text-dark-100 transition-colors">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
           </div>
         </div>
 
