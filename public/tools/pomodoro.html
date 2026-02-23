@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟 - 码上云开工</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #e2e8f0;
+    }
+    .container {
+      text-align: center;
+      padding: 2rem;
+    }
+    .back-link {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      color: #94a3b8;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s;
+    }
+    .back-link:hover { color: #6366f1; }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #d946ef);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      color: #94a3b8;
+      margin-bottom: 2rem;
+    }
+    .timer-display {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      box-shadow: 20px 20px 60px #0a0f1a, -20px -20px 60px #1a2744;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem;
+      position: relative;
+    }
+    .timer-display::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: #6366f1;
+      border-right-color: #8b5cf6;
+      animation: spin 2s linear infinite;
+    }
+    .timer-display.paused::before {
+      animation-play-state: paused;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .time {
+      font-size: 4rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 2px;
+    }
+    .session-type {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .controls {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+    }
+    .btn-secondary {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+    }
+    .btn-secondary:hover {
+      background: #334155;
+      color: #e2e8f0;
+    }
+    .modes {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .mode-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #1e293b;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+    }
+    .mode-btn:hover:not(.active) {
+      background: #334155;
+    }
+    .stats {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: rgba(30, 41, 59, 0.5);
+      border-radius: 12px;
+    }
+    .stats span {
+      color: #94a3b8;
+    }
+    .stats strong {
+      color: #6366f1;
+    }
+  </style>
+</head>
+<body>
+  <a href="/" class="back-link">
+    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+    </svg>
+    返回首页
+  </a>
+
+  <div class="container">
+    <h1>番茄钟</h1>
+    <p class="subtitle">专注时间管理工具</p>
+
+    <div class="timer-display" id="timerDisplay">
+      <div class="time" id="time">25:00</div>
+      <div class="session-type" id="sessionType">工作时间</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="startBtn" onclick="toggleTimer()">开始</button>
+      <button class="btn btn-secondary" onclick="resetTimer()">重置</button>
+    </div>
+
+    <div class="modes">
+      <button class="mode-btn active" data-time="25" onclick="setMode(25, '工作时间')">工作 25分钟</button>
+      <button class="mode-btn" data-time="5" onclick="setMode(5, '短休息')">短休息 5分钟</button>
+      <button class="mode-btn" data-time="15" onclick="setMode(15, '长休息')">长休息 15分钟</button>
+    </div>
+
+    <div class="stats">
+      <span>已完成: <strong id="completedCount">0</strong> 个番茄</span>
+    </div>
+  </div>
+
+  <script>
+    let timeLeft = 25 * 60;
+    let isRunning = false;
+    let interval = null;
+    let completedCount = 0;
+    let currentSession = '工作时间';
+
+    function updateDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      document.getElementById('time').textContent =
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      document.getElementById('sessionType').textContent = currentSession;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('startBtn');
+      const display = document.getElementById('timerDisplay');
+
+      if (isRunning) {
+        clearInterval(interval);
+        btn.textContent = '继续';
+        display.classList.add('paused');
+      } else {
+        interval = setInterval(() => {
+          if (timeLeft > 0) {
+            timeLeft--;
+            updateDisplay();
+          } else {
+            clearInterval(interval);
+            isRunning = false;
+            btn.textContent = '开始';
+            if (currentSession === '工作时间') {
+              completedCount++;
+              document.getElementById('completedCount').textContent = completedCount;
+              alert('番茄完成！休息一下吧~');
+            } else {
+              alert('休息结束，继续加油！');
+            }
+            setMode(25, '工作时间');
+          }
+        }, 1000);
+        btn.textContent = '暂停';
+        display.classList.remove('paused');
+      }
+      isRunning = !isRunning;
+    }
+
+    function resetTimer() {
+      clearInterval(interval);
+      isRunning = false;
+      document.getElementById('startBtn').textContent = '开始';
+      document.getElementById('timerDisplay').classList.add('paused');
+      setMode(25, '工作时间');
+    }
+
+    function setMode(minutes, session) {
+      clearInterval(interval);
+      isRunning = false;
+      document.getElementById('startBtn').textContent = '开始';
+      timeLeft = minutes * 60;
+      currentSession = session;
+      updateDisplay();
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.time) === minutes);
+      });
+    }
+
+    updateDisplay();
+  </script>
+</body>
+</html>

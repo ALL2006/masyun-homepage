@@ -1,0 +1,412 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2196F3;
+    --primary-dark: #1976D2;
+    --secondary-color: #4CAF50;
+    --danger-color: #f44336;
+    --warning-color: #ff9800;
+    --bg-color: #f5f5f5;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --text-light: #666666;
+    --border-radius: 10px;
+    --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    height: 100vh;
+    overflow: hidden;
+    color: var(--text-color);
+    line-height: 1.1;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    padding: 8px;
+    gap: 8px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* 左侧主面板 */
+.main-panel {
+    flex: 1;
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+}
+
+/* 右侧侧边栏 */
+.side-panel {
+    width: 120px;
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+}
+
+.side-panel h3 {
+    font-size: 0.8rem;
+    text-align: center;
+    margin-bottom: 6px;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* 头部 */
+header {
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+header h1 {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+/* 控制区域 */
+.control-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.controls {
+    display: flex;
+    gap: 6px;
+}
+
+.btn {
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+.status-message {
+    flex: 1;
+    padding: 6px 10px;
+    background: #e3f2fd;
+    border-radius: 6px;
+    color: var(--primary-dark);
+    font-size: 0.75rem;
+}
+
+.status-message.error {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.status-message.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+/* 调音显示区域 - 左右布局 */
+.tuner-display-row {
+    display: flex;
+    flex: 1;
+    gap: 12px;
+    min-height: 0;
+}
+
+.tuner-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tuner-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* 音符/弦号/频率显示 */
+.note-display,
+.string-display,
+.frequency-display {
+    text-align: center;
+    padding: 8px;
+    background: var(--bg-color);
+    border-radius: 8px;
+}
+
+.note-label,
+.string-label,
+.frequency-label {
+    font-size: 0.65rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+}
+
+.note-name {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+.string-number {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.frequency-value {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* 音高偏差指示器 */
+.pitch-indicator {
+    background: var(--bg-color);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.pitch-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.pitch-marker {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.pitch-bar-container {
+    position: relative;
+    height: 12px;
+    background: #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.pitch-bar {
+    position: absolute;
+    height: 100%;
+    width: 6px;
+    background: var(--primary-color);
+    border-radius: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: left 0.1s ease, background-color 0.1s ease;
+}
+
+.pitch-bar.flat {
+    background: var(--warning-color);
+}
+
+.pitch-bar.sharp {
+    background: var(--danger-color);
+}
+
+.pitch-bar.perfect {
+    background: var(--secondary-color);
+    width: 20px;
+}
+
+.cents-display {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-light);
+}
+
+/* 音准状态 */
+.tune-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.tune-status.neutral {
+    background: var(--bg-color);
+    color: var(--text-light);
+}
+
+.tune-status.flat {
+    background: #fff3e0;
+    color: var(--warning-color);
+}
+
+.tune-status.sharp {
+    background: #ffebee;
+    color: var(--danger-color);
+}
+
+.tune-status.perfect {
+    background: #e8f5e9;
+    color: var(--secondary-color);
+    animation: pulse 0.3s ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.status-icon {
+    font-size: 1.1rem;
+}
+
+/* 右侧弦参考表 */
+.strings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.string-ref {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 8px;
+    background: var(--bg-color);
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.string-ref.active {
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.03);
+}
+
+.string-name {
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.string-freq {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+.string-ref.active .string-freq {
+    opacity: 1;
+}
+
+.hint {
+    text-align: center;
+    font-size: 0.65rem;
+    color: var(--text-light);
+    margin-top: 5px;
+}
+
+/* 响应式设计 */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    body {
+        overflow-y: auto;
+        height: auto;
+    }
+
+    .side-panel {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .side-panel h3 {
+        width: 100%;
+    }
+
+    .strings-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .string-ref {
+        flex: 1;
+        min-width: 70px;
+    }
+
+    .hint {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .tuner-display-row {
+        flex-direction: column;
+    }
+
+    .control-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controls {
+        justify-content: center;
+    }
+
+    .btn {
+        flex: 1;
+    }
+
+    .note-name {
+        font-size: 2rem;
+    }
+}
