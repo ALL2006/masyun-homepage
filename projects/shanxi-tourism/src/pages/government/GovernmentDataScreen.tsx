@@ -34,9 +34,9 @@ const { Title, Text } = Typography;
 // 构建 WebSocket URL
 const getDashboardWSURL = (): string => {
   const baseURL = import.meta.env.VITE_API_BASE_URL || '';
-  const url = new URL(baseURL);
+  const host = baseURL ? new URL(baseURL).host : window.location.host;
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  return `${protocol}//${url.host}/api/v1/ws/dashboard`;
+  return `${protocol}//${host}/api/v1/ws/dashboard`;
 };
 
 export default function GovernmentDataScreen() {

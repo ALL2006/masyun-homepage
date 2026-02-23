@@ -12,6 +12,11 @@
     @apply bg-dark-950 text-dark-200 font-sans antialiased;
   }
 
+  /* 亮色模式 */
+  html:not(.dark) body {
+    @apply bg-slate-50 text-slate-700;
+  }
+
   ::selection {
     @apply bg-accent-primary/30 text-white;
   }
@@ -32,6 +37,19 @@
 
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-dark-500;
+  }
+
+  /* 亮色模式滚动条 */
+  html:not(.dark) ::-webkit-scrollbar-track {
+    @apply bg-slate-100;
+  }
+
+  html:not(.dark) ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+  }
+
+  html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
   }
 }
 
@@ -56,6 +74,15 @@
     @apply border-accent-primary/50 shadow-lg shadow-accent-primary/10;
   }
 
+  /* 亮色模式卡片 */
+  html:not(.dark) .card {
+    @apply bg-white border border-slate-200 shadow-sm;
+  }
+
+  html:not(.dark) .card:hover {
+    @apply border-accent-primary/30 shadow-lg;
+  }
+
   /* 技能条 */
   .skill-bar {
     @apply h-2 rounded-full bg-dark-700 overflow-hidden;
@@ -74,6 +101,11 @@
     @apply px-6 py-3 bg-dark-800 hover:bg-dark-700 text-dark-200 font-medium rounded-lg border border-dark-600 hover:border-dark-500 transition-all duration-300;
   }
 
+  /* 亮色模式按钮 */
+  html:not(.dark) .btn-secondary {
+    @apply bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300 hover:border-slate-400;
+  }
+
   /* 标签样式 */
   .tag {
     @apply px-3 py-1 text-xs font-medium bg-dark-800 text-dark-300 rounded-full border border-dark-700;
@@ -81,6 +113,11 @@
 
   .tag-accent {
     @apply px-3 py-1 text-xs font-medium bg-accent-primary/10 text-accent-primary rounded-full border border-accent-primary/30;
+  }
+
+  /* 亮色模式标签 */
+  html:not(.dark) .tag {
+    @apply bg-slate-100 text-slate-600 border-slate-200;
   }
 
   /* 终端样式 */
@@ -116,6 +153,15 @@
 
   .project-card:hover::before {
     @apply opacity-100;
+  }
+
+  /* 亮色模式项目卡片 */
+  html:not(.dark) .project-card {
+    @apply bg-gradient-to-br from-white to-slate-50 border-slate-200;
+  }
+
+  html:not(.dark) .project-card:hover {
+    @apply border-accent-primary/30;
   }
 
   /* 动画效果 */

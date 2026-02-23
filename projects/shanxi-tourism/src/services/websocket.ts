@@ -18,8 +18,8 @@ const getWSProtocol = (): 'ws:' | 'wss:' => {
  */
 export const getWebSocketURL = (path: string): string => {
   const baseURL = import.meta.env.VITE_API_BASE_URL || '';
-  const url = new URL(baseURL);
-  return `${getWSProtocol()}//${url.host}/api/v1${path}`;
+  const host = baseURL ? new URL(baseURL).host : window.location.host;
+  return `${getWSProtocol()}//${host}/api/v1${path}`;
 };
 
 /**

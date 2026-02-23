@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// 博客系列数据
+// 博客系列数据（更新于2026年2月，累计149篇）
 const blogSeries = [
   {
     name: 'Docker通关指南',
@@ -28,26 +28,50 @@ const blogSeries = [
     link: 'https://mp.weixin.qq.com'
   },
   {
-    name: 'AI时报',
-    count: 20,
+    name: 'AI前沿观察',
+    count: 26,
     color: 'from-purple-500 to-pink-500',
     description: 'AI行业动态与技术趋势解读，紧跟人工智能发展前沿',
     platform: '微信公众号',
     link: 'https://mp.weixin.qq.com'
   },
   {
-    name: 'Java工程师的自我修养',
-    count: 5,
-    color: 'from-yellow-500 to-amber-500',
-    description: 'Java进阶之路，Spring Boot、MyBatis、企业级开发实践',
+    name: 'RAG技术完全指南',
+    count: 12,
+    color: 'from-indigo-500 to-violet-500',
+    description: 'RAG核心原理、向量数据库、文档切分与检索策略',
     platform: '微信公众号',
     link: 'https://mp.weixin.qq.com'
   },
   {
-    name: 'AI多智能体协同实战',
+    name: 'Claude Code深度解析',
+    count: 6,
+    color: 'from-cyan-500 to-blue-500',
+    description: 'Claude Code配置教程、Skills系统实战、Agent Teams详解',
+    platform: '微信公众号',
+    link: 'https://mp.weixin.qq.com'
+  },
+  {
+    name: '前端发展史系列',
+    count: 8,
+    color: 'from-yellow-500 to-amber-500',
+    description: 'AJAX革命、ES6飞跃、前端框架三国时代、前后端分离演进',
+    platform: '微信公众号',
+    link: 'https://mp.weixin.qq.com'
+  },
+  {
+    name: '机器学习基础系列',
     count: 3,
-    color: 'from-indigo-500 to-violet-500',
-    description: 'Multi-Agent系统设计与实现，探索AI智能体协作',
+    color: 'from-emerald-500 to-teal-500',
+    description: '机器学习基础、深度学习实战、强化学习入门',
+    platform: '微信公众号',
+    link: 'https://mp.weixin.qq.com'
+  },
+  {
+    name: 'Java工程师的自我修养',
+    count: 5,
+    color: 'from-orange-500 to-red-500',
+    description: 'Java进阶之路，Spring Boot、MyBatis、企业级开发实践',
     platform: '微信公众号',
     link: 'https://mp.weixin.qq.com'
   }
@@ -78,12 +102,12 @@ const platforms = [
 ];
 ---
 
-<BaseLayout title="技术博客" description="郝彬珺的技术博客 - 103篇原创文章，涵盖Docker、数据结构、网络安全、AI等">
+<BaseLayout title="技术博客" description="郝彬珺的技术博客 - 149篇原创文章，涵盖Docker、数据结构、网络安全、AI、RAG等">
   <section class="container mx-auto px-6 py-12">
     <!-- 页面标题 -->
     <div class="mb-12">
       <h1 class="text-4xl font-bold text-dark-100 mb-4">技术博客</h1>
-      <p class="text-dark-400 text-lg">103 篇原创技术文章 · 6 大系列合集</p>
+      <p class="text-dark-400 text-lg">149 篇原创技术文章 · 9 大系列合集</p>
     </div>
 
     <!-- 博客系列 -->
@@ -165,9 +189,9 @@ const platforms = [
         <div class="flex-1 text-center md:text-left">
           <h3 class="text-xl font-semibold text-dark-100 mb-2">微信公众号：码上云开工</h3>
           <p class="text-dark-300 mb-4">
-            第一时间获取最新技术文章，每周定期更新 Docker、AI、数据结构等系列教程。
+            第一时间获取最新技术文章，每周定期更新 Docker、AI、RAG、数据结构等系列教程。
             <br />
-            已累计发布 <span class="text-accent-primary font-medium">103</span> 篇原创文章。
+            已累计发布 <span class="text-accent-primary font-medium">149</span> 篇原创文章，63个技术短视频。
           </p>
           <a href="https://mp.weixin.qq.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-green-500 hover:text-green-400 transition-colors">
             <span>前往关注</span>

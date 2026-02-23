@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="搜索" description="搜索码上云开工网站内容">
+  <section class="container mx-auto px-6 py-12">
+    <!-- 页面标题 -->
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold text-dark-100 mb-4">搜索</h1>
+      <p class="text-dark-400 text-lg">搜索项目、博客文章等内容</p>
+    </div>
+
+    <!-- 搜索框 -->
+    <div class="mb-12">
+      <div id="search" class="search-container"></div>
+    </div>
+
+    <!-- 搜索提示 -->
+    <div class="card">
+      <h2 class="text-xl font-semibold text-dark-100 mb-4">搜索技巧</h2>
+      <ul class="space-y-2 text-dark-400">
+        <li>• 输入关键词搜索项目名称、描述、技术栈</li>
+        <li>• 可以搜索博客文章标题和内容</li>
+        <li>• 支持中英文混合搜索</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .search-container {
+    min-height: 200px;
+  }
+
+  /* Pagefind 自定义样式 */
+  :global(.pagefind-ui) {
+    --pagefind-ui-scale: 1;
+    --pagefind-ui-primary: #6366f1;
+    --pagefind-ui-text: #e2e8f0;
+    --pagefind-ui-background: #0f172a;
+    --pagefind-ui-border: #334155;
+    --pagefind-ui-tag: #334155;
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-image-border-radius: 8px;
+    --pagefind-ui-image-box-ratio: 3 / 2;
+    --pagefind-ui-font: inherit;
+  }
+
+  /* 亮色模式 Pagefind 样式 */
+  :global(html:not(.dark) .pagefind-ui) {
+    --pagefind-ui-text: #334155;
+    --pagefind-ui-background: #ffffff;
+    --pagefind-ui-border: #e2e8f0;
+    --pagefind-ui-tag: #e2e8f0;
+  }
+</style>

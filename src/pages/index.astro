@@ -8,18 +8,18 @@ const projects = [
     name: '文旅财经智能体',
     description: '第19届中国大学生计算机设计大赛参赛作品，文旅上市公司运营数据分析与决策支持系统',
     tags: ['Vue 3', 'FastAPI', '数据分析', 'AI'],
-    status: '比赛中',
-    link: '/tourism/',
-    demo: '/tourism/'
+    status: '国赛备赛',
+    link: '/projects/tourism-finance',
+    demo: null
   },
   {
     id: 'shanxi-tourism',
     name: '山西文旅智慧助手',
-    description: '第五届梧桐杯智能体大赛山西省获奖作品，3D可视化智慧文旅AI智能体系统',
+    description: '第五届梧桐杯智能体大赛山西省一等奖，3D可视化智慧文旅AI智能体系统',
     tags: ['React', 'Three.js', 'RAG', '知识图谱'],
-    status: '获奖',
-    link: '/shanxi-tourism/',
-    demo: '/shanxi-tourism/'
+    status: '省一等奖',
+    link: '/projects/shanxi-tourism',
+    demo: null
   },
   {
     id: 'dream-nexus',
@@ -49,21 +49,22 @@ const skills = [
   { name: '移动端', level: 60, description: 'Android应用开发' }
 ];
 
-// 统计数据
+// 统计数据（更新于2026年2月）
 const stats = [
-  { label: '实战项目', value: '7+' },
-  { label: '技术文章', value: '103' },
-  { label: '竞赛获奖', value: '省级' },
-  { label: '连续学习', value: '35+天' }
+  { label: '实战项目', value: '9+' },
+  { label: '技术文章', value: '149' },
+  { label: '竞赛获奖', value: '省一等奖' },
+  { label: '短视频', value: '63' }
 ];
 
-// 博客系列
+// 博客系列（更新于2026年2月，累计149篇）
 const blogSeries = [
   { name: 'Docker通关指南', count: 15, color: 'from-blue-500 to-cyan-500' },
   { name: 'C语言数据结构', count: 20, color: 'from-green-500 to-emerald-500' },
   { name: '网络安全基础', count: 15, color: 'from-red-500 to-orange-500' },
-  { name: 'AI时报', count: 20, color: 'from-purple-500 to-pink-500' },
-  { name: 'Java工程师修养', count: 5, color: 'from-yellow-500 to-amber-500' }
+  { name: 'AI前沿观察', count: 26, color: 'from-purple-500 to-pink-500' },
+  { name: 'RAG技术指南', count: 12, color: 'from-indigo-500 to-violet-500' },
+  { name: 'Claude Code', count: 6, color: 'from-cyan-500 to-blue-500' }
 ];
 ---
 
@@ -175,7 +176,8 @@ const blogSeries = [
                 </h3>
                 <span class={`text-xs px-2 py-0.5 rounded-full ${
                   project.status === '已上线' ? 'bg-accent-success/20 text-accent-success' :
-                  project.status === '获奖' ? 'bg-accent-warning/20 text-accent-warning' :
+                  project.status === '省一等奖' ? 'bg-accent-warning/20 text-accent-warning' :
+                  project.status === '国赛备赛' ? 'bg-accent-info/20 text-accent-info' :
                   project.status === '开发中' ? 'bg-accent-info/20 text-accent-info' :
                   'bg-dark-700 text-dark-400'
                 }`}>

@@ -1,51 +1,23 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
 
-// 全部项目数据
-const projects = [
+// 从Content Collections获取项目
+const projectsCollection = await getCollection('projects');
+
+// 静态项目数据（用于没有Markdown内容的额外项目）
+const staticProjects = [
   {
     id: 'tourism-finance',
     name: '文旅财经智能体',
     description: '第19届中国大学生计算机设计大赛大数据主题赛参赛作品。8家文旅上市公司运营数据分析与决策支持系统，支持运营评估、风险洞察、智能问数等功能。',
     tags: ['Vue 3', 'FastAPI', '数据分析', 'AI', 'Python'],
-    status: '比赛中',
-    statusColor: 'info',
+    status: '国赛备赛',
+    statusColor: 'info' as const,
     highlights: ['8家上市公司数据', '智能问数系统', '股票行情分析'],
-    link: '/tourism/',
-    demo: '/tourism/'
-  },
-  {
-    id: 'shanxi-tourism',
-    name: '山西文旅智慧助手',
-    description: '第五届梧桐杯智能体大赛山西省获奖作品。基于运营商位置信令数据的智慧文旅AI智能体系统，实现三端应用架构，支持3D可视化、数据大屏与智能问答。',
-    tags: ['React', 'Three.js', 'FastAPI', 'RAG', '知识图谱'],
-    status: '获奖',
-    statusColor: 'warning',
-    highlights: ['山西省第二名', '3D地图可视化', '三端应用架构'],
-    link: '/shanxi-tourism/',
-    demo: '/shanxi-tourism/',
-    github: 'https://github.com/haobinjun/shanxi-travel-agent'
-  },
-  {
-    id: 'dream-nexus',
-    name: '梦境解析平台',
-    description: '五阶段引导式梦境深度分析应用，融合心理学理论与AI对话技术。采用 Next.js + Three.js 构建3D可视化梦境世界，已部署上线。',
-    tags: ['Next.js', 'React', 'Three.js', 'FastAPI', 'Supabase'],
-    status: '已上线',
-    statusColor: 'success',
-    highlights: ['五阶段对话引导', '3D梦境可视化', 'Vercel部署'],
-    link: '/projects/dream-nexus',
-    demo: 'https://dreamnexus-4i305tcc9-hbjs-projects-c6bd175f.vercel.app/'
-  },
-  {
-    id: 'pai-smart',
-    name: '派聪明 (PaiSmart)',
-    description: '企业级多租户RAG知识管理系统。支持文档上传智能解析、文本分块、向量化存储、混合检索、重排序和LLM生成。',
-    tags: ['Spring Boot 3', 'Vue 3', 'Elasticsearch', 'Redis', 'Kafka'],
-    status: '开发中',
-    statusColor: 'info',
-    highlights: ['多租户SaaS架构', '完整RAG Pipeline', '企业级设计'],
-    link: '/projects/pai-smart'
+    link: '/projects/tourism-finance',
+    demo: null,
+    github: null
   },
   {
     id: 'fengshui-ai',
@@ -53,41 +25,53 @@ const projects = [
     description: '垂直领域RAG实践项目，构建风水知识库智能问答系统。探索特定领域知识库构建与检索优化。',
     tags: ['Python', 'RAG', '向量数据库', 'LLM'],
     status: '架构完成',
-    statusColor: 'default',
+    statusColor: 'default' as const,
     highlights: ['垂直领域RAG', '知识库构建'],
-    link: '/projects/fengshui-ai'
-  },
-  {
-    id: 'todo-platform',
-    name: '待办事项管理平台',
-    description: '全栈待办事项管理应用，支持任务分类、优先级设置、提醒功能。',
-    tags: ['Spring Boot', 'Vue 3', 'MySQL'],
-    status: '已发布',
-    statusColor: 'success',
-    highlights: ['全栈开发', '跨平台支持'],
-    link: '/projects/todo-platform'
+    link: '/projects/fengshui-ai',
+    demo: null,
+    github: null
   },
   {
     id: 'account-book',
     name: '大学生记账本',
-    description: '专为大学生设计的记账应用，支持收支统计、预算管理、数据可视化。',
-    tags: ['全栈', 'Android', '数据可视化'],
+    description: '专为大学生设计的记账应用，支持收支统计、预算管理、数据可视化。跨三平台支持。',
+    tags: ['React 19', 'Electron', 'Android', '数据可视化'],
     status: '已发布',
-    statusColor: 'success',
-    highlights: ['已发布GitHub', '移动端适配'],
-    link: '/projects/account-book'
+    statusColor: 'success' as const,
+    highlights: ['跨三平台支持', 'v0.3.0已发布', '移动端适配'],
+    link: '/projects/account-book',
+    demo: null,
+    github: null
   },
   {
-    id: 'gesture-console',
-    name: '手势控制台',
-    description: '基于摄像头的手势识别控制系统，探索人机交互新方式。',
-    tags: ['Python', 'OpenCV', '手势识别'],
-    status: '实验项目',
-    statusColor: 'default',
-    highlights: ['计算机视觉', '实时识别'],
-    link: '/projects/gesture-console'
+    id: 'guitar-tuner',
+    name: '吉他调音器',
+    description: '基于Web Audio API的实时吉他调音工具，精确音高检测，PWA可安装。',
+    tags: ['HTML5', 'Web Audio API', 'PWA'],
+    status: '已发布',
+    statusColor: 'success' as const,
+    highlights: ['实时音高检测', 'PWA支持', '轻量级设计'],
+    link: '/tools/guitar-tuner/',
+    demo: '/tools/guitar-tuner/',
+    github: null
   }
 ];
+
+// 合并项目数据
+const contentProjects = projectsCollection.map((p) => ({
+  id: p.slug,
+  name: p.data.title,
+  description: p.data.description,
+  tags: p.data.tags,
+  status: p.data.status,
+  statusColor: p.data.statusColor,
+  highlights: p.data.highlights,
+  link: `/projects/${p.slug}`,
+  demo: p.data.demo,
+  github: p.data.github
+}));
+
+const allProjects = [...contentProjects, ...staticProjects];
 
 const statusColors = {
   success: 'bg-accent-success/20 text-accent-success',
@@ -115,7 +99,7 @@ const statusColors = {
 
     <!-- 项目列表 -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      {projects.map((project) => (
+      {allProjects.map((project) => (
         <article class="project-card">
           <div class="flex items-start justify-between mb-4">
             <div class="flex items-center gap-3">

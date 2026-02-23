@@ -8,11 +8,13 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "postbuild": "pagefind --site dist"
   },
   "dependencies": {
     "astro": "^4.0.0",
     "@astrojs/tailwind": "^5.1.0",
+    "@astrojs/pagefind": "^1.0.0",
     "tailwindcss": "^3.4.0"
   }
 }
