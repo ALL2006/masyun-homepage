@@ -6,8 +6,6 @@ statusColor: "info"
 tags: ["Spring Boot 3.4", "Java 17", "Vue 3", "Elasticsearch", "Redis", "Kafka"]
 highlights: ["多租户SaaS架构", "完整RAG Pipeline", "企业级设计", "高性能检索"]
 heroImage: "/projects/pai-smart.jpg"
-demo: null
-github: null
 techStack:
   - category: "后端"
     techs: ["Spring Boot 3.4.2", "Java 17"]
@@ -24,7 +22,6 @@ techStack:
   - category: "前端"
     techs: ["React", "TypeScript"]
 startDate: "2025-10"
-endDate: null
 ---
 
 ## 项目简介
