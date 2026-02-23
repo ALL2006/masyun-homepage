@@ -1,0 +1,180 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = '码上云开工',
+  description = '郝彬珺的个人技术工作台 - AI应用开发者、全栈工程师、技术内容创作者'
+} = Astro.props;
+
+const siteTitle = title === '码上云开工' ? title : `${title} | 码上云开工`;
+---
+
+<!doctype html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="author" content="郝彬珺" />
+
+    <!-- SEO Meta -->
+    <meta name="keywords" content="郝彬珺,AI开发,RAG,全栈工程师,技术博客,山西农业大学" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={siteTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://www.masyun.site" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={siteTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <title>{siteTitle}</title>
+  </head>
+  <body class="min-h-screen bg-dark-950">
+    <!-- 背景装饰 -->
+    <div class="fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute -top-40 -right-40 w-80 h-80 bg-accent-primary/10 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-accent-secondary/10 rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent-info/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-dark-950/80 backdrop-blur-md border-b border-dark-800/50">
+      <nav class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <a href="/" class="flex items-center gap-2 group">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent-primary to-accent-secondary flex items-center justify-center text-white font-bold text-lg">
+              M
+            </div>
+            <span class="text-lg font-semibold text-dark-100 group-hover:text-accent-primary transition-colors">
+              码上云开工
+            </span>
+          </a>
+
+          <div class="hidden md:flex items-center gap-8">
+            <a href="/" class="text-dark-300 hover:text-accent-primary transition-colors">首页</a>
+            <a href="/projects" class="text-dark-300 hover:text-accent-primary transition-colors">项目</a>
+            <a href="/blog" class="text-dark-300 hover:text-accent-primary transition-colors">博客</a>
+            <a href="/about" class="text-dark-300 hover:text-accent-primary transition-colors">关于我</a>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <a href="https://github.com/haobinjun" target="_blank" rel="noopener" class="text-dark-400 hover:text-dark-100 transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            <a href="/resume" class="btn-primary text-sm py-2 px-4">
+              简历
+            </a>
+          </div>
+
+          <!-- 移动端菜单按钮 -->
+          <button class="md:hidden text-dark-300" id="mobile-menu-btn">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden" id="mobile-menu">
+          <div class="flex flex-col gap-4 pt-4 pb-2">
+            <a href="/" class="text-dark-300 hover:text-accent-primary transition-colors">首页</a>
+            <a href="/projects" class="text-dark-300 hover:text-accent-primary transition-colors">项目</a>
+            <a href="/blog" class="text-dark-300 hover:text-accent-primary transition-colors">博客</a>
+            <a href="/about" class="text-dark-300 hover:text-accent-primary transition-colors">关于我</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="pt-20">
+      <slot />
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="border-t border-dark-800/50 mt-20">
+      <div class="container mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <!-- 关于 -->
+          <div class="col-span-1 md:col-span-2">
+            <div class="flex items-center gap-2 mb-4">
+              <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent-primary to-accent-secondary flex items-center justify-center text-white font-bold text-lg">
+                M
+              </div>
+              <span class="text-lg font-semibold text-dark-100">码上云开工</span>
+            </div>
+            <p class="text-dark-400 text-sm leading-relaxed max-w-md">
+              AI应用开发者 · 全栈工程师 · 技术内容创作者
+              <br />
+              专注于 RAG、Agent、企业级应用开发
+            </p>
+          </div>
+
+          <!-- 快速链接 -->
+          <div>
+            <h3 class="text-dark-100 font-medium mb-4">快速链接</h3>
+            <ul class="space-y-2">
+              <li><a href="/projects" class="text-dark-400 hover:text-accent-primary text-sm transition-colors">项目展示</a></li>
+              <li><a href="/blog" class="text-dark-400 hover:text-accent-primary text-sm transition-colors">技术博客</a></li>
+              <li><a href="/about" class="text-dark-400 hover:text-accent-primary text-sm transition-colors">关于我</a></li>
+              <li><a href="/resume" class="text-dark-400 hover:text-accent-primary text-sm transition-colors">在线简历</a></li>
+            </ul>
+          </div>
+
+          <!-- 联系方式 -->
+          <div>
+            <h3 class="text-dark-100 font-medium mb-4">联系方式</h3>
+            <ul class="space-y-2">
+              <li class="text-dark-400 text-sm">3123391178@qq.com</li>
+              <li class="text-dark-400 text-sm">山西农业大学</li>
+            </ul>
+            <div class="flex gap-4 mt-4">
+              <a href="https://github.com/haobinjun" target="_blank" rel="noopener" class="text-dark-400 hover:text-dark-100 transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-dark-800/50 mt-8 pt-8 text-center">
+          <p class="text-dark-500 text-sm">
+            &copy; 2024-2026 码上云开工 · 郝彬珺 · Built with Astro
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 移动端菜单脚本 -->
+    <script>
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      menuBtn?.addEventListener('click', () => {
+        mobileMenu?.classList.toggle('hidden');
+      });
+    </script>
+  </body>
+</html>

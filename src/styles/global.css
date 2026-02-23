@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局样式 */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark-950 text-dark-200 font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent-primary/30 text-white;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-500;
+  }
+}
+
+/* 组件样式 */
+@layer components {
+  /* 代码块样式 */
+  .code-block {
+    @apply bg-code-bg border border-code-border rounded-lg p-4 font-mono text-sm overflow-x-auto;
+  }
+
+  /* 渐变文字 */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-primary via-accent-secondary to-accent-info;
+  }
+
+  /* 卡片样式 */
+  .card {
+    @apply bg-dark-900/50 backdrop-blur-sm border border-dark-700/50 rounded-xl p-6 transition-all duration-300;
+  }
+
+  .card:hover {
+    @apply border-accent-primary/50 shadow-lg shadow-accent-primary/10;
+  }
+
+  /* 技能条 */
+  .skill-bar {
+    @apply h-2 rounded-full bg-dark-700 overflow-hidden;
+  }
+
+  .skill-bar-fill {
+    @apply h-full rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary;
+  }
+
+  /* 按钮样式 */
+  .btn-primary {
+    @apply px-6 py-3 bg-accent-primary hover:bg-accent-primary/80 text-white font-medium rounded-lg transition-all duration-300 shadow-lg shadow-accent-primary/25 hover:shadow-accent-primary/40;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-dark-800 hover:bg-dark-700 text-dark-200 font-medium rounded-lg border border-dark-600 hover:border-dark-500 transition-all duration-300;
+  }
+
+  /* 标签样式 */
+  .tag {
+    @apply px-3 py-1 text-xs font-medium bg-dark-800 text-dark-300 rounded-full border border-dark-700;
+  }
+
+  .tag-accent {
+    @apply px-3 py-1 text-xs font-medium bg-accent-primary/10 text-accent-primary rounded-full border border-accent-primary/30;
+  }
+
+  /* 终端样式 */
+  .terminal {
+    @apply bg-code-bg rounded-lg border border-code-border overflow-hidden;
+  }
+
+  .terminal-header {
+    @apply flex items-center gap-2 px-4 py-2 bg-dark-900 border-b border-code-border;
+  }
+
+  .terminal-dot {
+    @apply w-3 h-3 rounded-full;
+  }
+
+  .terminal-body {
+    @apply p-4 font-mono text-sm text-code-text;
+  }
+
+  /* 项目卡片 */
+  .project-card {
+    @apply relative overflow-hidden rounded-xl bg-gradient-to-br from-dark-800/80 to-dark-900/80 border border-dark-700/50 p-6 transition-all duration-500;
+  }
+
+  .project-card:hover {
+    @apply border-accent-primary/50 -translate-y-1 shadow-2xl shadow-accent-primary/10;
+  }
+
+  .project-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-accent-primary/0 via-accent-primary/5 to-accent-primary/0 opacity-0 transition-opacity duration-500;
+  }
+
+  .project-card:hover::before {
+    @apply opacity-100;
+  }
+
+  /* 动画效果 */
+  .animate-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-delay-100 { animation-delay: 0.1s; }
+  .animate-delay-200 { animation-delay: 0.2s; }
+  .animate-delay-300 { animation-delay: 0.3s; }
+  .animate-delay-400 { animation-delay: 0.4s; }
+}
+
+/* 工具类 */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glow {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+
+  .glow-sm {
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+  }
+}

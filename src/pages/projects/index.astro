@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// 全部项目数据
+const projects = [
+  {
+    id: 'shanxi-tourism',
+    name: '山西文旅智慧助手',
+    description: '第五届梧桐杯智能体大赛山西省获奖作品。基于运营商位置信令数据的智慧文旅AI智能体系统，实现三端应用架构，支持数据可视化与智能问答。',
+    tags: ['RAG', 'Python', 'Streamlit', '数据分析', 'GeoPandas'],
+    status: '获奖',
+    statusColor: 'warning',
+    highlights: ['山西省第二名', '67,487条真实信令数据', '三端应用架构'],
+    link: '/projects/shanxi-tourism',
+    demo: 'https://api.masyun.site/shanxi',
+    github: 'https://github.com/haobinjun/shanxi-travel-agent'
+  },
+  {
+    id: 'dream-nexus',
+    name: '梦境解析平台',
+    description: '五阶段引导式梦境深度分析应用，融合心理学理论与AI对话技术。采用 Next.js + Three.js 构建3D可视化梦境世界，已部署上线。',
+    tags: ['Next.js', 'React', 'Three.js', 'FastAPI', 'Supabase'],
+    status: '已上线',
+    statusColor: 'success',
+    highlights: ['五阶段对话引导', '3D梦境可视化', 'Vercel部署'],
+    link: '/projects/dream-nexus',
+    demo: 'https://dreamnexus-4i305tcc9-hbjs-projects-c6bd175f.vercel.app/'
+  },
+  {
+    id: 'pai-smart',
+    name: '派聪明 (PaiSmart)',
+    description: '企业级多租户RAG知识管理系统。支持文档上传智能解析、文本分块、向量化存储、混合检索、重排序和LLM生成。',
+    tags: ['Spring Boot 3', 'Vue 3', 'Elasticsearch', 'Redis', 'Kafka'],
+    status: '开发中',
+    statusColor: 'info',
+    highlights: ['多租户SaaS架构', '完整RAG Pipeline', '企业级设计'],
+    link: '/projects/pai-smart'
+  },
+  {
+    id: 'fengshui-ai',
+    name: '风水AI',
+    description: '垂直领域RAG实践项目，构建风水知识库智能问答系统。探索特定领域知识库构建与检索优化。',
+    tags: ['Python', 'RAG', '向量数据库', 'LLM'],
+    status: '架构完成',
+    statusColor: 'default',
+    highlights: ['垂直领域RAG', '知识库构建'],
+    link: '/projects/fengshui-ai'
+  },
+  {
+    id: 'todo-platform',
+    name: '待办事项管理平台',
+    description: '全栈待办事项管理应用，支持任务分类、优先级设置、提醒功能。',
+    tags: ['Spring Boot', 'Vue 3', 'MySQL'],
+    status: '已发布',
+    statusColor: 'success',
+    highlights: ['全栈开发', '跨平台支持'],
+    link: '/projects/todo-platform'
+  },
+  {
+    id: 'account-book',
+    name: '大学生记账本',
+    description: '专为大学生设计的记账应用，支持收支统计、预算管理、数据可视化。',
+    tags: ['全栈', 'Android', '数据可视化'],
+    status: '已发布',
+    statusColor: 'success',
+    highlights: ['已发布GitHub', '移动端适配'],
+    link: '/projects/account-book'
+  },
+  {
+    id: 'gesture-console',
+    name: '手势控制台',
+    description: '基于摄像头的手势识别控制系统，探索人机交互新方式。',
+    tags: ['Python', 'OpenCV', '手势识别'],
+    status: '实验项目',
+    statusColor: 'default',
+    highlights: ['计算机视觉', '实时识别'],
+    link: '/projects/gesture-console'
+  }
+];
+
+const statusColors = {
+  success: 'bg-accent-success/20 text-accent-success',
+  warning: 'bg-accent-warning/20 text-accent-warning',
+  info: 'bg-accent-info/20 text-accent-info',
+  default: 'bg-dark-700 text-dark-400'
+};
+---
+
+<BaseLayout title="项目展示" description="郝彬珺的实战项目展示 - AI应用、全栈开发、移动端">
+  <section class="container mx-auto px-6 py-12">
+    <!-- 页面标题 -->
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold text-dark-100 mb-4">项目展示</h1>
+      <p class="text-dark-400 text-lg">7个实战项目，涵盖 AI/RAG、全栈开发、移动端等多个领域</p>
+    </div>
+
+    <!-- 项目筛选 -->
+    <div class="flex flex-wrap gap-3 mb-8">
+      <button class="tag-accent" data-filter="all">全部</button>
+      <button class="tag" data-filter="ai">AI/RAG</button>
+      <button class="tag" data-filter="fullstack">全栈</button>
+      <button class="tag" data-filter="mobile">移动端</button>
+    </div>
+
+    <!-- 项目列表 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {projects.map((project) => (
+        <article class="project-card">
+          <div class="flex items-start justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-primary/20 to-accent-secondary/20 flex items-center justify-center">
+                <svg class="w-6 h-6 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-xl font-semibold text-dark-100">{project.name}</h2>
+                <span class={`text-xs px-2 py-0.5 rounded-full ${statusColors[project.statusColor]}`}>
+                  {project.status}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-dark-400 text-sm leading-relaxed mb-4">
+            {project.description}
+          </p>
+
+          <!-- 项目亮点 -->
+          <div class="flex flex-wrap gap-2 mb-4">
+            {project.highlights.map((h) => (
+              <span class="text-xs px-2 py-1 bg-accent-primary/10 text-accent-primary rounded">
+                {h}
+              </span>
+            ))}
+          </div>
+
+          <!-- 技术标签 -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            {project.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+
+          <!-- 操作按钮 -->
+          <div class="flex gap-3">
+            <a href={project.link} class="btn-primary text-sm py-2 px-4">
+              查看详情
+            </a>
+            {project.demo && (
+              <a href={project.demo} target="_blank" rel="noopener" class="btn-secondary text-sm py-2 px-4 flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                在线演示
+              </a>
+            )}
+            {project.github && (
+              <a href={project.github} target="_blank" rel="noopener" class="btn-secondary text-sm py-2 px-4 flex items-center gap-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                源码
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

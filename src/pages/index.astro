@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// 项目数据
+const projects = [
+  {
+    id: 'shanxi-tourism',
+    name: '山西文旅智慧助手',
+    description: '第五届梧桐杯智能体大赛山西省获奖作品，基于运营商信令数据的文旅数据分析系统',
+    tags: ['RAG', 'Python', 'Streamlit', '数据分析'],
+    status: '获奖',
+    link: '/projects/shanxi-tourism',
+    demo: 'https://api.masyun.site/shanxi'
+  },
+  {
+    id: 'dream-nexus',
+    name: '梦境解析平台',
+    description: '五阶段引导式梦境分析应用，融合心理学理论与AI对话技术',
+    tags: ['Next.js', 'FastAPI', 'Three.js', 'AI'],
+    status: '已上线',
+    link: '/projects/dream-nexus',
+    demo: 'https://dreamnexus-4i305tcc9-hbjs-projects-c6bd175f.vercel.app/'
+  },
+  {
+    id: 'pai-smart',
+    name: '派聪明 (PaiSmart)',
+    description: '企业级多租户RAG知识管理系统，支持文档智能解析与检索增强生成',
+    tags: ['Spring Boot', 'Vue 3', 'Elasticsearch', 'RAG'],
+    status: '开发中',
+    link: '/projects/pai-smart'
+  },
+  {
+    id: 'fengshui-ai',
+    name: '风水AI',
+    description: '垂直领域RAG实践，风水知识库智能问答系统',
+    tags: ['Python', 'RAG', '向量数据库'],
+    status: '架构完成',
+    link: '/projects/fengshui-ai'
+  }
+];
+
+// 技能数据
+const skills = [
+  { name: 'AI/RAG', level: 95, description: 'RAG架构、Agent开发、Prompt Engineering' },
+  { name: 'Java后端', level: 80, description: 'Spring Boot、MyBatis、REST API' },
+  { name: '前端开发', level: 80, description: 'Vue 3、TypeScript、Vite' },
+  { name: '部署运维', level: 80, description: 'Docker、Nginx、CI/CD' },
+  { name: '移动端', level: 60, description: 'Android应用开发' }
+];
+
+// 统计数据
+const stats = [
+  { label: '实战项目', value: '7+' },
+  { label: '技术文章', value: '103' },
+  { label: '竞赛获奖', value: '省级' },
+  { label: '连续学习', value: '35+天' }
+];
+
+// 博客系列
+const blogSeries = [
+  { name: 'Docker通关指南', count: 15, color: 'from-blue-500 to-cyan-500' },
+  { name: 'C语言数据结构', count: 20, color: 'from-green-500 to-emerald-500' },
+  { name: '网络安全基础', count: 15, color: 'from-red-500 to-orange-500' },
+  { name: 'AI时报', count: 20, color: 'from-purple-500 to-pink-500' },
+  { name: 'Java工程师修养', count: 5, color: 'from-yellow-500 to-amber-500' }
+];
+---
+
+<BaseLayout title="码上云开工 - 郝彬珺的个人技术工作台">
+  <!-- Hero Section -->
+  <section class="container mx-auto px-6 py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <!-- 左侧文字 -->
+      <div class="space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-accent-primary/10 border border-accent-primary/30 rounded-full">
+          <span class="w-2 h-2 bg-accent-success rounded-full animate-pulse"></span>
+          <span class="text-accent-primary text-sm font-medium">开放求职中</span>
+        </div>
+
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold">
+          <span class="text-dark-100">你好，我是</span>
+          <br />
+          <span class="gradient-text">郝彬珺</span>
+        </h1>
+
+        <p class="text-xl text-dark-300 leading-relaxed">
+          <span class="text-dark-100 font-medium">AI应用开发者</span> ·
+          <span class="text-dark-100 font-medium">全栈工程师</span> ·
+          <span class="text-dark-100 font-medium">技术内容创作者</span>
+        </p>
+
+        <p class="text-dark-400 leading-relaxed max-w-lg">
+          山西农业大学软件工程专业大二学生，专注于 AI/RAG 应用开发。
+          梧桐杯智能体大赛山西省获奖者，已上线多个实战项目。
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <a href="/projects" class="btn-primary">
+            查看项目
+          </a>
+          <a href="/resume" class="btn-secondary">
+            在线简历
+          </a>
+          <a href="https://github.com/haobinjun" target="_blank" rel="noopener" class="btn-secondary flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- 右侧统计卡片 -->
+      <div class="grid grid-cols-2 gap-4">
+        {stats.map((stat) => (
+          <div class="card text-center">
+            <div class="text-3xl md:text-4xl font-bold gradient-text mb-2">{stat.value}</div>
+            <div class="text-dark-400 text-sm">{stat.label}</div>
+          </div>
+        ))}
+
+        <!-- 技能预览 -->
+        <div class="col-span-2 card">
+          <h3 class="text-dark-100 font-medium mb-4">核心技能</h3>
+          <div class="space-y-3">
+            {skills.slice(0, 3).map((skill) => (
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-dark-300">{skill.name}</span>
+                  <span class="text-dark-400">{skill.level}%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill" style={`width: ${skill.level}%`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <a href="/about" class="inline-block mt-4 text-accent-primary text-sm hover:text-accent-primary/80 transition-colors">
+            查看全部技能 →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目展示 Section -->
+  <section class="container mx-auto px-6 py-20">
+    <div class="flex items-center justify-between mb-12">
+      <div>
+        <h2 class="text-3xl font-bold text-dark-100 mb-2">核心项目</h2>
+        <p class="text-dark-400">实战驱动的技术积累</p>
+      </div>
+      <a href="/projects" class="hidden md:flex items-center gap-2 text-accent-primary hover:text-accent-primary/80 transition-colors">
+        查看全部项目
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {projects.map((project) => (
+        <a href={project.link} class="project-card group">
+          <div class="flex items-start justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-primary/20 to-accent-secondary/20 flex items-center justify-center">
+                <svg class="w-6 h-6 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-dark-100 group-hover:text-accent-primary transition-colors">
+                  {project.name}
+                </h3>
+                <span class={`text-xs px-2 py-0.5 rounded-full ${
+                  project.status === '已上线' ? 'bg-accent-success/20 text-accent-success' :
+                  project.status === '获奖' ? 'bg-accent-warning/20 text-accent-warning' :
+                  project.status === '开发中' ? 'bg-accent-info/20 text-accent-info' :
+                  'bg-dark-700 text-dark-400'
+                }`}>
+                  {project.status}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-dark-400 text-sm leading-relaxed mb-4">
+            {project.description}
+          </p>
+
+          <div class="flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-8 text-center md:hidden">
+      <a href="/projects" class="text-accent-primary">
+        查看全部项目 →
+      </a>
+    </div>
+  </section>
+
+  <!-- 技术博客 Section -->
+  <section class="container mx-auto px-6 py-20">
+    <div class="flex items-center justify-between mb-12">
+      <div>
+        <h2 class="text-3xl font-bold text-dark-100 mb-2">技术博客</h2>
+        <p class="text-dark-400">103篇原创技术文章</p>
+      </div>
+      <a href="/blog" class="hidden md:flex items-center gap-2 text-accent-primary hover:text-accent-primary/80 transition-colors">
+        查看博客
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+      {blogSeries.map((series) => (
+        <div class="card group cursor-pointer">
+          <div class={`w-full h-2 rounded-full bg-gradient-to-r ${series.color} mb-4`}></div>
+          <h3 class="text-dark-100 font-medium group-hover:text-accent-primary transition-colors">
+            {series.name}
+          </h3>
+          <p class="text-dark-500 text-sm mt-1">{series.count} 篇</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-8 p-6 bg-dark-900/50 rounded-xl border border-dark-700/50">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center">
+          <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-dark-100 font-medium">微信公众号：码上云开工</h3>
+          <p class="text-dark-400 text-sm">第一时间获取最新技术文章</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 在线工具 Section -->
+  <section class="container mx-auto px-6 py-20">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-dark-100 mb-2">在线工具</h2>
+      <p class="text-dark-400">实用的在线小工具</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+      <a href="https://tools.masyun.site/pomodoro" class="card group text-center">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500/20 to-orange-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+          <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 class="text-dark-100 font-medium mb-2">番茄钟</h3>
+        <p class="text-dark-500 text-sm">专注时间管理工具</p>
+      </a>
+
+      <a href="https://tools.masyun.site/guitar-tuner" class="card group text-center">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+          <svg class="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+        </div>
+        <h3 class="text-dark-100 font-medium mb-2">吉他调音器</h3>
+        <p class="text-dark-500 text-sm">Web Audio 实时调音</p>
+      </a>
+
+      <a href="https://tools.masyun.site/dice" class="card group text-center">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+          <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+        </div>
+        <h3 class="text-dark-100 font-medium mb-2">骰子游戏</h3>
+        <p class="text-dark-500 text-sm">随机数生成游戏</p>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

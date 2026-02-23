@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// 博客系列数据
+const blogSeries = [
+  {
+    name: 'Docker通关指南',
+    count: 15,
+    color: 'from-blue-500 to-cyan-500',
+    description: '从零开始掌握Docker容器技术，涵盖镜像、容器、网络、数据卷等核心概念',
+    platform: '微信公众号',
+    link: 'https://mp.weixin.qq.com'
+  },
+  {
+    name: 'C语言数据结构完全指南',
+    count: 20,
+    color: 'from-green-500 to-emerald-500',
+    description: '深入浅出讲解数据结构，数组、链表、栈、队列、树、图全部掌握',
+    platform: '微信公众号',
+    link: 'https://mp.weixin.qq.com'
+  },
+  {
+    name: '网络安全基础学习',
+    count: 15,
+    color: 'from-red-500 to-orange-500',
+    description: '网络安全入门系列，涵盖常见漏洞、攻击方式和防护策略',
+    platform: '微信公众号',
+    link: 'https://mp.weixin.qq.com'
+  },
+  {
+    name: 'AI时报',
+    count: 20,
+    color: 'from-purple-500 to-pink-500',
+    description: 'AI行业动态与技术趋势解读，紧跟人工智能发展前沿',
+    platform: '微信公众号',
+    link: 'https://mp.weixin.qq.com'
+  },
+  {
+    name: 'Java工程师的自我修养',
+    count: 5,
+    color: 'from-yellow-500 to-amber-500',
+    description: 'Java进阶之路，Spring Boot、MyBatis、企业级开发实践',
+    platform: '微信公众号',
+    link: 'https://mp.weixin.qq.com'
+  },
+  {
+    name: 'AI多智能体协同实战',
+    count: 3,
+    color: 'from-indigo-500 to-violet-500',
+    description: 'Multi-Agent系统设计与实现，探索AI智能体协作',
+    platform: '微信公众号',
+    link: 'https://mp.weixin.qq.com'
+  }
+];
+
+const platforms = [
+  {
+    name: '微信公众号',
+    account: '码上云开工',
+    icon: 'wechat',
+    description: '第一时间发布最新技术文章',
+    color: 'bg-green-500'
+  },
+  {
+    name: '知乎',
+    account: '架构狮与橘',
+    icon: 'zhihu',
+    description: '深度技术解读与实践分享',
+    color: 'bg-blue-500'
+  },
+  {
+    name: 'B站',
+    account: '架构狮与橘',
+    icon: 'bilibili',
+    description: '视频教程与实战演示',
+    color: 'bg-pink-500'
+  }
+];
+---
+
+<BaseLayout title="技术博客" description="郝彬珺的技术博客 - 103篇原创文章，涵盖Docker、数据结构、网络安全、AI等">
+  <section class="container mx-auto px-6 py-12">
+    <!-- 页面标题 -->
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold text-dark-100 mb-4">技术博客</h1>
+      <p class="text-dark-400 text-lg">103 篇原创技术文章 · 6 大系列合集</p>
+    </div>
+
+    <!-- 博客系列 -->
+    <section class="mb-16">
+      <h2 class="text-2xl font-bold text-dark-100 mb-8">系列文章</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {blogSeries.map((series) => (
+          <article class="card group cursor-pointer hover:border-accent-primary/50">
+            <div class={`w-full h-2 rounded-full bg-gradient-to-r ${series.color} mb-4`}></div>
+
+            <div class="flex items-start justify-between mb-3">
+              <h3 class="text-lg font-semibold text-dark-100 group-hover:text-accent-primary transition-colors">
+                {series.name}
+              </h3>
+              <span class="text-accent-primary text-sm font-medium">{series.count}篇</span>
+            </div>
+
+            <p class="text-dark-400 text-sm leading-relaxed mb-4">
+              {series.description}
+            </p>
+
+            <div class="flex items-center justify-between">
+              <span class="text-dark-500 text-xs">{series.platform}</span>
+              <a href={series.link} target="_blank" rel="noopener" class="text-accent-primary text-sm flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                阅读系列
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 平台关注 -->
+    <section class="mb-16">
+      <h2 class="text-2xl font-bold text-dark-100 mb-8">关注我</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {platforms.map((platform) => (
+          <div class="card text-center">
+            <div class={`w-16 h-16 rounded-2xl ${platform.color} flex items-center justify-center mx-auto mb-4`}>
+              {platform.icon === 'wechat' && (
+                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178A1.17 1.17 0 014.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178 1.17 1.17 0 01-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 01.598.082l1.584.926a.272.272 0 00.14.045c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 01-.023-.156.49.49 0 01.201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.004-.272-.025-.407-.032h-.655zm-2.027 2.727c.535 0 .969.44.969.983a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.434-.983.969-.983zm4.844 0c.535 0 .969.44.969.983a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.434-.983.969-.983z"/>
+                </svg>
+              )}
+              {platform.icon === 'zhihu' && (
+                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M5.721 0C2.251 0 0 2.25 0 5.719V18.28C0 21.751 2.252 24 5.721 24h12.56C21.751 24 24 21.75 24 18.281V5.72C24 2.249 21.75 0 18.281 0zm1.964 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.168h-.004c-.006.614-.013 1.227-.02 1.84h-4.61c-.1.671-.133 1.376-.133 2.11 0 .739.033 1.478.133 2.15h5.01s.066 1.163-.399 1.168H7.4c.182.673.41 1.378.681 2.11h3.672c-.018.392-.036.784-.053 1.175-.018.39-.036.78-.053 1.17l-.002.098c-.006.252.063.505.2.72.137.214.338.384.575.486.237.103.5.133.754.087.254-.046.489-.164.675-.34l3.14-3.082c.184-.18.312-.408.371-.658.06-.25.048-.51-.032-.753l-.625-1.89h2.588c.545-.006.445-1.168.445-1.168V9.03h-4.19c-.012-.615-.025-1.228-.037-1.842h4.227s.1-1.162-.445-1.168H14.71c.183-.673.41-1.377.682-2.11h3.67c.544-.005.444-1.167.444-1.167s.1-1.163-.445-1.168H7.685zm-.91 4.696h4.487c-.006.615-.012 1.228-.018 1.841H6.754c.012-.613.03-1.226.057-1.841zm-.057 3.96h4.486l-.018 1.841H6.754c.012-.613.03-1.226.057-1.841z"/>
+                </svg>
+              )}
+              {platform.icon === 'bilibili' && (
+                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 01-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 01.16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373z"/>
+                </svg>
+              )}
+            </div>
+
+            <h3 class="text-dark-100 font-medium mb-1">{platform.name}</h3>
+            <p class="text-dark-400 text-sm mb-2">{platform.account}</p>
+            <p class="text-dark-500 text-xs">{platform.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 微信公众号推荐 -->
+    <section class="card bg-gradient-to-br from-green-500/10 to-emerald-500/10 border-green-500/30">
+      <div class="flex flex-col md:flex-row items-center gap-8">
+        <div class="w-32 h-32 rounded-2xl bg-green-500/20 flex items-center justify-center flex-shrink-0">
+          <svg class="w-16 h-16 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178A1.17 1.17 0 014.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178 1.17 1.17 0 01-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 01.598.082l1.584.926a.272.272 0 00.14.045c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 01-.023-.156.49.49 0 01.201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.004-.272-.025-.407-.032h-.655zm-2.027 2.727c.535 0 .969.44.969.983a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.434-.983.969-.983zm4.844 0c.535 0 .969.44.969.983a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.434-.983.969-.983z"/>
+          </svg>
+        </div>
+
+        <div class="flex-1 text-center md:text-left">
+          <h3 class="text-xl font-semibold text-dark-100 mb-2">微信公众号：码上云开工</h3>
+          <p class="text-dark-300 mb-4">
+            第一时间获取最新技术文章，每周定期更新 Docker、AI、数据结构等系列教程。
+            <br />
+            已累计发布 <span class="text-accent-primary font-medium">103</span> 篇原创文章。
+          </p>
+          <a href="https://mp.weixin.qq.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-green-500 hover:text-green-400 transition-colors">
+            <span>前往关注</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </section>
+</BaseLayout>

@@ -1,0 +1,293 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="在线简历 - 郝彬珺" description="郝彬珺的在线简历 - AI应用开发者、全栈工程师">
+  <section class="container mx-auto px-6 py-12">
+    <!-- 简历头部 -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12">
+      <div>
+        <h1 class="text-4xl font-bold text-dark-100 mb-2">郝彬珺</h1>
+        <p class="text-xl text-accent-primary mb-4">AI应用开发工程师</p>
+        <div class="flex flex-wrap gap-4 text-dark-400 text-sm">
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            3123391178@qq.com
+          </span>
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            山西农业大学 · 山西太谷
+          </span>
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            15698630758
+          </span>
+        </div>
+      </div>
+
+      <div class="flex gap-3">
+        <a href="https://github.com/haobinjun" target="_blank" rel="noopener" class="btn-secondary flex items-center gap-2">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+          GitHub
+        </a>
+        <button onclick="window.print()" class="btn-primary flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          打印简历
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- 主内容 -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- 求职意向 -->
+        <section class="card">
+          <h2 class="text-xl font-semibold text-dark-100 mb-4 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-accent-primary/20 flex items-center justify-center">
+              <svg class="w-4 h-4 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </span>
+            求职意向
+          </h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+            <div>
+              <p class="text-dark-500">期望职位</p>
+              <p class="text-dark-200">AI应用开发工程师</p>
+            </div>
+            <div>
+              <p class="text-dark-500">期望城市</p>
+              <p class="text-dark-200">北京 / 深圳 / 杭州</p>
+            </div>
+            <div>
+              <p class="text-dark-500">实习时间</p>
+              <p class="text-dark-200">2026年暑期起</p>
+            </div>
+            <div>
+              <p class="text-dark-500">到岗时间</p>
+              <p class="text-dark-200">可协商</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 项目经历 -->
+        <section class="card">
+          <h2 class="text-xl font-semibold text-dark-100 mb-6 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-accent-primary/20 flex items-center justify-center">
+              <svg class="w-4 h-4 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </span>
+            项目经历
+          </h2>
+
+          <div class="space-y-6">
+            <!-- 项目1 -->
+            <div class="border-l-2 border-accent-primary pl-4">
+              <div class="flex items-start justify-between mb-2">
+                <h3 class="text-dark-100 font-medium">山西文旅智慧助手</h3>
+                <span class="text-accent-warning text-sm">梧桐杯省赛获奖</span>
+              </div>
+              <p class="text-dark-400 text-sm mb-2">
+                基于运营商位置信令数据的智慧文旅AI智能体系统，实现三端应用架构（政府端/景区端/游客端）
+              </p>
+              <div class="flex flex-wrap gap-2 mb-2">
+                <span class="tag text-xs">Python</span>
+                <span class="tag text-xs">RAG</span>
+                <span class="tag text-xs">Streamlit</span>
+                <span class="tag text-xs">数据分析</span>
+              </div>
+              <ul class="text-dark-500 text-sm space-y-1">
+                <li>• 处理真实信令数据 67,487 条记录</li>
+                <li>• 实现基站地理映射算法与用户画像分析</li>
+                <li>• 获第五届梧桐杯智能体大赛山西省第二名</li>
+              </ul>
+            </div>
+
+            <!-- 项目2 -->
+            <div class="border-l-2 border-accent-success pl-4">
+              <div class="flex items-start justify-between mb-2">
+                <h3 class="text-dark-100 font-medium">梦境解析平台 (DreamNexus)</h3>
+                <span class="text-accent-success text-sm">已上线</span>
+              </div>
+              <p class="text-dark-400 text-sm mb-2">
+                五阶段引导式梦境分析应用，融合心理学理论与AI对话技术
+              </p>
+              <div class="flex flex-wrap gap-2 mb-2">
+                <span class="tag text-xs">Next.js</span>
+                <span class="tag text-xs">Three.js</span>
+                <span class="tag text-xs">FastAPI</span>
+                <span class="tag text-xs">Supabase</span>
+              </div>
+              <ul class="text-dark-500 text-sm space-y-1">
+                <li>• 设计五阶段对话引导系统，提升用户体验</li>
+                <li>• 实现3D梦境可视化效果</li>
+                <li>• 完整部署流程：Vercel + 外部API</li>
+              </ul>
+            </div>
+
+            <!-- 项目3 -->
+            <div class="border-l-2 border-accent-info pl-4">
+              <div class="flex items-start justify-between mb-2">
+                <h3 class="text-dark-100 font-medium">派聪明 (PaiSmart)</h3>
+                <span class="text-accent-info text-sm">开发中</span>
+              </div>
+              <p class="text-dark-400 text-sm mb-2">
+                企业级多租户RAG知识管理系统
+              </p>
+              <div class="flex flex-wrap gap-2 mb-2">
+                <span class="tag text-xs">Spring Boot 3</span>
+                <span class="tag text-xs">Vue 3</span>
+                <span class="tag text-xs">Elasticsearch</span>
+                <span class="tag text-xs">Kafka</span>
+              </div>
+              <ul class="text-dark-500 text-sm space-y-1">
+                <li>• 学习企业级多模块Maven工程架构</li>
+                <li>• 实践完整RAG Pipeline（解析/分块/向量化/检索/生成）</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 教育背景 -->
+        <section class="card">
+          <h2 class="text-xl font-semibold text-dark-100 mb-4 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-accent-primary/20 flex items-center justify-center">
+              <svg class="w-4 h-4 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+              </svg>
+            </span>
+            教育背景
+          </h2>
+
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="text-dark-100 font-medium">山西农业大学</h3>
+              <p class="text-dark-400 text-sm">软件工程（Java企业级应用开发方向）</p>
+            </div>
+            <div class="text-right">
+              <p class="text-dark-300 text-sm">2024.09 - 至今</p>
+              <p class="text-dark-500 text-sm">大二在读</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 侧边栏 -->
+      <aside class="space-y-6">
+        <!-- 技能标签 -->
+        <div class="card">
+          <h3 class="text-lg font-semibold text-dark-100 mb-4">技术技能</h3>
+
+          <div class="space-y-4">
+            <div>
+              <h4 class="text-dark-400 text-sm mb-2">AI/RAG</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag-accent text-xs">RAG架构</span>
+                <span class="tag-accent text-xs">Agent开发</span>
+                <span class="tag-accent text-xs">Prompt Engineering</span>
+                <span class="tag-accent text-xs">向量数据库</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-dark-400 text-sm mb-2">后端</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag text-xs">Spring Boot</span>
+                <span class="tag text-xs">MyBatis-Plus</span>
+                <span class="tag text-xs">FastAPI</span>
+                <span class="tag text-xs">MySQL</span>
+                <span class="tag text-xs">Redis</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-dark-400 text-sm mb-2">前端</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag text-xs">Vue 3</span>
+                <span class="tag text-xs">TypeScript</span>
+                <span class="tag text-xs">Next.js</span>
+                <span class="tag text-xs">Tailwind CSS</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-dark-400 text-sm mb-2">工具</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag text-xs">Docker</span>
+                <span class="tag text-xs">Nginx</span>
+                <span class="tag text-xs">Git</span>
+                <span class="tag text-xs">Linux</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 荣誉证书 -->
+        <div class="card">
+          <h3 class="text-lg font-semibold text-dark-100 mb-4">荣誉证书</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-accent-warning mt-2"></span>
+              <span class="text-dark-300 text-sm">第五届梧桐杯智能体大赛 山西省第二名</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-accent-info mt-2"></span>
+              <span class="text-dark-300 text-sm">全国大学生统计建模比赛 省赛入围</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-accent-primary mt-2"></span>
+              <span class="text-dark-300 text-sm">入党积极分子</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 其他 -->
+        <div class="card">
+          <h3 class="text-lg font-semibold text-dark-100 mb-4">其他</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-accent-success mt-2"></span>
+              <span class="text-dark-300">微信公众号「码上云开工」103篇原创文章</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-accent-success mt-2"></span>
+              <span class="text-dark-300">Obsidian知识库连续35+天记录</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-accent-success mt-2"></span>
+              <span class="text-dark-300">全平台技术内容创作者</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @media print {
+    header, footer, button, .btn-primary, .btn-secondary {
+      display: none !important;
+    }
+    body {
+      background: white !important;
+    }
+    .card {
+      break-inside: avoid;
+      border: 1px solid #e5e7eb;
+      box-shadow: none;
+    }
+  }
+</style>

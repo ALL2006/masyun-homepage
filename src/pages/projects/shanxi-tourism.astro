@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const project = {
+  name: '山西文旅智慧助手',
+  subtitle: '第五届梧桐杯智能体大赛 山西省获奖作品',
+  status: '获奖',
+  statusColor: 'warning',
+
+  overview: '基于运营商位置信令数据的智慧文旅AI智能体系统，为文旅管理部门、景区运营方和游客提供智能决策支持。',
+
+  techStack: {
+    backend: ['Python 3.12', 'Pandas', 'GeoPandas', 'Streamlit', 'FastAPI'],
+    ai: ['RAG架构', '向量数据库', 'LLM API', 'Prompt Engineering'],
+    data: ['运营商信令数据', 'POI数据', '地理围栏算法']
+  },
+
+  features: [
+    {
+      title: '三端应用架构',
+      description: '政府端、景区端、游客端三种角色，满足不同用户群体的需求',
+      icon: 'layers'
+    },
+    {
+      title: '智能数据融合',
+      description: '多源数据融合架构，整合运营商信令、POI、气象等多维数据',
+      icon: 'database'
+    },
+    {
+      title: 'RAG智能问答',
+      description: '基于RAG架构的智能问答系统，支持自然语言交互',
+      icon: 'chat'
+    },
+    {
+      title: '用户画像分析',
+      description: '智能用户画像系统，分析游客行为特征和偏好',
+      icon: 'users'
+    }
+  ],
+
+  achievements: [
+    '第五届梧桐杯智能体大赛 山西省第二名',
+    '处理真实信令数据 67,487 条记录',
+    '实现基站地理映射算法',
+    '构建完整的三端应用架构'
+  ],
+
+  links: {
+    demo: 'https://api.masyun.site/shanxi',
+    github: 'https://github.com/haobinjun/shanxi-travel-agent'
+  }
+};
+
+const icons = {
+  layers: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />`,
+  database: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />`,
+  chat: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />`,
+  users: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />`
+};
+---
+
+<BaseLayout title={project.name} description={project.overview}>
+  <article class="container mx-auto px-6 py-12">
+    <!-- 返回按钮 -->
+    <a href="/projects" class="inline-flex items-center gap-2 text-dark-400 hover:text-accent-primary transition-colors mb-8">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+      返回项目列表
+    </a>
+
+    <!-- 项目头部 -->
+    <header class="mb-12">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent-warning/20 to-orange-500/20 flex items-center justify-center">
+          <svg class="w-8 h-8 text-accent-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-dark-100">{project.name}</h1>
+          <p class="text-dark-400 mt-1">{project.subtitle}</p>
+        </div>
+        <span class="ml-auto px-4 py-2 bg-accent-warning/20 text-accent-warning rounded-full font-medium">
+          {project.status}
+        </span>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- 主内容 -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- 项目概述 -->
+        <section class="card">
+          <h2 class="text-xl font-semibold text-dark-100 mb-4">项目概述</h2>
+          <p class="text-dark-300 leading-relaxed">{project.overview}</p>
+        </section>
+
+        <!-- 核心功能 -->
+        <section class="card">
+          <h2 class="text-xl font-semibold text-dark-100 mb-6">核心功能</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {project.features.map((feature) => (
+              <div class="flex gap-4 p-4 bg-dark-800/50 rounded-xl">
+                <div class="w-10 h-10 rounded-lg bg-accent-primary/20 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={icons[feature.icon]} />
+                </div>
+                <div>
+                  <h3 class="text-dark-100 font-medium mb-1">{feature.title}</h3>
+                  <p class="text-dark-400 text-sm">{feature.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 项目成果 -->
+        <section class="card">
+          <h2 class="text-xl font-semibold text-dark-100 mb-4">项目成果</h2>
+          <ul class="space-y-3">
+            {project.achievements.map((achievement) => (
+              <li class="flex items-center gap-3 text-dark-300">
+                <svg class="w-5 h-5 text-accent-success flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                {achievement}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <!-- 侧边栏 -->
+      <aside class="space-y-6">
+        <!-- 技术栈 -->
+        <div class="card">
+          <h3 class="text-lg font-semibold text-dark-100 mb-4">技术栈</h3>
+
+          <div class="space-y-4">
+            <div>
+              <h4 class="text-dark-400 text-sm mb-2">后端 & 数据</h4>
+              <div class="flex flex-wrap gap-2">
+                {project.techStack.backend.map((tech) => (
+                  <span class="tag">{tech}</span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-dark-400 text-sm mb-2">AI 能力</h4>
+              <div class="flex flex-wrap gap-2">
+                {project.techStack.ai.map((tech) => (
+                  <span class="tag-accent">{tech}</span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-dark-400 text-sm mb-2">数据源</h4>
+              <div class="flex flex-wrap gap-2">
+                {project.techStack.data.map((tech) => (
+                  <span class="tag">{tech}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 链接 -->
+        <div class="card">
+          <h3 class="text-lg font-semibold text-dark-100 mb-4">相关链接</h3>
+          <div class="space-y-3">
+            <a href={project.links.demo} target="_blank" rel="noopener" class="btn-primary w-full text-center block">
+              在线演示
+            </a>
+            <a href={project.links.github} target="_blank" rel="noopener" class="btn-secondary w-full text-center flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+              GitHub 源码
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
