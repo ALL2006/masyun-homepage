@@ -4,37 +4,92 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const skills = [
   { name: 'AI/RAG', level: 95, description: 'RAG架构设计、Agent开发、Prompt Engineering、向量数据库' },
   { name: 'Java后端', level: 80, description: 'Spring Boot、MyBatis-Plus、REST API、Maven多模块' },
-  { name: '前端开发', level: 80, description: 'Vue 3、TypeScript、Vite、Naive UI、Tailwind CSS' },
+  { name: '前端开发', level: 80, description: 'Vue 3、React、TypeScript、Vite、Tailwind CSS' },
   { name: '部署运维', level: 80, description: 'Docker、Nginx、Vercel、GitHub Actions、Linux' },
-  { name: '移动端', level: 60, description: 'Android应用开发、响应式设计' },
+  { name: '移动端', level: 60, description: 'Android应用开发、Electron桌面应用' },
   { name: '算法', level: 50, description: '数据结构、LeetCode刷题中' }
 ];
 
 const timeline = [
   {
+    date: '2024年9月',
+    title: '入学大学',
+    description: '进入山西农业大学软件工程专业，开始系统性学习软件开发'
+  },
+  {
+    date: '2024年9月-2025年1月',
+    title: '探索期',
+    description: '对网络安全产生兴趣，自学虚拟机配置、Linux基础、网络协议等知识'
+  },
+  {
     date: '2025年9月',
-    title: '转型 AI 编程',
-    description: '快速抓住AI编程趋势，开始系统学习 RAG、Agent 等技术'
+    title: '转型AI编程',
+    description: '敏锐捕捉AI编程趋势，果断转型并系统学习RAG、Agent、Prompt Engineering'
+  },
+  {
+    date: '2025年9月',
+    title: '首个RAG项目',
+    description: '完成技术派学习项目，掌握RAG基础架构和LangChain框架'
+  },
+  {
+    date: '2025年10月',
+    title: '山西文旅项目启动',
+    description: '开始开发山西文旅智慧助手，为梧桐杯智能体大赛做准备'
+  },
+  {
+    date: '2025年10月',
+    title: '开启内容创作',
+    description: '创建微信公众号「码上云开工」，开始技术文章写作，同时启动风水AI项目'
   },
   {
     date: '2025年11月',
-    title: '梧桐杯智能体大赛',
-    description: '山西文旅智慧助手项目，预赛第4名晋级山西省总决赛'
+    title: '梦境解析平台开发',
+    description: '启动DreamScape项目，融合心理学理论与AI对话技术'
+  },
+  {
+    date: '2025年11月',
+    title: '梧桐杯预赛晋级',
+    description: '山西文旅智慧助手预赛第4名，成功晋级山西省总决赛'
   },
   {
     date: '2025年12月',
     title: '梦境解析平台上线',
-    description: 'DreamNexus 项目部署到 Vercel，实现从开发到上线的完整流程'
+    description: 'DreamNexus部署到Vercel，实现从开发到上线的完整流程，获得真实用户'
+  },
+  {
+    date: '2025年12月',
+    title: '梧桐杯省一等奖',
+    description: '山西文旅智慧助手荣获第五届梧桐杯智能体大赛山西省一等奖'
+  },
+  {
+    date: '2025年12月',
+    title: '企业级项目实践',
+    description: '启动派聪明（PaiSmart）企业级多租户RAG知识管理系统，深入Java后端开发'
   },
   {
     date: '2026年1月',
+    title: '短视频创作启动',
+    description: '全平台账号「架构狮与橘」启动，抖音/快手/B站/小红书/知乎多平台运营'
+  },
+  {
+    date: '2026年1月',
+    title: '跨平台应用开发',
+    description: '大学生记账本v0.3.0发布，支持Windows/macOS/Android三平台'
+  },
+  {
+    date: '2026年2月',
     title: '内容创作突破',
-    description: '微信公众号累计发布 103 篇技术文章，全平台运营'
+    description: '微信公众号累计发布149篇原创文章，短视频平台累计63个视频，总播放量35000+'
   },
   {
     date: '2026年2月',
     title: '个人工作台上线',
-    description: 'masyun.site 正式上线，整合所有项目和技术内容'
+    description: 'masyun.site正式上线，整合所有项目、技术内容和在线工具'
+  },
+  {
+    date: '2026年2月',
+    title: '国赛备赛中',
+    description: '正在准备梧桐杯智能体大赛国赛，同时开放求职，寻找AI应用开发实习机会'
   }
 ];
 
@@ -43,6 +98,13 @@ const contacts = [
   { label: '学校', value: '山西农业大学 · 软件工程', icon: 'school' },
   { label: '年级', value: '大二（2024级）', icon: 'calendar' },
   { label: '政治面貌', value: '入党积极分子', icon: 'star' }
+];
+
+const achievements = [
+  { value: '9+', label: '实战项目' },
+  { value: '149', label: '技术文章' },
+  { value: '63', label: '短视频' },
+  { value: '省一等奖', label: '竞赛获奖' }
 ];
 ---
 
@@ -62,12 +124,16 @@ const contacts = [
           <p class="text-dark-400 leading-relaxed mb-6">
             我相信技术敏感度和执行力比学历更重要。在2025年9月，我敏锐地捕捉到AI编程的趋势，
             快速转型并深入学习了 RAG、Agent、Prompt Engineering 等核心技术。
-            目前已独立完成 7 个实战项目，其中山西文旅智慧助手获得了梧桐杯山西省第二名。
+            目前已独立完成 <span class="text-accent-primary">9个实战项目</span>，
+            其中山西文旅智慧助手获得了<span class="text-accent-warning">梧桐杯山西省一等奖</span>，
+            正在准备国赛。
           </p>
 
           <p class="text-dark-400 leading-relaxed mb-6">
             除了编码，我还是一名技术内容创作者。在微信公众号「码上云开工」上，
-            我持续分享 Docker、数据结构、网络安全、AI 等系列教程，累计发布 103 篇原创文章。
+            我持续分享 Docker、数据结构、网络安全、AI 等系列教程，
+            累计发布 <span class="text-accent-primary">149篇原创文章</span>，
+            全平台短视频账号「架构狮与橘」累计发布 <span class="text-accent-primary">63个视频</span>。
           </p>
 
           <p class="text-dark-400 leading-relaxed">
@@ -114,6 +180,18 @@ const contacts = [
           ))}
         </div>
 
+        <!-- 成就数据 -->
+        <div class="mt-6 pt-6 border-t border-dark-700">
+          <div class="grid grid-cols-2 gap-4">
+            {achievements.map((item) => (
+              <div class="text-center">
+                <div class="text-2xl font-bold gradient-text">{item.value}</div>
+                <div class="text-dark-500 text-xs">{item.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div class="mt-6 pt-6 border-t border-dark-700">
           <a href="/resume" class="btn-primary w-full text-center block">
             查看在线简历
@@ -152,13 +230,13 @@ const contacts = [
 
       <div class="relative">
         <!-- 时间线 -->
-        <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-dark-700 transform md:-translate-x-1/2"></div>
+        <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-accent-primary via-accent-secondary to-accent-info transform md:-translate-x-1/2"></div>
 
         <div class="space-y-8">
           {timeline.map((item, index) => (
-            <div class={`relative flex items-center ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+            <div class={`relative flex items-center ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} page-load-animation`} style={`animation-delay: ${index * 0.1}s`}>
               <!-- 时间点 -->
-              <div class="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-accent-primary border-4 border-dark-950 transform md:-translate-x-1/2 z-10"></div>
+              <div class="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-gradient-to-br from-accent-primary to-accent-secondary border-4 border-dark-950 transform md:-translate-x-1/2 z-10"></div>
 
               <!-- 内容卡片 -->
               <div class={`ml-8 md:ml-0 md:w-1/2 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'}`}>
@@ -186,7 +264,7 @@ const contacts = [
             </svg>
           </div>
           <h3 class="text-dark-100 font-medium mb-2">技术敏感度高</h3>
-          <p class="text-dark-400 text-sm">快速捕捉AI编程趋势，果断转型并深入学习</p>
+          <p class="text-dark-400 text-sm">2025年9月敏锐捕捉AI编程趋势，果断转型深入学习</p>
         </div>
 
         <div class="card text-center">
@@ -196,7 +274,7 @@ const contacts = [
             </svg>
           </div>
           <h3 class="text-dark-100 font-medium mb-2">执行力超强</h3>
-          <p class="text-dark-400 text-sm">7个实战项目从想法到落地，说干就干</p>
+          <p class="text-dark-400 text-sm">9个实战项目从想法到落地，梧桐杯省一等奖</p>
         </div>
 
         <div class="card text-center">
@@ -206,7 +284,7 @@ const contacts = [
             </svg>
           </div>
           <h3 class="text-dark-100 font-medium mb-2">持续输出</h3>
-          <p class="text-dark-400 text-sm">103篇技术文章，35+天连续学习记录</p>
+          <p class="text-dark-400 text-sm">149篇技术文章，63个短视频，全平台35000+播放</p>
         </div>
       </div>
     </section>
