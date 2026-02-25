@@ -19,10 +19,24 @@ if sys.platform == 'win32':
 
 PROJECT_DIR = Path(__file__).parent.parent
 DATA_FILE = PROJECT_DIR / "src" / "data" / "articles.json"
-TOKEN = "963540401"
 
-# Cookie文件路径
+# Cookie和Token文件路径
 COOKIE_FILE = PROJECT_DIR / "scripts" / "cookie.txt"
+TOKEN_FILE = PROJECT_DIR / "scripts" / "token.txt"
+
+# 默认Token
+DEFAULT_TOKEN = "963540401"
+
+
+def get_token():
+    """读取保存的Token"""
+    if TOKEN_FILE.exists():
+        with open(TOKEN_FILE, "r") as f:
+            return f.read().strip()
+    return DEFAULT_TOKEN
+
+
+TOKEN = get_token()
 
 
 def get_cookie_from_file():
