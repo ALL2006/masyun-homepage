@@ -11,7 +11,7 @@ const allProjects = [
     status: '省一等奖',
     statusColor: 'warning' as const,
     highlights: ['山西省一等奖', '3D地图可视化', '三端应用架构'],
-    link: '/projects/shanxi-tourism',
+    link: null,  // 暂时禁用
     demo: null,
     github: 'https://github.com/haobinjun/shanxi-travel-agent'
   },
@@ -23,7 +23,7 @@ const allProjects = [
     status: '国赛备赛',
     statusColor: 'info' as const,
     highlights: ['8家上市公司数据', '智能问数系统', '股票行情分析'],
-    link: '/projects/tourism-finance',
+    link: null,  // 暂时禁用
     demo: null,
     github: null
   },
@@ -155,9 +155,15 @@ const statusColors = {
 
           <!-- 操作按钮 -->
           <div class="flex gap-3">
-            <a href={project.link} class="btn-primary text-sm py-2 px-4">
-              查看详情
-            </a>
+            {project.link ? (
+              <a href={project.link} class="btn-primary text-sm py-2 px-4">
+                查看详情
+              </a>
+            ) : (
+              <span class="btn-secondary text-sm py-2 px-4 opacity-50 cursor-not-allowed">
+                暂未开放
+              </span>
+            )}
             {project.demo && (
               <a href={project.demo} target="_blank" rel="noopener" class="btn-secondary text-sm py-2 px-4 flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

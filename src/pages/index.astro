@@ -9,7 +9,7 @@ const projects = [
     description: '第19届中国大学生计算机设计大赛参赛作品，文旅上市公司运营数据分析与决策支持系统',
     tags: ['Vue 3', 'FastAPI', '数据分析', 'AI'],
     status: '国赛备赛',
-    link: '/projects/tourism-finance',
+    link: null,  // 暂时禁用跳转
     demo: null
   },
   {
@@ -18,7 +18,7 @@ const projects = [
     description: '第五届梧桐杯智能体大赛山西省一等奖，3D可视化智慧文旅AI智能体系统',
     tags: ['React', 'Three.js', 'RAG', '知识图谱'],
     status: '省一等奖',
-    link: '/projects/shanxi-tourism',
+    link: null,  // 暂时禁用跳转
     demo: null
   },
   {
@@ -162,41 +162,82 @@ const blogSeries = [
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {projects.map((project) => (
-        <a href={project.link} class="project-card group">
-          <div class="flex items-start justify-between mb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-primary/20 to-accent-secondary/20 flex items-center justify-center">
-                <svg class="w-6 h-6 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-lg font-semibold text-dark-100 group-hover:text-accent-primary transition-colors">
-                  {project.name}
-                </h3>
-                <span class={`text-xs px-2 py-0.5 rounded-full ${
-                  project.status === '已上线' ? 'bg-accent-success/20 text-accent-success' :
-                  project.status === '省一等奖' ? 'bg-accent-warning/20 text-accent-warning' :
-                  project.status === '国赛备赛' ? 'bg-accent-info/20 text-accent-info' :
-                  project.status === '开发中' ? 'bg-accent-info/20 text-accent-info' :
-                  'bg-dark-700 text-dark-400'
-                }`}>
-                  {project.status}
-                </span>
+        project.link ? (
+          <a href={project.link} class="project-card group">
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-primary/20 to-accent-secondary/20 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-dark-100 group-hover:text-accent-primary transition-colors">
+                    {project.name}
+                  </h3>
+                  <span class={`text-xs px-2 py-0.5 rounded-full ${
+                    project.status === '已上线' ? 'bg-accent-success/20 text-accent-success' :
+                    project.status === '省一等奖' ? 'bg-accent-warning/20 text-accent-warning' :
+                    project.status === '国赛备赛' ? 'bg-accent-info/20 text-accent-info' :
+                    project.status === '开发中' ? 'bg-accent-info/20 text-accent-info' :
+                    'bg-dark-700 text-dark-400'
+                  }`}>
+                    {project.status}
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <p class="text-dark-400 text-sm leading-relaxed mb-4">
-            {project.description}
-          </p>
+            <p class="text-dark-400 text-sm leading-relaxed mb-4">
+              {project.description}
+            </p>
 
-          <div class="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span class="tag">{tag}</span>
-            ))}
+            <div class="flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          </a>
+        ) : (
+          <div class="project-card group opacity-60 cursor-not-allowed relative">
+            <div class="absolute top-4 right-4 text-xs px-2 py-1 rounded-full bg-dark-700 text-dark-400">
+              暂未开放
+            </div>
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-primary/20 to-accent-secondary/20 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-dark-100">
+                    {project.name}
+                  </h3>
+                  <span class={`text-xs px-2 py-0.5 rounded-full ${
+                    project.status === '已上线' ? 'bg-accent-success/20 text-accent-success' :
+                    project.status === '省一等奖' ? 'bg-accent-warning/20 text-accent-warning' :
+                    project.status === '国赛备赛' ? 'bg-accent-info/20 text-accent-info' :
+                    project.status === '开发中' ? 'bg-accent-info/20 text-accent-info' :
+                    'bg-dark-700 text-dark-400'
+                  }`}>
+                    {project.status}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-dark-400 text-sm leading-relaxed mb-4">
+              {project.description}
+            </p>
+
+            <div class="flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
           </div>
-        </a>
+        )
       ))}
     </div>
 
