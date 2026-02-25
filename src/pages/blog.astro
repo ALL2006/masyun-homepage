@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import articlesData from '../data/articles.json';
 
-// 博客系列数据（更新于2026年2月，累计149篇）
+// 博客系列数据（更新于2026年2月，累计179篇）
 const blogSeries = [
   {
     name: 'Docker通关指南',
@@ -29,7 +30,7 @@ const blogSeries = [
   },
   {
     name: 'AI前沿观察',
-    count: 26,
+    count: 30,
     color: 'from-purple-500 to-pink-500',
     description: 'AI行业动态与技术趋势解读，紧跟人工智能发展前沿',
     platform: '微信公众号',
@@ -45,7 +46,7 @@ const blogSeries = [
   },
   {
     name: 'Claude Code深度解析',
-    count: 6,
+    count: 8,
     color: 'from-cyan-500 to-blue-500',
     description: 'Claude Code配置教程、Skills系统实战、Agent Teams详解',
     platform: '微信公众号',
@@ -61,7 +62,7 @@ const blogSeries = [
   },
   {
     name: '机器学习基础系列',
-    count: 3,
+    count: 5,
     color: 'from-emerald-500 to-teal-500',
     description: '机器学习基础、深度学习实战、强化学习入门',
     platform: '微信公众号',
@@ -76,6 +77,24 @@ const blogSeries = [
     link: 'https://mp.weixin.qq.com'
   }
 ];
+
+// 最新文章（取前20篇）
+const latestArticles = articlesData.slice(0, 20);
+
+// 格式化时间戳为日期
+function formatDate(timestamp: number): string {
+  const date = new Date(timestamp * 1000);
+  return date.toLocaleDateString('zh-CN', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  });
+}
+
+// 移除标题的书名号
+function cleanTitle(title: string): string {
+  return title.replace(/《/g, '').replace(/》/g, '');
+}
 
 const platforms = [
   {
@@ -100,15 +119,90 @@ const platforms = [
     color: 'bg-pink-500'
   }
 ];
+
+const totalArticles = articlesData.length;
 ---
 
-<BaseLayout title="技术博客" description="郝彬珺的技术博客 - 149篇原创文章，涵盖Docker、数据结构、网络安全、AI、RAG等">
+<BaseLayout title="技术博客" description="郝彬珺的技术博客 - 179篇原创文章，涵盖Docker、数据结构、网络安全、AI、RAG等">
   <section class="container mx-auto px-6 py-12">
     <!-- 页面标题 -->
     <div class="mb-12">
       <h1 class="text-4xl font-bold text-dark-100 mb-4">技术博客</h1>
-      <p class="text-dark-400 text-lg">149 篇原创技术文章 · 9 大系列合集</p>
+      <p class="text-dark-400 text-lg">{totalArticles} 篇原创技术文章 · 9 大系列合集</p>
     </div>
+
+    <!-- 最新文章 -->
+    <section class="mb-16">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold text-dark-100">最新文章</h2>
+        <span class="text-dark-500 text-sm">实时更新</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {latestArticles.map((article, index) => (
+          <a
+            href={article.link}
+            target="_blank"
+            rel="noopener"
+            class="card group hover:border-accent-primary/50 transition-all duration-300"
+          >
+            <div class="flex gap-4">
+              {article.cover && (
+                <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-dark-800">
+                  <img
+                    src={article.cover}
+                    alt={cleanTitle(article.title)}
+                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h3 class="text-dark-100 font-medium group-hover:text-accent-primary transition-colors line-clamp-2">
+                    {cleanTitle(article.title)}
+                  </h3>
+                  {index < 3 && (
+                    <span class="flex-shrink-0 text-xs px-2 py-0.5 rounded-full bg-accent-primary/20 text-accent-primary">
+                      NEW
+                    </span>
+                  )}
+                </div>
+                {article.digest && (
+                  <p class="text-dark-500 text-sm line-clamp-2 mb-2">
+                    {article.digest}
+                  </p>
+                )}
+                <div class="flex items-center justify-between text-xs text-dark-500">
+                  <span>{formatDate(article.create_time)}</span>
+                  <span class="flex items-center gap-1 text-accent-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                    阅读全文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- 查看更多 -->
+      <div class="mt-8 text-center">
+        <a
+          href="https://mp.weixin.qq.com"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-2 px-6 py-3 bg-dark-800 hover:bg-dark-700 text-dark-200 rounded-lg transition-colors"
+        >
+          <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178A1.17 1.17 0 014.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178 1.17 1.17 0 01-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 01.598.082l1.584.926a.272.272 0 00.14.045c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 01-.023-.156.49.49 0 01.201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.004-.272-.025-.407-.032h-.655zm-2.027 2.727c.535 0 .969.44.969.983a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.434-.983.969-.983zm4.844 0c.535 0 .969.44.969.983a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.434-.983.969-.983z"/>
+          </svg>
+          在微信公众号查看全部 {totalArticles} 篇文章
+        </a>
+      </div>
+    </section>
 
     <!-- 博客系列 -->
     <section class="mb-16">
@@ -191,7 +285,7 @@ const platforms = [
           <p class="text-dark-300 mb-4">
             第一时间获取最新技术文章，每周定期更新 Docker、AI、RAG、数据结构等系列教程。
             <br />
-            已累计发布 <span class="text-accent-primary font-medium">149</span> 篇原创文章，63个技术短视频。
+            已累计发布 <span class="text-accent-primary font-medium">{totalArticles}</span> 篇原创文章，63个技术短视频。
           </p>
           <a href="https://mp.weixin.qq.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-green-500 hover:text-green-400 transition-colors">
             <span>前往关注</span>
@@ -204,3 +298,12 @@ const platforms = [
     </section>
   </section>
 </BaseLayout>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
