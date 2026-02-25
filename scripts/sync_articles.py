@@ -69,7 +69,23 @@ def get_wechat_cookies_from_edge():
 
     # 复制Cookie数据库（避免锁定）
     temp_cookie_path = Path("temp_cookies.db")
-    shutil.copy2(EDGE_COOKIE_PATH, temp_cookie_path)
+
+    # 检查Edge是否在运行
+    import subprocess
+    result = subprocess.run(['tasklist', '/FI', 'IMAGENAME eq msedge.exe'], capture_output=True, text=True)
+    if 'msedge.exe' in result.stdout:
+        print("\n⚠️ 检测到Edge浏览器正在运行！")
+        print("请先关闭Edge浏览器后重试（Cookie文件被锁定）")
+        print("\n或者你可以：")
+        print("1. 关闭Edge浏览器")
+        print("2. 重新运行此脚本")
+        return None
+
+    try:
+        shutil.copy2(EDGE_COOKIE_PATH, temp_cookie_path)
+    except PermissionError:
+        print("\n❌ 无法读取Cookie文件，请确保Edge浏览器已完全关闭")
+        return None
 
     try:
         # 获取加密密钥
