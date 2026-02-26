@@ -137,10 +137,10 @@ const blogSeries = [
           <span class="text-blue-400 text-sm font-medium">开放求职中</span>
         </div>
 
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold">
-          <span class="text-dark-100" id="typewriter-greeting"></span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+          <span class="text-dark-100">你好，我是</span>
           <br />
-          <span class="gradient-text" id="typewriter-name"></span>
+          <span class="gradient-text">郝彬珺</span>
         </h1>
 
         <p class="text-xl text-dark-300 leading-relaxed">
@@ -352,25 +352,42 @@ const blogSeries = [
     </div>
   </section>
 
-  <!-- 访客地图 Section -->
+  <!-- 访客统计 Section -->
   <section class="container mx-auto px-6 py-20">
     <div class="text-center mb-12 scroll-animate">
       <h2 class="text-3xl font-bold text-dark-100 mb-2">访客足迹</h2>
-      <p class="text-dark-400">来自世界各地的访客</p>
+      <p class="text-dark-400">感谢每一位访客</p>
     </div>
 
-    <div class="visitor-map-container p-6 scroll-animate">
-      <!-- 使用 clustrmaps 访客地图服务 -->
-      <div class="flex justify-center">
-        <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=placeholder&cl=ffffff&w=a"></script>
-      </div>
-      <!-- 备用：如果 clustrmaps 不可用，显示占位内容 -->
-      <noscript>
-        <div class="text-center py-12">
-          <p class="text-dark-400">访客地图加载中...</p>
-          <p class="text-dark-500 text-sm mt-2">请启用 JavaScript 以查看访客地图</p>
+    <div class="visitor-map-container p-8 scroll-animate">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <!-- 访客数据由不蒜子提供 -->
+        <div class="space-y-2">
+          <div class="text-3xl font-bold gradient-text" id="busuanzi_value_site_pv">-</div>
+          <div class="text-dark-400 text-sm">总访问量</div>
         </div>
-      </noscript>
+        <div class="space-y-2">
+          <div class="text-3xl font-bold gradient-text" id="busuanzi_value_site_uv">-</div>
+          <div class="text-dark-400 text-sm">访客数</div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-3xl font-bold text-blue-400">{totalArticles}</div>
+          <div class="text-dark-400 text-sm">原创文章</div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-3xl font-bold text-green-400">9+</div>
+          <div class="text-dark-400 text-sm">实战项目</div>
+        </div>
+      </div>
+
+      <!-- 访客来源提示 -->
+      <div class="mt-8 pt-6 border-t border-dark-700/50 text-center">
+        <p class="text-dark-500 text-sm">
+          本站已稳定运行 · 数据由
+          <span class="text-dark-400">不蒜子</span>
+          提供统计支持
+        </p>
+      </div>
     </div>
   </section>
 
@@ -457,40 +474,8 @@ const blogSeries = [
   </section>
 </BaseLayout>
 
-<!-- 打字机效果、鼠标光晕和滚动动画脚本 -->
+<!-- 鼠标光晕和滚动动画脚本 -->
 <script>
-  // 打字机效果 - 完整的"你好，我是郝彬珺"
-  const greetingElement = document.getElementById('typewriter-greeting');
-  const nameElement = document.getElementById('typewriter-name');
-  const greeting = '你好，我是';
-  const name = '郝彬珺';
-  let charIndex = 0;
-  let isTypingGreeting = true;
-
-  function typeWriter() {
-    if (isTypingGreeting) {
-      if (charIndex < greeting.length) {
-        greetingElement!.textContent = greeting.substring(0, charIndex + 1);
-        charIndex++;
-        setTimeout(typeWriter, 120);
-      } else {
-        // 问候语完成，开始打印名字
-        isTypingGreeting = false;
-        charIndex = 0;
-        setTimeout(typeWriter, 300);
-      }
-    } else {
-      if (charIndex < name.length) {
-        nameElement!.textContent = name.substring(0, charIndex + 1);
-        charIndex++;
-        setTimeout(typeWriter, 200);
-      }
-    }
-  }
-
-  // 页面加载后启动打字机
-  setTimeout(typeWriter, 500);
-
   // 鼠标跟随光晕
   const mouseGlow = document.getElementById('mouse-glow');
   let mouseX = 0;
