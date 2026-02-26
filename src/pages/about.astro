@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+// 从 articles.json 动态获取文章数量
+import articlesData from '../data/articles.json';
+const totalArticles = articlesData.length;
+
 const skills = [
   { name: 'AI/RAG', level: 95, description: 'RAG架构设计、Agent开发、Prompt Engineering、向量数据库' },
   { name: 'Java后端', level: 80, description: 'Spring Boot、MyBatis-Plus、REST API、Maven多模块' },
@@ -68,18 +72,13 @@ const timeline = [
   },
   {
     date: '2026年1月',
-    title: '短视频创作启动',
-    description: '全平台账号「架构狮与橘」启动，抖音/快手/B站/小红书/知乎多平台运营'
-  },
-  {
-    date: '2026年1月',
     title: '跨平台应用开发',
     description: '大学生记账本v0.3.0发布，支持Windows/macOS/Android三平台'
   },
   {
     date: '2026年2月',
     title: '内容创作突破',
-    description: '微信公众号累计发布149篇原创文章，短视频平台累计63个视频，总播放量35000+'
+    description: `微信公众号累计发布${totalArticles}篇原创技术文章，持续输出高质量内容`
   },
   {
     date: '2026年2月',
@@ -102,8 +101,7 @@ const contacts = [
 
 const achievements = [
   { value: '9+', label: '实战项目' },
-  { value: '149', label: '技术文章' },
-  { value: '63', label: '短视频' },
+  { value: totalArticles.toString(), label: '技术文章' },
   { value: '省一等奖', label: '竞赛获奖' }
 ];
 ---
@@ -132,8 +130,7 @@ const achievements = [
           <p class="text-dark-400 leading-relaxed mb-6">
             除了编码，我还是一名技术内容创作者。在微信公众号「码上云开工」上，
             我持续分享 Docker、数据结构、网络安全、AI 等系列教程，
-            累计发布 <span class="text-accent-primary">149篇原创文章</span>，
-            全平台短视频账号「架构狮与橘」累计发布 <span class="text-accent-primary">63个视频</span>。
+            累计发布 <span class="text-accent-primary">{totalArticles}篇原创文章</span>。
           </p>
 
           <p class="text-dark-400 leading-relaxed">
@@ -284,7 +281,7 @@ const achievements = [
             </svg>
           </div>
           <h3 class="text-dark-100 font-medium mb-2">持续输出</h3>
-          <p class="text-dark-400 text-sm">149篇技术文章，63个短视频，全平台35000+播放</p>
+          <p class="text-dark-400 text-sm">{totalArticles}篇技术文章，持续分享AI开发经验</p>
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import articlesData from '../data/articles.json';
 
-// 博客系列数据（更新于2026年2月，累计179篇）
+// 博客系列数据（从 articles.json 动态获取）
 const blogSeries = [
   {
     name: 'Docker通关指南',
@@ -123,7 +123,7 @@ const platforms = [
 const totalArticles = articlesData.length;
 ---
 
-<BaseLayout title="技术博客" description="郝彬珺的技术博客 - 179篇原创文章，涵盖Docker、数据结构、网络安全、AI、RAG等">
+<BaseLayout title="技术博客" description={`郝彬珺的技术博客 - ${totalArticles}篇原创文章，涵盖Docker、数据结构、网络安全、AI、RAG等`}>
   <section class="container mx-auto px-6 py-12">
     <!-- 页面标题 -->
     <div class="mb-12">
@@ -281,7 +281,7 @@ const totalArticles = articlesData.length;
           <p class="text-dark-300 mb-4">
             第一时间获取最新技术文章，每周定期更新 Docker、AI、RAG、数据结构等系列教程。
             <br />
-            已累计发布 <span class="text-accent-primary font-medium">{totalArticles}</span> 篇原创文章，63个技术短视频。
+            已累计发布 <span class="text-accent-primary font-medium">{totalArticles}</span> 篇原创技术文章。
           </p>
           <a href="https://mp.weixin.qq.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-green-500 hover:text-green-400 transition-colors">
             <span>前往关注</span>
