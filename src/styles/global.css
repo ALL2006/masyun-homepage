@@ -93,6 +93,115 @@
     75% { transform: translate(30px, 10px) scale(1.05); }
   }
 
+  /* 打字机效果 */
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #6366f1; }
+  }
+
+  /* 滚动入场动画 */
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes bounceIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+    70% {
+      transform: scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* 技能树动画 */
+  @keyframes skillUnlock {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.8);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  /* 时间轴动画 */
+  @keyframes timeline-grow {
+    from {
+      height: 0;
+    }
+    to {
+      height: 100%;
+    }
+  }
+
+  @keyframes dot-appear {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
   /* 页面内容加载动画 */
   .page-load-animation {
     animation: fadeInUp 0.6s ease-out forwards;
@@ -112,9 +221,9 @@
     @apply bg-code-bg border border-code-border rounded-lg p-4 font-mono text-sm overflow-x-auto;
   }
 
-  /* 渐变文字 - 多彩渐变 */
+  /* 渐变文字 - 蓝白+靛蓝淡紫优化版 */
   .gradient-text {
-    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 25%, #d946ef 50%, #f43f5e 75%, #fb923c 100%);
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 25%, #8b5cf6 50%, #a5b4fc 75%, #c7d2fe 100%);
     background-size: 200% 200%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -124,7 +233,15 @@
 
   /* 简化版渐变文字（用于按钮等需要固定颜色的地方） */
   .gradient-text-static {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-primary via-accent-secondary to-accent-info;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500;
+  }
+
+  /* 打字机效果文字 */
+  .typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #6366f1;
+    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
   }
 
   /* 卡片样式 - 增强悬浮效果 */
@@ -135,11 +252,11 @@
   }
 
   .card:hover {
-    @apply border-accent-primary/50;
+    @apply border-blue-500/50;
     transform: translateY(-8px) rotateX(2deg);
     box-shadow:
-      0 20px 40px -15px rgba(99, 102, 241, 0.3),
-      0 0 30px -10px rgba(139, 92, 246, 0.2),
+      0 20px 40px -15px rgba(59, 130, 246, 0.3),
+      0 0 30px -10px rgba(99, 102, 241, 0.2),
       inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
 
@@ -149,10 +266,10 @@
   }
 
   html:not(.dark) .card:hover {
-    @apply border-accent-primary/30;
+    @apply border-blue-400/30;
     box-shadow:
-      0 20px 40px -15px rgba(99, 102, 241, 0.15),
-      0 0 30px -10px rgba(139, 92, 246, 0.1);
+      0 20px 40px -15px rgba(59, 130, 246, 0.15),
+      0 0 30px -10px rgba(99, 102, 241, 0.1);
   }
 
   /* 统计卡片特殊样式 */
@@ -176,23 +293,23 @@
 
   .skill-bar-fill {
     @apply h-full rounded-full;
-    background: linear-gradient(90deg, #6366f1, #8b5cf6, #d946ef);
+    background: linear-gradient(90deg, #3b82f6, #6366f1, #8b5cf6);
     background-size: 200% 100%;
     animation: gradient-shift 3s ease infinite;
   }
 
-  /* 按钮样式 */
+  /* 按钮样式 - 蓝白主题 */
   .btn-primary {
     @apply px-6 py-3 text-white font-medium rounded-lg transition-all duration-300;
-    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
     background-size: 200% 200%;
     animation: gradient-shift 3s ease infinite;
-    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
   }
 
   .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
   }
 
   .btn-secondary {
@@ -201,7 +318,7 @@
   }
 
   .btn-secondary:hover {
-    @apply bg-dark-700 border-accent-primary/50;
+    @apply bg-dark-700 border-blue-500/50;
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
   }
@@ -212,7 +329,7 @@
   }
 
   html:not(.dark) .btn-secondary:hover {
-    @apply bg-slate-200 border-accent-primary/30;
+    @apply bg-slate-200 border-blue-400/30;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   }
 
@@ -223,17 +340,17 @@
   }
 
   .tag:hover {
-    @apply bg-dark-700 text-dark-100 border-accent-primary/30;
+    @apply bg-dark-700 text-dark-100 border-blue-500/30;
     transform: translateY(-1px);
   }
 
   .tag-accent {
-    @apply px-3 py-1 text-xs font-medium bg-accent-primary/10 text-accent-primary rounded-full border border-accent-primary/30;
+    @apply px-3 py-1 text-xs font-medium bg-blue-500/10 text-blue-400 rounded-full border border-blue-500/30;
     transition: all 0.3s ease;
   }
 
   .tag-accent:hover {
-    @apply bg-accent-primary/20;
+    @apply bg-blue-500/20;
     transform: translateY(-1px);
   }
 
@@ -271,11 +388,11 @@
   }
 
   .project-card:hover {
-    @apply border-accent-primary/50;
+    @apply border-blue-500/50;
     transform: translateY(-12px) scale(1.02);
     box-shadow:
-      0 25px 50px -12px rgba(99, 102, 241, 0.35),
-      0 0 40px -15px rgba(217, 70, 239, 0.25),
+      0 25px 50px -12px rgba(59, 130, 246, 0.35),
+      0 0 40px -15px rgba(99, 102, 241, 0.25),
       inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
 
@@ -284,9 +401,9 @@
     @apply absolute inset-0 opacity-0 transition-opacity duration-500;
     pointer-events: none;
     background: linear-gradient(135deg,
-      rgba(99, 102, 241, 0.1) 0%,
-      rgba(139, 92, 246, 0.05) 50%,
-      rgba(217, 70, 239, 0.1) 100%
+      rgba(59, 130, 246, 0.1) 0%,
+      rgba(99, 102, 241, 0.05) 50%,
+      rgba(139, 92, 246, 0.1) 100%
     );
   }
 
@@ -300,10 +417,10 @@
   }
 
   html:not(.dark) .project-card:hover {
-    @apply border-accent-primary/30;
+    @apply border-blue-400/30;
     box-shadow:
-      0 25px 50px -12px rgba(99, 102, 241, 0.15),
-      0 0 40px -15px rgba(217, 70, 239, 0.1);
+      0 25px 50px -12px rgba(59, 130, 246, 0.15),
+      0 0 40px -15px rgba(99, 102, 241, 0.1);
   }
 
   /* 动画效果 */
@@ -324,6 +441,151 @@
   .animate-float-delay-1 { animation-delay: 0.5s; }
   .animate-float-delay-2 { animation-delay: 1s; }
   .animate-float-delay-3 { animation-delay: 1.5s; }
+
+  /* 滚动入场动画 */
+  .scroll-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .scroll-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .scroll-animate-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .scroll-animate-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .scroll-animate-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .scroll-animate-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .scroll-animate-scale {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .scroll-animate-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* 技能树节点 */
+  .skill-node {
+    @apply relative flex flex-col items-center;
+  }
+
+  .skill-node-circle {
+    @apply w-16 h-16 rounded-full flex items-center justify-center transition-all duration-300;
+    @apply bg-dark-800 border-2 border-dark-600;
+  }
+
+  .skill-node-circle.active {
+    @apply border-blue-500;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+    animation: skillUnlock 0.5s ease-out forwards;
+  }
+
+  .skill-node-circle::before {
+    content: '';
+    @apply absolute inset-0 rounded-full;
+    animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    border: 2px solid rgba(59, 130, 246, 0.5);
+  }
+
+  .skill-node-line {
+    @apply w-0.5 h-8 bg-dark-600;
+  }
+
+  .skill-node-line.active {
+    @apply bg-gradient-to-b from-blue-500 to-indigo-500;
+  }
+
+  /* 时间轴样式 */
+  .timeline {
+    @apply relative pl-8;
+  }
+
+  .timeline::before {
+    content: '';
+    @apply absolute left-3 top-0 bottom-0 w-0.5 bg-dark-700;
+  }
+
+  .timeline-item {
+    @apply relative pb-8;
+  }
+
+  .timeline-item::before {
+    content: '';
+    @apply absolute left-[-26px] top-2 w-4 h-4 rounded-full bg-dark-800 border-2 border-blue-500;
+    animation: dot-appear 0.3s ease-out forwards;
+  }
+
+  .timeline-item.active::before {
+    @apply bg-blue-500;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  }
+
+  /* 座右铭样式 */
+  .motto-card {
+    @apply relative overflow-hidden rounded-2xl p-8 text-center;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 50%, rgba(139, 92, 246, 0.1) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+  }
+
+  .motto-card::before {
+    content: '"';
+    @apply absolute top-4 left-4 text-6xl opacity-20;
+    font-family: Georgia, serif;
+    color: #3b82f6;
+  }
+
+  .motto-card::after {
+    content: '"';
+    @apply absolute bottom-4 right-4 text-6xl opacity-20;
+    font-family: Georgia, serif;
+    color: #3b82f6;
+  }
+
+  /* 访客地图容器 */
+  .visitor-map-container {
+    @apply rounded-xl overflow-hidden border border-dark-700/50;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.8) 100%);
+  }
+
+  /* 鼠标光晕 */
+  .mouse-glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(99, 102, 241, 0.05) 50%, transparent 70%);
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    transition: opacity 0.3s ease;
+  }
+
+  html:not(.dark) .mouse-glow {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(99, 102, 241, 0.03) 50%, transparent 70%);
+  }
 }
 
 /* 工具类 */
@@ -348,7 +610,7 @@
   }
 }
 
-/* 动态背景样式 */
+/* 动态背景样式 - 蓝白主题优化 */
 .animated-bg {
   position: fixed;
   inset: 0;
@@ -365,13 +627,13 @@
   height: 150%;
   top: -25%;
   left: -25%;
-  background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.12) 0%, transparent 50%);
   animation: blob 20s ease-in-out infinite;
 }
 
 .animated-bg::after {
   animation-delay: -10s;
-  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+  background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
 }
 
 .bg-blob {
@@ -385,7 +647,7 @@
 .bg-blob-1 {
   width: 600px;
   height: 600px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
   top: -200px;
   right: -200px;
   animation-delay: 0s;
@@ -394,7 +656,7 @@
 .bg-blob-2 {
   width: 500px;
   height: 500px;
-  background: linear-gradient(135deg, #d946ef, #f43f5e);
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
   bottom: -150px;
   left: -150px;
   animation-delay: -5s;
@@ -417,11 +679,11 @@ html:not(.dark) .animated-bg {
 }
 
 html:not(.dark) .animated-bg::before {
-  background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
+  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
 }
 
 html:not(.dark) .animated-bg::after {
-  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+  background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.04) 0%, transparent 50%);
 }
 
 html:not(.dark) .bg-blob {

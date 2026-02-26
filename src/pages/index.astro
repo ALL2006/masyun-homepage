@@ -9,7 +9,7 @@ const projects = [
     description: '第19届中国大学生计算机设计大赛参赛作品，文旅上市公司运营数据分析与决策支持系统',
     tags: ['Vue 3', 'FastAPI', '数据分析', 'AI'],
     status: '国赛备赛',
-    link: null,  // 暂时禁用跳转
+    link: null,
     demo: null
   },
   {
@@ -18,7 +18,7 @@ const projects = [
     description: '第五届梧桐杯智能体大赛山西省一等奖，3D可视化智慧文旅AI智能体系统',
     tags: ['React', 'Three.js', 'RAG', '知识图谱'],
     status: '省一等奖',
-    link: null,  // 暂时禁用跳转
+    link: null,
     demo: null
   },
   {
@@ -40,16 +40,70 @@ const projects = [
   }
 ];
 
-// 技能数据
-const skills = [
-  { name: 'AI/RAG', level: 95, description: 'RAG架构、Agent开发、Prompt Engineering' },
-  { name: 'Java后端', level: 80, description: 'Spring Boot、MyBatis、REST API' },
-  { name: '前端开发', level: 80, description: 'Vue 3、TypeScript、Vite' },
-  { name: '部署运维', level: 80, description: 'Docker、Nginx、CI/CD' },
-  { name: '移动端', level: 60, description: 'Android应用开发' }
+// 技能树数据（游戏化）
+const skillTree = [
+  {
+    category: 'AI/RAG',
+    icon: '🤖',
+    level: 95,
+    skills: ['RAG架构', 'Agent开发', 'Prompt Engineering', '向量数据库'],
+    color: 'from-blue-500 to-indigo-500'
+  },
+  {
+    category: '前端开发',
+    icon: '🎨',
+    level: 80,
+    skills: ['Vue 3', 'React', 'TypeScript', 'Tailwind CSS'],
+    color: 'from-indigo-500 to-violet-500'
+  },
+  {
+    category: '后端开发',
+    icon: '⚙️',
+    level: 80,
+    skills: ['Spring Boot', 'FastAPI', 'MyBatis', 'REST API'],
+    color: 'from-violet-500 to-purple-500'
+  },
+  {
+    category: '部署运维',
+    icon: '🚀',
+    level: 80,
+    skills: ['Docker', 'Nginx', 'CI/CD', 'Linux'],
+    color: 'from-purple-500 to-pink-500'
+  }
 ];
 
-// 统计数据（更新于2026年2月）
+// 技术成长时间轴
+const timeline = [
+  {
+    year: '2024',
+    title: '大一入学',
+    description: '进入山西农业大学软件工程专业，开始系统学习计算机基础',
+    highlight: true
+  },
+  {
+    year: '2024.06',
+    title: '首篇技术博客',
+    description: '开通微信公众号「码上云开工」，开始技术内容创作之旅'
+  },
+  {
+    year: '2024.09',
+    title: 'AI方向确定',
+    description: '深入学习AI/RAG技术，完成多个实战项目'
+  },
+  {
+    year: '2025.01',
+    title: '梧桐杯省一等奖',
+    description: '山西文旅智慧助手获第五届梧桐杯智能体大赛山西省一等奖'
+  },
+  {
+    year: '2025.02',
+    title: '个人网站上線',
+    description: '码上云开工个人技术工作台正式上线，累计发布179篇原创文章',
+    highlight: true
+  }
+];
+
+// 统计数据
 const stats = [
   { label: '实战项目', value: '9+' },
   { label: '技术文章', value: '179' },
@@ -57,7 +111,7 @@ const stats = [
   { label: '短视频', value: '63' }
 ];
 
-// 博客系列（更新于2026年2月，累计179篇）
+// 博客系列
 const blogSeries = [
   { name: 'Docker通关指南', count: 15, color: 'from-blue-500 to-cyan-500' },
   { name: 'C语言数据结构', count: 20, color: 'from-green-500 to-emerald-500' },
@@ -69,20 +123,22 @@ const blogSeries = [
 ---
 
 <BaseLayout title="码上云开工 - 郝彬珺的个人技术工作台">
-  <!-- Hero Section -->
+  <!-- 鼠标跟随光晕 -->
+  <div id="mouse-glow" class="mouse-glow" style="opacity: 0;"></div>
+
   <section class="container mx-auto px-6 py-20">
+    <!-- Hero Section with Typewriter -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-      <!-- 左侧文字 -->
       <div class="space-y-6">
-        <div class="inline-flex items-center gap-2 px-4 py-2 bg-accent-primary/10 border border-accent-primary/30 rounded-full">
-          <span class="w-2 h-2 bg-accent-success rounded-full animate-pulse"></span>
-          <span class="text-accent-primary text-sm font-medium">开放求职中</span>
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-500/30 rounded-full">
+          <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+          <span class="text-blue-400 text-sm font-medium">开放求职中</span>
         </div>
 
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold">
           <span class="text-dark-100">你好，我是</span>
           <br />
-          <span class="gradient-text">郝彬珺</span>
+          <span class="gradient-text" id="typewriter-name">郝彬珺</span>
         </h1>
 
         <p class="text-xl text-dark-300 leading-relaxed">
@@ -97,12 +153,8 @@ const blogSeries = [
         </p>
 
         <div class="flex flex-wrap gap-4">
-          <a href="/projects" class="btn-primary">
-            查看项目
-          </a>
-          <a href="/resume" class="btn-secondary">
-            在线简历
-          </a>
+          <a href="/projects" class="btn-primary">查看项目</a>
+          <a href="/resume" class="btn-secondary">在线简历</a>
           <a href="https://github.com/haobinjun" target="_blank" rel="noopener" class="btn-secondary flex items-center gap-2">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
@@ -115,20 +167,20 @@ const blogSeries = [
       <!-- 右侧统计卡片 -->
       <div class="grid grid-cols-2 gap-4">
         {stats.map((stat, index) => (
-          <div class={`stat-card animate-float animate-float-delay-${index}`}>
+          <div class={`stat-card scroll-animate`} style={`animation-delay: ${index * 0.1}s`}>
             <div class="stat-value">{stat.value}</div>
             <div class="text-dark-400 text-sm">{stat.label}</div>
           </div>
         ))}
 
         <!-- 技能预览 -->
-        <div class="col-span-2 card">
+        <div class="col-span-2 card scroll-animate" style="animation-delay: 0.4s;">
           <h3 class="text-dark-100 font-medium mb-4">核心技能</h3>
           <div class="space-y-3">
-            {skills.slice(0, 3).map((skill) => (
+            {skillTree.slice(0, 3).map((skill) => (
               <div>
                 <div class="flex justify-between text-sm mb-1">
-                  <span class="text-dark-300">{skill.name}</span>
+                  <span class="text-dark-300">{skill.category}</span>
                   <span class="text-dark-400">{skill.level}%</span>
                 </div>
                 <div class="skill-bar">
@@ -137,7 +189,7 @@ const blogSeries = [
               </div>
             ))}
           </div>
-          <a href="/about" class="inline-block mt-4 text-accent-primary text-sm hover:text-accent-primary/80 transition-colors">
+          <a href="/about" class="inline-block mt-4 text-blue-400 text-sm hover:text-blue-300 transition-colors">
             查看全部技能 →
           </a>
         </div>
@@ -145,14 +197,78 @@ const blogSeries = [
     </div>
   </section>
 
+  <!-- 座右铭 Section -->
+  <section class="container mx-auto px-6 py-12">
+    <div class="motto-card scroll-animate">
+      <p class="text-2xl md:text-3xl font-bold gradient-text mb-4">
+        胸有凌云志，无高不可攀
+      </p>
+      <p class="text-dark-400 text-sm">—— 我的编程格言</p>
+    </div>
+  </section>
+
+  <!-- 技能树 Section (游戏化) -->
+  <section class="container mx-auto px-6 py-20">
+    <div class="text-center mb-12 scroll-animate">
+      <h2 class="text-3xl font-bold text-dark-100 mb-2">技能树</h2>
+      <p class="text-dark-400">游戏化的技能展示</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      {skillTree.map((skill, index) => (
+        <div class="skill-node scroll-animate" style={`animation-delay: ${index * 0.15}s`}>
+          <div class="skill-node-circle active mb-4">
+            <span class="text-2xl">{skill.icon}</span>
+          </div>
+          <h3 class="text-dark-100 font-medium mb-2 text-center">{skill.category}</h3>
+          <div class="skill-bar mb-3">
+            <div class="skill-bar-fill" style={`width: ${skill.level}%`}></div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-1">
+            {skill.skills.slice(0, 2).map((s) => (
+              <span class="text-xs px-2 py-0.5 bg-dark-800 text-dark-300 rounded-full">{s}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 技术成长时间轴 -->
+  <section class="container mx-auto px-6 py-20">
+    <div class="text-center mb-12 scroll-animate">
+      <h2 class="text-3xl font-bold text-dark-100 mb-2">成长轨迹</h2>
+      <p class="text-dark-400">我的技术成长历程</p>
+    </div>
+
+    <div class="max-w-2xl mx-auto">
+      <div class="timeline">
+        {timeline.map((item, index) => (
+          <div class={`timeline-item ${item.highlight ? 'active' : ''} scroll-animate`} style={`animation-delay: ${index * 0.1}s`}>
+            <div class="card">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-blue-400 font-mono text-sm">{item.year}</span>
+                {item.highlight && (
+                  <span class="text-xs px-2 py-0.5 bg-blue-500/20 text-blue-400 rounded-full">里程碑</span>
+                )}
+              </div>
+              <h3 class="text-dark-100 font-medium mb-2">{item.title}</h3>
+              <p class="text-dark-400 text-sm">{item.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- 项目展示 Section -->
   <section class="container mx-auto px-6 py-20">
-    <div class="flex items-center justify-between mb-12">
+    <div class="flex items-center justify-between mb-12 scroll-animate">
       <div>
         <h2 class="text-3xl font-bold text-dark-100 mb-2">核心项目</h2>
         <p class="text-dark-400">实战驱动的技术积累</p>
       </div>
-      <a href="/projects" class="hidden md:flex items-center gap-2 text-accent-primary hover:text-accent-primary/80 transition-colors">
+      <a href="/projects" class="hidden md:flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors">
         查看全部项目
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -161,25 +277,25 @@ const blogSeries = [
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {projects.map((project) => (
+      {projects.map((project, index) => (
         project.link ? (
-          <a href={project.link} class="project-card group">
+          <a href={project.link} class="project-card group scroll-animate" style={`animation-delay: ${index * 0.1}s`}>
             <div class="flex items-start justify-between mb-4">
               <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-primary/20 to-accent-secondary/20 flex items-center justify-center">
-                  <svg class="w-6 h-6 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-indigo-500/20 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                   </svg>
                 </div>
                 <div>
-                  <h3 class="text-lg font-semibold text-dark-100 group-hover:text-accent-primary transition-colors">
+                  <h3 class="text-lg font-semibold text-dark-100 group-hover:text-blue-400 transition-colors">
                     {project.name}
                   </h3>
                   <span class={`text-xs px-2 py-0.5 rounded-full ${
-                    project.status === '已上线' ? 'bg-accent-success/20 text-accent-success' :
-                    project.status === '省一等奖' ? 'bg-accent-warning/20 text-accent-warning' :
-                    project.status === '国赛备赛' ? 'bg-accent-info/20 text-accent-info' :
-                    project.status === '开发中' ? 'bg-accent-info/20 text-accent-info' :
+                    project.status === '已上线' ? 'bg-green-500/20 text-green-400' :
+                    project.status === '省一等奖' ? 'bg-yellow-500/20 text-yellow-400' :
+                    project.status === '国赛备赛' ? 'bg-blue-500/20 text-blue-400' :
+                    project.status === '开发中' ? 'bg-blue-500/20 text-blue-400' :
                     'bg-dark-700 text-dark-400'
                   }`}>
                     {project.status}
@@ -187,11 +303,7 @@ const blogSeries = [
                 </div>
               </div>
             </div>
-
-            <p class="text-dark-400 text-sm leading-relaxed mb-4">
-              {project.description}
-            </p>
-
+            <p class="text-dark-400 text-sm leading-relaxed mb-4">{project.description}</p>
             <div class="flex flex-wrap gap-2">
               {project.tags.map((tag) => (
                 <span class="tag">{tag}</span>
@@ -199,26 +311,22 @@ const blogSeries = [
             </div>
           </a>
         ) : (
-          <div class="project-card group opacity-60 cursor-not-allowed relative">
-            <div class="absolute top-4 right-4 text-xs px-2 py-1 rounded-full bg-dark-700 text-dark-400">
-              暂未开放
-            </div>
+          <div class="project-card group opacity-60 cursor-not-allowed relative scroll-animate" style={`animation-delay: ${index * 0.1}s`}>
+            <div class="absolute top-4 right-4 text-xs px-2 py-1 rounded-full bg-dark-700 text-dark-400">暂未开放</div>
             <div class="flex items-start justify-between mb-4">
               <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-primary/20 to-accent-secondary/20 flex items-center justify-center">
-                  <svg class="w-6 h-6 text-accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-indigo-500/20 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                   </svg>
                 </div>
                 <div>
-                  <h3 class="text-lg font-semibold text-dark-100">
-                    {project.name}
-                  </h3>
+                  <h3 class="text-lg font-semibold text-dark-100">{project.name}</h3>
                   <span class={`text-xs px-2 py-0.5 rounded-full ${
-                    project.status === '已上线' ? 'bg-accent-success/20 text-accent-success' :
-                    project.status === '省一等奖' ? 'bg-accent-warning/20 text-accent-warning' :
-                    project.status === '国赛备赛' ? 'bg-accent-info/20 text-accent-info' :
-                    project.status === '开发中' ? 'bg-accent-info/20 text-accent-info' :
+                    project.status === '已上线' ? 'bg-green-500/20 text-green-400' :
+                    project.status === '省一等奖' ? 'bg-yellow-500/20 text-yellow-400' :
+                    project.status === '国赛备赛' ? 'bg-blue-500/20 text-blue-400' :
+                    project.status === '开发中' ? 'bg-blue-500/20 text-blue-400' :
                     'bg-dark-700 text-dark-400'
                   }`}>
                     {project.status}
@@ -226,11 +334,7 @@ const blogSeries = [
                 </div>
               </div>
             </div>
-
-            <p class="text-dark-400 text-sm leading-relaxed mb-4">
-              {project.description}
-            </p>
-
+            <p class="text-dark-400 text-sm leading-relaxed mb-4">{project.description}</p>
             <div class="flex flex-wrap gap-2">
               {project.tags.map((tag) => (
                 <span class="tag">{tag}</span>
@@ -242,20 +346,40 @@ const blogSeries = [
     </div>
 
     <div class="mt-8 text-center md:hidden">
-      <a href="/projects" class="text-accent-primary">
-        查看全部项目 →
-      </a>
+      <a href="/projects" class="text-blue-400">查看全部项目 →</a>
+    </div>
+  </section>
+
+  <!-- 访客地图 Section -->
+  <section class="container mx-auto px-6 py-20">
+    <div class="text-center mb-12 scroll-animate">
+      <h2 class="text-3xl font-bold text-dark-100 mb-2">访客足迹</h2>
+      <p class="text-dark-400">来自世界各地的访客</p>
+    </div>
+
+    <div class="visitor-map-container p-6 scroll-animate">
+      <!-- 使用 clustrmaps 访客地图服务 -->
+      <div class="flex justify-center">
+        <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=placeholder&cl=ffffff&w=a"></script>
+      </div>
+      <!-- 备用：如果 clustrmaps 不可用，显示占位内容 -->
+      <noscript>
+        <div class="text-center py-12">
+          <p class="text-dark-400">访客地图加载中...</p>
+          <p class="text-dark-500 text-sm mt-2">请启用 JavaScript 以查看访客地图</p>
+        </div>
+      </noscript>
     </div>
   </section>
 
   <!-- 技术博客 Section -->
   <section class="container mx-auto px-6 py-20">
-    <div class="flex items-center justify-between mb-12">
+    <div class="flex items-center justify-between mb-12 scroll-animate">
       <div>
         <h2 class="text-3xl font-bold text-dark-100 mb-2">技术博客</h2>
         <p class="text-dark-400">179篇原创技术文章</p>
       </div>
-      <a href="/blog" class="hidden md:flex items-center gap-2 text-accent-primary hover:text-accent-primary/80 transition-colors">
+      <a href="/blog" class="hidden md:flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors">
         查看博客
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -263,11 +387,11 @@ const blogSeries = [
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-      {blogSeries.map((series) => (
-        <div class="card group cursor-pointer">
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      {blogSeries.map((series, index) => (
+        <div class="card group cursor-pointer scroll-animate" style={`animation-delay: ${index * 0.05}s`}>
           <div class={`w-full h-2 rounded-full bg-gradient-to-r ${series.color} mb-4`}></div>
-          <h3 class="text-dark-100 font-medium group-hover:text-accent-primary transition-colors">
+          <h3 class="text-dark-100 font-medium group-hover:text-blue-400 transition-colors text-sm">
             {series.name}
           </h3>
           <p class="text-dark-500 text-sm mt-1">{series.count} 篇</p>
@@ -275,7 +399,7 @@ const blogSeries = [
       ))}
     </div>
 
-    <div class="mt-8 p-6 bg-dark-900/50 rounded-xl border border-dark-700/50">
+    <div class="mt-8 p-6 bg-dark-900/50 rounded-xl border border-dark-700/50 scroll-animate">
       <div class="flex items-center gap-4 mb-4">
         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center">
           <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -292,13 +416,13 @@ const blogSeries = [
 
   <!-- 在线工具 Section -->
   <section class="container mx-auto px-6 py-20">
-    <div class="text-center mb-12">
+    <div class="text-center mb-12 scroll-animate">
       <h2 class="text-3xl font-bold text-dark-100 mb-2">在线工具</h2>
       <p class="text-dark-400">实用的在线小工具</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-      <a href="/tools/pomodoro.html" class="card group text-center">
+      <a href="/tools/pomodoro.html" class="card group text-center scroll-animate" style="animation-delay: 0.1s;">
         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500/20 to-orange-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
           <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -308,7 +432,7 @@ const blogSeries = [
         <p class="text-dark-500 text-sm">专注时间管理工具</p>
       </a>
 
-      <a href="/tools/guitar-tuner/" class="card group text-center">
+      <a href="/tools/guitar-tuner/" class="card group text-center scroll-animate" style="animation-delay: 0.2s;">
         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
           <svg class="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
@@ -318,7 +442,7 @@ const blogSeries = [
         <p class="text-dark-500 text-sm">Web Audio 实时调音</p>
       </a>
 
-      <a href="/tools/dice.html" class="card group text-center">
+      <a href="/tools/dice.html" class="card group text-center scroll-animate" style="animation-delay: 0.3s;">
         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
           <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
@@ -330,3 +454,65 @@ const blogSeries = [
     </div>
   </section>
 </BaseLayout>
+
+<!-- 打字机效果、鼠标光晕和滚动动画脚本 -->
+<script>
+  // 打字机效果
+  const typewriterElement = document.getElementById('typewriter-name');
+  const name = '郝彬珺';
+  let charIndex = 0;
+
+  function typeWriter() {
+    if (charIndex < name.length) {
+      typewriterElement!.textContent = name.substring(0, charIndex + 1);
+      charIndex++;
+      setTimeout(typeWriter, 200);
+    }
+  }
+
+  // 页面加载后启动打字机
+  setTimeout(typeWriter, 500);
+
+  // 鼠标跟随光晕
+  const mouseGlow = document.getElementById('mouse-glow');
+  let mouseX = 0;
+  let mouseY = 0;
+  let glowX = 0;
+  let glowY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    mouseGlow!.style.opacity = '1';
+  });
+
+  document.addEventListener('mouseleave', () => {
+    mouseGlow!.style.opacity = '0';
+  });
+
+  // 平滑跟随动画
+  function animateGlow() {
+    glowX += (mouseX - glowX) * 0.1;
+    glowY += (mouseY - glowY) * 0.1;
+    mouseGlow!.style.left = glowX + 'px';
+    mouseGlow!.style.top = glowY + 'px';
+    requestAnimationFrame(animateGlow);
+  }
+  animateGlow();
+
+  // 滚动入场动画
+  const scrollElements = document.querySelectorAll('.scroll-animate');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  scrollElements.forEach((el) => observer.observe(el));
+</script>
