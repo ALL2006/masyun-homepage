@@ -98,17 +98,19 @@ const timeline = [
   {
     year: '2025.02',
     title: '个人网站上線',
-    description: '码上云开工个人技术工作台正式上线，累计发布179篇原创文章',
+    description: '码上云开工个人技术工作台正式上线，累计发布180篇原创文章',
     highlight: true
   }
 ];
 
-// 统计数据
+// 统计数据（从articles.json动态获取文章数量）
+import articlesData from '../data/articles.json';
+const totalArticles = articlesData.length;
+
 const stats = [
   { label: '实战项目', value: '9+' },
-  { label: '技术文章', value: '179' },
-  { label: '竞赛获奖', value: '省一等奖' },
-  { label: '短视频', value: '63' }
+  { label: '技术文章', value: totalArticles.toString() },
+  { label: '竞赛获奖', value: '省一等奖' }
 ];
 
 // 博客系列
@@ -136,9 +138,9 @@ const blogSeries = [
         </div>
 
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold">
-          <span class="text-dark-100">你好，我是</span>
+          <span class="text-dark-100" id="typewriter-greeting"></span>
           <br />
-          <span class="gradient-text" id="typewriter-name">郝彬珺</span>
+          <span class="gradient-text" id="typewriter-name"></span>
         </h1>
 
         <p class="text-xl text-dark-300 leading-relaxed">
@@ -165,7 +167,7 @@ const blogSeries = [
       </div>
 
       <!-- 右侧统计卡片 -->
-      <div class="grid grid-cols-2 gap-4">
+      <div class="grid grid-cols-3 gap-4">
         {stats.map((stat, index) => (
           <div class={`stat-card scroll-animate`} style={`animation-delay: ${index * 0.1}s`}>
             <div class="stat-value">{stat.value}</div>
@@ -174,7 +176,7 @@ const blogSeries = [
         ))}
 
         <!-- 技能预览 -->
-        <div class="col-span-2 card scroll-animate" style="animation-delay: 0.4s;">
+        <div class="col-span-3 card scroll-animate" style="animation-delay: 0.4s;">
           <h3 class="text-dark-100 font-medium mb-4">核心技能</h3>
           <div class="space-y-3">
             {skillTree.slice(0, 3).map((skill) => (
@@ -377,7 +379,7 @@ const blogSeries = [
     <div class="flex items-center justify-between mb-12 scroll-animate">
       <div>
         <h2 class="text-3xl font-bold text-dark-100 mb-2">技术博客</h2>
-        <p class="text-dark-400">179篇原创技术文章</p>
+        <p class="text-dark-400">{totalArticles}篇原创技术文章</p>
       </div>
       <a href="/blog" class="hidden md:flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors">
         查看博客
@@ -457,16 +459,32 @@ const blogSeries = [
 
 <!-- 打字机效果、鼠标光晕和滚动动画脚本 -->
 <script>
-  // 打字机效果
-  const typewriterElement = document.getElementById('typewriter-name');
+  // 打字机效果 - 完整的"你好，我是郝彬珺"
+  const greetingElement = document.getElementById('typewriter-greeting');
+  const nameElement = document.getElementById('typewriter-name');
+  const greeting = '你好，我是';
   const name = '郝彬珺';
   let charIndex = 0;
+  let isTypingGreeting = true;
 
   function typeWriter() {
-    if (charIndex < name.length) {
-      typewriterElement!.textContent = name.substring(0, charIndex + 1);
-      charIndex++;
-      setTimeout(typeWriter, 200);
+    if (isTypingGreeting) {
+      if (charIndex < greeting.length) {
+        greetingElement!.textContent = greeting.substring(0, charIndex + 1);
+        charIndex++;
+        setTimeout(typeWriter, 120);
+      } else {
+        // 问候语完成，开始打印名字
+        isTypingGreeting = false;
+        charIndex = 0;
+        setTimeout(typeWriter, 300);
+      }
+    } else {
+      if (charIndex < name.length) {
+        nameElement!.textContent = name.substring(0, charIndex + 1);
+        charIndex++;
+        setTimeout(typeWriter, 200);
+      }
     }
   }
 
