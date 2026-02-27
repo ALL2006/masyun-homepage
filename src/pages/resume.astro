@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import articlesData from '../data/articles.json';
+const totalArticles = articlesData.length;
 ---
 
 <BaseLayout title="在线简历 - 郝彬珺" description="郝彬珺的在线简历 - AI应用开发者、全栈工程师">
@@ -259,7 +261,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <ul class="space-y-3 text-sm">
             <li class="flex items-start gap-3">
               <span class="w-2 h-2 rounded-full bg-accent-success mt-2"></span>
-              <span class="text-dark-300">微信公众号「码上云开工」103篇原创文章</span>
+              <span class="text-dark-300">微信公众号「码上云开工」{totalArticles}篇原创文章</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="w-2 h-2 rounded-full bg-accent-success mt-2"></span>

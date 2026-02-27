@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import articlesData from '../data/articles.json';
+const totalArticles = articlesData.length;
 
 // 项目数据
 const projects = [
@@ -98,14 +100,10 @@ const timeline = [
   {
     year: '2025.02',
     title: '个人网站上線',
-    description: '码上云开工个人技术工作台正式上线，累计发布180篇原创文章',
+    description: `码上云开工个人技术工作台正式上线，累计发布${totalArticles}篇原创文章`,
     highlight: true
   }
 ];
-
-// 统计数据（从articles.json动态获取文章数量）
-import articlesData from '../data/articles.json';
-const totalArticles = articlesData.length;
 
 const stats = [
   { label: '实战项目', value: '9+' },
