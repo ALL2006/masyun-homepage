@@ -1,5 +1,13 @@
 [
   {
+    "title": "《关于内驱力，我想说》",
+    "link": "https://mp.weixin.qq.com/s/vZlRjssy23Vj1lBIzEn1BQ",
+    "author": "ALL2006",
+    "create_time": 1772205434,
+    "digest": "更新脚本的时候，把最新的数字加载到这个JSON文件里，然后所有地方都从这个文件读取。像蝴蝶效应一样，改一个地方，所有地方都同步了。这不是什么高深的技术，就是一个数据一致性的问题。但这个小bug让我想起了另一个人。",
+    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/gUlhQ4UViaqJZSBd1sKEyqA38raVD3SS7ASOputGaQHDlweziasl4ltYYVLBRaYsMLYDDMQjC4PTBVgJL2pR0agJonsePj3UCCciaevyhZhFMI/0?wx_fmt=jpeg"
+  },
+  {
     "title": "《今天我妥协了》",
     "link": "https://mp.weixin.qq.com/s/--hgRF4gsDkYIf9mZbh-JA",
     "author": "ALL2006",
