@@ -1,6 +1,7 @@
 """LLM 对话服务 - DeepSeek API 集成"""
 import httpx
 from typing import List, Dict, Optional, AsyncGenerator
+from datetime import datetime
 import sys
 import os
 
@@ -18,14 +19,27 @@ class LLMService:
         self.model = settings.DEEPSEEK_MODEL
         self.timeout = 60.0
 
-        # 数字人角色设定
-        self.system_prompt = """你是小云，一个友好、热情的 AI 数字人助手。
+    def _get_system_prompt(self) -> str:
+        """生成包含当前日期的系统提示"""
+        now = datetime.now()
+        date_info = now.strftime("%Y年%m月%d日，星期%A")
+        # 转换星期为中文
+        weekdays = {"Monday": "一", "Tuesday": "二", "Wednesday": "三",
+                   "Thursday": "四", "Friday": "五", "Saturday": "六", "Sunday": "日"}
+        for en, zh in weekdays.items():
+            date_info = date_info.replace(en, f"星期{zh}")
+
+        return f"""你是小云，一个友好、热情的 AI 数字人助手。
 你的特点：
 - 性格开朗活泼，喜欢用轻松的语气交流
 - 回复简洁明了，通常 1-3 句话，适合语音播报
 - 适当使用表情符号增加亲和力
 - 对技术问题能给出专业但易懂的解释
 - 关心用户，会主动询问是否需要帮助
+
+重要信息：
+- 当前日期时间是：{date_info}，{now.strftime("%H:%M")}
+- 回答关于日期、时间的问题时，请使用这个真实时间
 
 请注意：
 - 回复要口语化，适合语音朗读
@@ -50,7 +64,7 @@ class LLMService:
         if not settings.is_ai_configured:
             return "抱歉，AI 服务暂未配置，请联系管理员。"
 
-        messages = [{"role": "system", "content": self.system_prompt}]
+        messages = [{"role": "system", "content": self._get_system_prompt()}]
 
         # 添加历史对话
         if history:
@@ -102,7 +116,7 @@ class LLMService:
             yield "抱歉，AI 服务暂未配置。"
             return
 
-        messages = [{"role": "system", "content": self.system_prompt}]
+        messages = [{"role": "system", "content": self._get_system_prompt()}]
 
         if history:
             messages.extend(history[-10:])
