@@ -282,11 +282,12 @@ const { apiBase = "/api/digital-human" } = Astro.props;
       removeLoadingMessage(loadingId);
 
       if (data.success) {
+        // 立即显示消息
         addMessage(data.reply, "assistant");
         state.history.push({ role: "assistant", content: data.reply });
 
-        // 播放语音
-        await speakText(data.reply);
+        // 并行开始语音合成，不等待
+        speakText(data.reply);
       }
     } catch (e) {
       console.error("发送消息失败:", e);
@@ -380,7 +381,7 @@ const { apiBase = "/api/digital-human" } = Astro.props;
       const res = await fetch(`${API_BASE}/tts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: cleanText }),
+        body: JSON.stringify({ text: cleanText, rate: "+20%" }),
       });
 
       if (!res.ok) {
