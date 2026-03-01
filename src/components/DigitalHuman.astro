@@ -1,7 +1,7 @@
 ---
 /**
  * DigitalHuman 组件 - 2D 虚拟数字人
- * 支持 Live2D 模型、语音对话、文字聊天
+ * 支持语音对话、文字聊天
  */
 interface Props {
   apiBase?: string;
@@ -47,22 +47,33 @@ const { apiBase = "/api/digital-human" } = Astro.props;
       </button>
     </div>
 
-    <!-- Live2D 模型区域 -->
-    <div id="dh-model-container" class="relative h-64 bg-gradient-to-b from-gray-800 to-gray-900">
-      <canvas id="dh-live2d-canvas" class="w-full h-full"></canvas>
-      <!-- 加载状态 -->
-      <div id="dh-model-loading" class="absolute inset-0 flex items-center justify-center bg-gray-900/80">
-        <div class="text-center">
-          <div class="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-          <p class="text-gray-400 text-sm">数字人加载中...</p>
+    <!-- 数字人头像区域 -->
+    <div id="dh-model-container" class="relative h-48 bg-gradient-to-b from-indigo-900/30 to-gray-900 flex items-center justify-center">
+      <!-- 动画头像 -->
+      <div id="dh-avatar" class="relative">
+        <div class="w-28 h-28 rounded-full bg-gradient-to-br from-indigo-400 via-purple-500 to-pink-500 p-1 animate-pulse-slow">
+          <div class="w-full h-full rounded-full bg-gray-900 flex items-center justify-center overflow-hidden">
+            <!-- 眼睛 -->
+            <div class="flex gap-6 mb-2">
+              <div class="eye left-eye">
+                <div class="pupil"></div>
+              </div>
+              <div class="eye right-eye">
+                <div class="pupil"></div>
+              </div>
+            </div>
+          </div>
         </div>
+        <!-- 光晕效果 -->
+        <div class="absolute inset-0 rounded-full bg-gradient-to-br from-indigo-500/30 to-purple-500/30 blur-xl -z-10"></div>
       </div>
-      <!-- 备用头像（模型加载失败时显示） -->
-      <div id="dh-avatar-fallback" class="absolute inset-0 flex items-center justify-center hidden">
-        <div class="w-32 h-32 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center animate-pulse">
-          <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-          </svg>
+
+      <!-- 说话动画 -->
+      <div id="dh-speaking-indicator" class="absolute bottom-4 left-1/2 -translate-x-1/2 hidden">
+        <div class="flex gap-1">
+          <div class="w-2 h-2 bg-indigo-400 rounded-full animate-bounce" style="animation-delay: 0s"></div>
+          <div class="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+          <div class="w-2 h-2 bg-pink-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
         </div>
       </div>
     </div>
@@ -130,6 +141,49 @@ const { apiBase = "/api/digital-human" } = Astro.props;
     background: rgba(255, 255, 255, 0.2);
     border-radius: 2px;
   }
+
+  /* 头像动画 */
+  @keyframes pulse-slow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+
+  /* 眼睛样式 */
+  .eye {
+    width: 12px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+  }
+  .pupil {
+    width: 6px;
+    height: 6px;
+    background: #1a1a2e;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: blink 4s infinite;
+  }
+  @keyframes blink {
+    0%, 90%, 100% { transform: translate(-50%, -50%) scale(1); }
+    95% { transform: translate(-50%, -50%) scale(1, 0.1); }
+  }
+
+  /* 说话时头像动画 */
+  #dh-avatar.speaking {
+    animation: speaking 0.3s ease-in-out infinite;
+  }
+  @keyframes speaking {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
 </style>
 
 <script>
@@ -141,10 +195,9 @@ const { apiBase = "/api/digital-human" } = Astro.props;
     isOpen: false,
     isRecording: false,
     isLoading: false,
+    isSpeaking: false,
     history: [] as Array<{ role: string; content: string }>,
-    audioContext: null as AudioContext | null,
     mediaRecorder: null as MediaRecorder | null,
-    model: null as any,
   };
 
   // DOM 元素
@@ -157,10 +210,8 @@ const { apiBase = "/api/digital-human" } = Astro.props;
     sendBtn: document.getElementById("dh-send-btn"),
     voiceBtn: document.getElementById("dh-voice-btn"),
     recordingIndicator: document.getElementById("dh-recording-indicator"),
-    modelContainer: document.getElementById("dh-model-container"),
-    modelLoading: document.getElementById("dh-model-loading"),
-    avatarFallback: document.getElementById("dh-avatar-fallback"),
-    live2dCanvas: document.getElementById("dh-live2d-canvas") as HTMLCanvasElement,
+    avatar: document.getElementById("dh-avatar"),
+    speakingIndicator: document.getElementById("dh-speaking-indicator"),
   };
 
   // 初始化
@@ -184,9 +235,6 @@ const { apiBase = "/api/digital-human" } = Astro.props;
   function togglePanel() {
     state.isOpen = !state.isOpen;
     elements.panel?.classList.toggle("hidden", !state.isOpen);
-    if (state.isOpen) {
-      loadLive2DModel();
-    }
   }
 
   // 关闭面板
@@ -203,56 +251,6 @@ const { apiBase = "/api/digital-human" } = Astro.props;
       console.log("数字人服务状态:", data);
     } catch (e) {
       console.error("服务状态检查失败:", e);
-    }
-  }
-
-  // 加载 Live2D 模型
-  async function loadLive2DModel() {
-    try {
-      // 动态加载 pixi-live2d-display
-      const PIXI = await import("https://cdn.jsdelivr.net/npm/pixi.js@7.x/dist/pixi.min.js");
-      const { Live2DModel } = await import("https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/index.min.js");
-
-      // 创建 PIXI 应用
-      const app = new PIXI.Application({
-        view: elements.live2dCanvas,
-        width: elements.modelContainer?.clientWidth || 384,
-        height: elements.modelContainer?.clientHeight || 256,
-        backgroundAlpha: 0,
-        resolution: window.devicePixelRatio || 1,
-        autoDensity: true,
-      });
-
-      // 加载模型 (使用 Shizuku 示例模型)
-      const model = await Live2DModel.from(
-        "https://cdn.jsdelivr.net/gh/guansss/pixi-live2d-display/test/assets/shizuku/shizuku.model.json"
-      );
-
-      app.stage.addChild(model);
-
-      // 调整模型大小和位置
-      const scale = Math.min(
-        (app.screen.width * 0.8) / model.width,
-        (app.screen.height * 0.9) / model.height
-      );
-      model.scale.set(scale);
-      model.x = app.screen.width / 2;
-      model.y = app.screen.height * 0.9;
-
-      state.model = model;
-      elements.modelLoading?.classList.add("hidden");
-
-      // 设置默认动作
-      model.on("hit", (hitAreas: string[]) => {
-        if (hitAreas.includes("head")) {
-          model.motion("tap_body");
-        }
-      });
-
-    } catch (e) {
-      console.error("Live2D 模型加载失败:", e);
-      elements.modelLoading?.classList.add("hidden");
-      elements.avatarFallback?.classList.remove("hidden");
     }
   }
 
@@ -289,11 +287,6 @@ const { apiBase = "/api/digital-human" } = Astro.props;
 
         // 播放语音
         await speakText(data.reply);
-
-        // 触发 Live2D 动作
-        if (state.model) {
-          state.model.motion("tap_body");
-        }
       }
     } catch (e) {
       console.error("发送消息失败:", e);
@@ -365,33 +358,40 @@ const { apiBase = "/api/digital-human" } = Astro.props;
   // 语音合成
   async function speakText(text: string) {
     try {
+      state.isSpeaking = true;
+      elements.avatar?.classList.add("speaking");
+      elements.speakingIndicator?.classList.remove("hidden");
+
       const res = await fetch(`${API_BASE}/tts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text }),
       });
 
-      if (!res.ok) return;
+      if (!res.ok) {
+        state.isSpeaking = false;
+        elements.avatar?.classList.remove("speaking");
+        elements.speakingIndicator?.classList.add("hidden");
+        return;
+      }
 
       const audioBlob = await res.blob();
       const audioUrl = URL.createObjectURL(audioBlob);
       const audio = new Audio(audioUrl);
 
-      // Live2D 口型同步（简化版：播放音频时触发嘴巴动画）
-      if (state.model) {
-        state.model.internalModel.coreModel.setParamFloat("PARAM_MOUTH_OPEN_Y", 1);
-      }
-
       audio.onended = () => {
-        if (state.model) {
-          state.model.internalModel.coreModel.setParamFloat("PARAM_MOUTH_OPEN_Y", 0);
-        }
+        state.isSpeaking = false;
+        elements.avatar?.classList.remove("speaking");
+        elements.speakingIndicator?.classList.add("hidden");
         URL.revokeObjectURL(audioUrl);
       };
 
       await audio.play();
     } catch (e) {
       console.error("语音合成失败:", e);
+      state.isSpeaking = false;
+      elements.avatar?.classList.remove("speaking");
+      elements.speakingIndicator?.classList.add("hidden");
     }
   }
 
@@ -450,8 +450,9 @@ const { apiBase = "/api/digital-human" } = Astro.props;
       const data = await res.json();
       if (data.success && data.text) {
         elements.input.value = data.text;
-        // 自动发送
         sendMessage();
+      } else if (!data.success) {
+        console.log("语音识别失败:", data);
       }
     } catch (e) {
       console.error("语音识别失败:", e);
