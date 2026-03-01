@@ -355,6 +355,12 @@ const { apiBase = "/api/digital-human" } = Astro.props;
     document.getElementById(id)?.remove();
   }
 
+  // 移除表情符号（语音合成时使用）
+  function removeEmojis(text: string): string {
+    // 移除 emoji 表情符号
+    return text.replace(/[\u{1F600}-\u{1F64F}]|[\u{1F300}-\u{1F5FF}]|[\u{1F680}-\u{1F6FF}]|[\u{1F1E0}-\u{1F1FF}]|[\u{2600}-\u{26FF}]|[\u{2700}-\u{27BF}]/gu, '').trim();
+  }
+
   // 语音合成
   async function speakText(text: string) {
     try {
@@ -362,10 +368,19 @@ const { apiBase = "/api/digital-human" } = Astro.props;
       elements.avatar?.classList.add("speaking");
       elements.speakingIndicator?.classList.remove("hidden");
 
+      // 过滤掉表情符号
+      const cleanText = removeEmojis(text);
+      if (!cleanText) {
+        state.isSpeaking = false;
+        elements.avatar?.classList.remove("speaking");
+        elements.speakingIndicator?.classList.add("hidden");
+        return;
+      }
+
       const res = await fetch(`${API_BASE}/tts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text: cleanText }),
       });
 
       if (!res.ok) {
