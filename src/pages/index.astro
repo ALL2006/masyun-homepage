@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import DigitalHuman from '../components/DigitalHuman.astro';
 import articlesData from '../data/articles.json';
 const totalArticles = articlesData.length;
 
@@ -438,8 +439,16 @@ const blogSeries = [
       <p class="text-dark-400">实用的在线小工具</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-      <a href="/tools/pomodoro.html" class="card group text-center scroll-animate" style="animation-delay: 0.1s;">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+      <a href="/tools/fortune.html" class="card group text-center scroll-animate" style="animation-delay: 0.1s;">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+          <span class="text-3xl">🔮</span>
+        </div>
+        <h3 class="text-dark-100 font-medium mb-2">命理测算</h3>
+        <p class="text-dark-500 text-sm">AI 八字排盘运势分析</p>
+      </a>
+
+      <a href="/tools/pomodoro.html" class="card group text-center scroll-animate" style="animation-delay: 0.2s;">
         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500/20 to-orange-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
           <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -449,7 +458,7 @@ const blogSeries = [
         <p class="text-dark-500 text-sm">专注时间管理工具</p>
       </a>
 
-      <a href="/tools/guitar-tuner/" class="card group text-center scroll-animate" style="animation-delay: 0.2s;">
+      <a href="/tools/guitar-tuner/" class="card group text-center scroll-animate" style="animation-delay: 0.3s;">
         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
           <svg class="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
@@ -459,7 +468,7 @@ const blogSeries = [
         <p class="text-dark-500 text-sm">Web Audio 实时调音</p>
       </a>
 
-      <a href="/tools/dice.html" class="card group text-center scroll-animate" style="animation-delay: 0.3s;">
+      <a href="/tools/dice.html" class="card group text-center scroll-animate" style="animation-delay: 0.4s;">
         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
           <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
@@ -517,3 +526,6 @@ const blogSeries = [
 
   scrollElements.forEach((el) => observer.observe(el));
 </script>
+
+<!-- 数字人组件 -->
+<DigitalHuman />

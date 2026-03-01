@@ -1,0 +1,470 @@
+---
+/**
+ * DigitalHuman 组件 - 2D 虚拟数字人
+ * 支持 Live2D 模型、语音对话、文字聊天
+ */
+interface Props {
+  apiBase?: string;
+}
+
+const { apiBase = "/api/digital-human" } = Astro.props;
+---
+
+<div id="digital-human-widget" class="fixed bottom-6 right-6 z-50">
+  <!-- 悬浮按钮 -->
+  <button
+    id="dh-toggle-btn"
+    class="w-14 h-14 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group hover:scale-110"
+  >
+    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+    </svg>
+    <span class="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full animate-pulse"></span>
+  </button>
+
+  <!-- 数字人面板 -->
+  <div
+    id="dh-panel"
+    class="absolute bottom-20 right-0 w-96 bg-gray-900/95 backdrop-blur-lg rounded-2xl shadow-2xl border border-gray-700/50 hidden overflow-hidden"
+  >
+    <!-- 头部 -->
+    <div class="flex items-center justify-between p-4 border-b border-gray-700/50">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-white font-semibold">小云</h3>
+          <p class="text-xs text-green-400">在线</p>
+        </div>
+      </div>
+      <button id="dh-close-btn" class="text-gray-400 hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Live2D 模型区域 -->
+    <div id="dh-model-container" class="relative h-64 bg-gradient-to-b from-gray-800 to-gray-900">
+      <canvas id="dh-live2d-canvas" class="w-full h-full"></canvas>
+      <!-- 加载状态 -->
+      <div id="dh-model-loading" class="absolute inset-0 flex items-center justify-center bg-gray-900/80">
+        <div class="text-center">
+          <div class="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+          <p class="text-gray-400 text-sm">数字人加载中...</p>
+        </div>
+      </div>
+      <!-- 备用头像（模型加载失败时显示） -->
+      <div id="dh-avatar-fallback" class="absolute inset-0 flex items-center justify-center hidden">
+        <div class="w-32 h-32 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center animate-pulse">
+          <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 消息区域 -->
+    <div id="dh-messages" class="h-48 overflow-y-auto p-4 space-y-3">
+      <div class="flex gap-3">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex-shrink-0 flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <div class="bg-gray-800 rounded-2xl rounded-tl-sm px-4 py-2 max-w-[80%]">
+          <p class="text-gray-200 text-sm">你好呀！我是小云，有什么可以帮助你的吗？</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 输入区域 -->
+    <div class="p-4 border-t border-gray-700/50">
+      <div class="flex gap-2">
+        <button
+          id="dh-voice-btn"
+          class="w-10 h-10 rounded-full bg-gray-800 hover:bg-gray-700 flex items-center justify-center transition-colors flex-shrink-0"
+          title="语音输入"
+        >
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+          </svg>
+        </button>
+        <div class="flex-1 relative">
+          <input
+            type="text"
+            id="dh-input"
+            class="w-full bg-gray-800 border border-gray-700 rounded-full px-4 py-2 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition-colors"
+            placeholder="输入消息..."
+          />
+        </div>
+        <button
+          id="dh-send-btn"
+          class="w-10 h-10 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:opacity-90 flex items-center justify-center transition-opacity flex-shrink-0"
+        >
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+          </svg>
+        </button>
+      </div>
+      <!-- 录音状态 -->
+      <div id="dh-recording-indicator" class="hidden mt-3 flex items-center justify-center gap-2 text-red-400">
+        <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+        <span class="text-sm">正在录音...</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #dh-messages::-webkit-scrollbar {
+    width: 4px;
+  }
+  #dh-messages::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  #dh-messages::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+  }
+</style>
+
+<script>
+  // 数字人组件客户端脚本
+  const API_BASE = "/api/digital-human";
+
+  // 状态管理
+  const state = {
+    isOpen: false,
+    isRecording: false,
+    isLoading: false,
+    history: [] as Array<{ role: string; content: string }>,
+    audioContext: null as AudioContext | null,
+    mediaRecorder: null as MediaRecorder | null,
+    model: null as any,
+  };
+
+  // DOM 元素
+  const elements = {
+    toggleBtn: document.getElementById("dh-toggle-btn"),
+    panel: document.getElementById("dh-panel"),
+    closeBtn: document.getElementById("dh-close-btn"),
+    messages: document.getElementById("dh-messages"),
+    input: document.getElementById("dh-input") as HTMLInputElement,
+    sendBtn: document.getElementById("dh-send-btn"),
+    voiceBtn: document.getElementById("dh-voice-btn"),
+    recordingIndicator: document.getElementById("dh-recording-indicator"),
+    modelContainer: document.getElementById("dh-model-container"),
+    modelLoading: document.getElementById("dh-model-loading"),
+    avatarFallback: document.getElementById("dh-avatar-fallback"),
+    live2dCanvas: document.getElementById("dh-live2d-canvas") as HTMLCanvasElement,
+  };
+
+  // 初始化
+  function init() {
+    setupEventListeners();
+    checkServiceStatus();
+  }
+
+  // 设置事件监听
+  function setupEventListeners() {
+    elements.toggleBtn?.addEventListener("click", togglePanel);
+    elements.closeBtn?.addEventListener("click", closePanel);
+    elements.sendBtn?.addEventListener("click", sendMessage);
+    elements.voiceBtn?.addEventListener("click", toggleRecording);
+    elements.input?.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+  }
+
+  // 切换面板
+  function togglePanel() {
+    state.isOpen = !state.isOpen;
+    elements.panel?.classList.toggle("hidden", !state.isOpen);
+    if (state.isOpen) {
+      loadLive2DModel();
+    }
+  }
+
+  // 关闭面板
+  function closePanel() {
+    state.isOpen = false;
+    elements.panel?.classList.add("hidden");
+  }
+
+  // 检查服务状态
+  async function checkServiceStatus() {
+    try {
+      const res = await fetch(`${API_BASE}/status`);
+      const data = await res.json();
+      console.log("数字人服务状态:", data);
+    } catch (e) {
+      console.error("服务状态检查失败:", e);
+    }
+  }
+
+  // 加载 Live2D 模型
+  async function loadLive2DModel() {
+    try {
+      // 动态加载 pixi-live2d-display
+      const PIXI = await import("https://cdn.jsdelivr.net/npm/pixi.js@7.x/dist/pixi.min.js");
+      const { Live2DModel } = await import("https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/index.min.js");
+
+      // 创建 PIXI 应用
+      const app = new PIXI.Application({
+        view: elements.live2dCanvas,
+        width: elements.modelContainer?.clientWidth || 384,
+        height: elements.modelContainer?.clientHeight || 256,
+        backgroundAlpha: 0,
+        resolution: window.devicePixelRatio || 1,
+        autoDensity: true,
+      });
+
+      // 加载模型 (使用 Shizuku 示例模型)
+      const model = await Live2DModel.from(
+        "https://cdn.jsdelivr.net/gh/guansss/pixi-live2d-display/test/assets/shizuku/shizuku.model.json"
+      );
+
+      app.stage.addChild(model);
+
+      // 调整模型大小和位置
+      const scale = Math.min(
+        (app.screen.width * 0.8) / model.width,
+        (app.screen.height * 0.9) / model.height
+      );
+      model.scale.set(scale);
+      model.x = app.screen.width / 2;
+      model.y = app.screen.height * 0.9;
+
+      state.model = model;
+      elements.modelLoading?.classList.add("hidden");
+
+      // 设置默认动作
+      model.on("hit", (hitAreas: string[]) => {
+        if (hitAreas.includes("head")) {
+          model.motion("tap_body");
+        }
+      });
+
+    } catch (e) {
+      console.error("Live2D 模型加载失败:", e);
+      elements.modelLoading?.classList.add("hidden");
+      elements.avatarFallback?.classList.remove("hidden");
+    }
+  }
+
+  // 发送消息
+  async function sendMessage() {
+    const message = elements.input?.value.trim();
+    if (!message || state.isLoading) return;
+
+    // 添加用户消息
+    addMessage(message, "user");
+    elements.input.value = "";
+    state.history.push({ role: "user", content: message });
+
+    // 显示加载状态
+    state.isLoading = true;
+    const loadingId = addLoadingMessage();
+
+    try {
+      const res = await fetch(`${API_BASE}/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message,
+          history: state.history.slice(-10),
+        }),
+      });
+
+      const data = await res.json();
+      removeLoadingMessage(loadingId);
+
+      if (data.success) {
+        addMessage(data.reply, "assistant");
+        state.history.push({ role: "assistant", content: data.reply });
+
+        // 播放语音
+        await speakText(data.reply);
+
+        // 触发 Live2D 动作
+        if (state.model) {
+          state.model.motion("tap_body");
+        }
+      }
+    } catch (e) {
+      console.error("发送消息失败:", e);
+      removeLoadingMessage(loadingId);
+      addMessage("抱歉，出现了网络错误，请稍后再试。", "assistant");
+    } finally {
+      state.isLoading = false;
+    }
+  }
+
+  // 添加消息到界面
+  function addMessage(text: string, role: "user" | "assistant") {
+    const isUser = role === "user";
+    const html = `
+      <div class="flex gap-3 ${isUser ? "flex-row-reverse" : ""}">
+        <div class="w-8 h-8 rounded-full ${
+          isUser
+            ? "bg-gradient-to-r from-green-500 to-teal-600"
+            : "bg-gradient-to-r from-indigo-500 to-purple-600"
+        } flex-shrink-0 flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            ${
+              isUser
+                ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>'
+                : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>'
+            }
+          </svg>
+        </div>
+        <div class="${
+          isUser ? "bg-indigo-600 rounded-tr-sm" : "bg-gray-800 rounded-tl-sm"
+        } rounded-2xl px-4 py-2 max-w-[80%]">
+          <p class="text-gray-200 text-sm">${escapeHtml(text)}</p>
+        </div>
+      </div>
+    `;
+    elements.messages?.insertAdjacentHTML("beforeend", html);
+    elements.messages?.scrollTo({ top: elements.messages.scrollHeight, behavior: "smooth" });
+  }
+
+  // 添加加载消息
+  function addLoadingMessage(): string {
+    const id = `loading-${Date.now()}`;
+    const html = `
+      <div id="${id}" class="flex gap-3">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex-shrink-0 flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <div class="bg-gray-800 rounded-2xl rounded-tl-sm px-4 py-3">
+          <div class="flex gap-1">
+            <div class="w-2 h-2 bg-gray-500 rounded-full animate-bounce"></div>
+            <div class="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+            <div class="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+          </div>
+        </div>
+      </div>
+    `;
+    elements.messages?.insertAdjacentHTML("beforeend", html);
+    elements.messages?.scrollTo({ top: elements.messages.scrollHeight, behavior: "smooth" });
+    return id;
+  }
+
+  // 移除加载消息
+  function removeLoadingMessage(id: string) {
+    document.getElementById(id)?.remove();
+  }
+
+  // 语音合成
+  async function speakText(text: string) {
+    try {
+      const res = await fetch(`${API_BASE}/tts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+
+      if (!res.ok) return;
+
+      const audioBlob = await res.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      const audio = new Audio(audioUrl);
+
+      // Live2D 口型同步（简化版：播放音频时触发嘴巴动画）
+      if (state.model) {
+        state.model.internalModel.coreModel.setParamFloat("PARAM_MOUTH_OPEN_Y", 1);
+      }
+
+      audio.onended = () => {
+        if (state.model) {
+          state.model.internalModel.coreModel.setParamFloat("PARAM_MOUTH_OPEN_Y", 0);
+        }
+        URL.revokeObjectURL(audioUrl);
+      };
+
+      await audio.play();
+    } catch (e) {
+      console.error("语音合成失败:", e);
+    }
+  }
+
+  // 切换录音
+  async function toggleRecording() {
+    if (state.isRecording) {
+      stopRecording();
+    } else {
+      await startRecording();
+    }
+  }
+
+  // 开始录音
+  async function startRecording() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      state.mediaRecorder = new MediaRecorder(stream);
+      const chunks: Blob[] = [];
+
+      state.mediaRecorder.ondataavailable = (e) => chunks.push(e.data);
+      state.mediaRecorder.onstop = async () => {
+        const blob = new Blob(chunks, { type: "audio/webm" });
+        await sendAudioForTranscription(blob);
+        stream.getTracks().forEach((t) => t.stop());
+      };
+
+      state.mediaRecorder.start();
+      state.isRecording = true;
+      elements.recordingIndicator?.classList.remove("hidden");
+      elements.voiceBtn?.classList.add("bg-red-500", "text-white");
+    } catch (e) {
+      console.error("无法访问麦克风:", e);
+      alert("无法访问麦克风，请检查权限设置");
+    }
+  }
+
+  // 停止录音
+  function stopRecording() {
+    state.mediaRecorder?.stop();
+    state.isRecording = false;
+    elements.recordingIndicator?.classList.add("hidden");
+    elements.voiceBtn?.classList.remove("bg-red-500", "text-white");
+  }
+
+  // 发送音频进行识别
+  async function sendAudioForTranscription(audioBlob: Blob) {
+    try {
+      const formData = new FormData();
+      formData.append("file", audioBlob, "recording.webm");
+
+      const res = await fetch(`${API_BASE}/asr`, {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (data.success && data.text) {
+        elements.input.value = data.text;
+        // 自动发送
+        sendMessage();
+      }
+    } catch (e) {
+      console.error("语音识别失败:", e);
+    }
+  }
+
+  // HTML 转义
+  function escapeHtml(text: string): string {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // 启动
+  init();
+</script>
