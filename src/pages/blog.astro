@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Search from '../components/Search.astro';
+import Comments from '../components/Comments.astro';
 import articlesData from '../data/articles.json';
 
 // 博客系列数据（从 articles.json 动态获取）
@@ -297,6 +298,12 @@ const totalArticles = articlesData.length;
           </a>
         </div>
       </div>
+    </section>
+
+    <!-- 评论系统 -->
+    <section class="mb-16">
+      <h2 class="text-2xl font-bold text-dark-100 mb-8">留言讨论</h2>
+      <Comments />
     </section>
   </section>
 </BaseLayout>

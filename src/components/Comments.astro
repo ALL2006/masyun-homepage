@@ -1,0 +1,59 @@
+---
+/**
+ * Giscus 评论组件
+ * 基于 GitHub Discussions
+ */
+interface Props {
+  repo?: string;
+  repoId?: string;
+  category?: string;
+  categoryId?: string;
+}
+
+const {
+  repo = "ALL2006/CodeFlow-Launch",
+  repoId = "R_kgDONxV3HA", // 需要从 giscus.app 获取
+  category = "Announcements",
+  categoryId = "DIC_kwDONxV3HM4Cl4OU" // 需要从 giscus.app 获取
+} = Astro.props;
+---
+
+<div class="giscus-container mt-8">
+  <script src="https://giscus.app/client.js"
+    data-repo={repo}
+    data-repo-id={repoId}
+    data-category={category}
+    data-category-id={categoryId}
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="preferred_color_scheme"
+    data-lang="zh-CN"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async>
+  </script>
+</div>
+
+<style>
+  .giscus-container {
+    @apply mt-8 pt-8 border-t border-dark-700/50;
+  }
+  
+  .giscus {
+    max-width: 100%;
+  }
+  
+  /* 亮色模式 */
+  html:not(.dark) .giscus-container {
+    @apply border-slate-200;
+  }
+</style>
+
+<noscript>
+  <div class="text-dark-400 text-sm text-center py-4">
+    评论功能需要启用 JavaScript
+  </div>
+</noscript>
