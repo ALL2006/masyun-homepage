@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Search from '../components/Search.astro';
 import articlesData from '../data/articles.json';
 
 // 博客系列数据（从 articles.json 动态获取）
@@ -129,6 +130,11 @@ const totalArticles = articlesData.length;
     <div class="mb-12">
       <h1 class="text-4xl font-bold text-dark-100 mb-4">技术博客</h1>
       <p class="text-dark-400 text-lg">{totalArticles} 篇原创技术文章 · 9 大系列合集</p>
+    </div>
+
+    <!-- 搜索框 -->
+    <div class="mb-8">
+      <Search placeholder="搜索文章标题、内容、作者..." />
     </div>
 
     <!-- 最新文章 -->

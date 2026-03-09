@@ -1,0 +1,249 @@
+---
+/**
+ * 搜索组件 - 站内文章搜索
+ */
+interface Props {
+  placeholder?: string;
+}
+
+const { placeholder = "搜索文章..." } = Astro.props;
+---
+
+<div id="search-container" class="relative">
+  <div class="relative">
+    <input
+      type="text"
+      id="search-input"
+      class="w-full bg-dark-800 border border-dark-700 rounded-xl px-4 py-3 pl-10 text-dark-100 placeholder-dark-500 focus:outline-none focus:border-accent-primary transition-colors"
+      placeholder={placeholder}
+    />
+    <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-dark-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+    </svg>
+    <button id="clear-search" class="absolute right-3 top-1/2 -translate-y-1/2 text-dark-500 hover:text-dark-300 hidden">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+  
+  <!-- 搜索结果 -->
+  <div id="search-results" class="absolute top-full left-0 right-0 mt-2 bg-dark-900 border border-dark-700 rounded-xl shadow-xl max-h-96 overflow-y-auto hidden z-50">
+    <div id="results-content"></div>
+  </div>
+</div>
+
+<style>
+  #search-results::-webkit-scrollbar {
+    width: 4px;
+  }
+  #search-results::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  #search-results::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+  }
+  
+  .search-result-item {
+    @apply block px-4 py-3 hover:bg-dark-800 transition-colors border-b border-dark-700 last:border-0;
+  }
+  
+  .search-result-item:hover {
+    @apply bg-dark-800;
+  }
+  
+  .search-highlight {
+    @apply bg-accent-primary/30 text-accent-primary px-1 rounded;
+  }
+</style>
+
+<script>
+  // 搜索组件客户端脚本
+  let searchIndex: Array<{
+    title: string;
+    link: string;
+    digest: string;
+    author: string;
+    create_time: number;
+  }> = [];
+  
+  let debounceTimer: number | null = null;
+  
+  const elements = {
+    input: document.getElementById('search-input') as HTMLInputElement,
+    results: document.getElementById('search-results'),
+    resultsContent: document.getElementById('results-content'),
+    clearBtn: document.getElementById('clear-search'),
+  };
+  
+  // 初始化
+  async function init() {
+    await loadSearchIndex();
+    setupEventListeners();
+  }
+  
+  // 加载搜索索引
+  async function loadSearchIndex() {
+    try {
+      const res = await fetch('/data/articles.json');
+      searchIndex = await res.json();
+      console.log(`搜索索引已加载: ${searchIndex.length} 篇文章`);
+    } catch (e) {
+      console.error('加载搜索索引失败:', e);
+    }
+  }
+  
+  // 设置事件监听
+  function setupEventListeners() {
+    elements.input?.addEventListener('input', handleInput);
+    elements.input?.addEventListener('focus', handleFocus);
+    elements.clearBtn?.addEventListener('click', clearSearch);
+    
+    // 点击外部关闭搜索结果
+    document.addEventListener('click', (e) => {
+      const container = document.getElementById('search-container');
+      if (container && !container.contains(e.target as Node)) {
+        hideResults();
+      }
+    });
+    
+    // 键盘导航
+    elements.input?.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideResults();
+        elements.input.blur();
+      }
+    });
+  }
+  
+  // 处理输入
+  function handleInput() {
+    const query = elements.input?.value.trim();
+    
+    // 显示/隐藏清除按钮
+    if (query) {
+      elements.clearBtn?.classList.remove('hidden');
+    } else {
+      elements.clearBtn?.classList.add('hidden');
+    }
+    
+    // 防抖搜索
+    if (debounceTimer) clearTimeout(debounceTimer);
+    
+    debounceTimer = window.setTimeout(() => {
+      if (query && query.length >= 2) {
+        performSearch(query);
+      } else {
+        hideResults();
+      }
+    }, 200);
+  }
+  
+  // 处理焦点
+  function handleFocus() {
+    const query = elements.input?.value.trim();
+    if (query && query.length >= 2) {
+      performSearch(query);
+    }
+  }
+  
+  // 执行搜索
+  function performSearch(query: string) {
+    const results = searchIndex.filter(article => {
+      const searchText = `${article.title} ${article.digest} ${article.author}`.toLowerCase();
+      return searchText.includes(query.toLowerCase());
+    }).slice(0, 10); // 限制10条结果
+    
+    if (results.length > 0) {
+      showResults(results, query);
+    } else {
+      showNoResults(query);
+    }
+  }
+  
+  // 显示搜索结果
+  function showResults(results: typeof searchIndex, query: string) {
+    const html = results.map(article => {
+      const title = highlightText(cleanTitle(article.title), query);
+      const digest = article.digest ? highlightText(article.digest.slice(0, 100), query) + '...' : '';
+      const date = formatDate(article.create_time);
+      
+      return `
+        <a href="${article.link}" target="_blank" rel="noopener" class="search-result-item">
+          <div class="flex items-start justify-between gap-2">
+            <h4 class="text-dark-100 font-medium text-sm line-clamp-1">${title}</h4>
+            <span class="text-dark-500 text-xs flex-shrink-0">${date}</span>
+          </div>
+          ${digest ? `<p class="text-dark-400 text-xs mt-1 line-clamp-1">${digest}</p>` : ''}
+        </a>
+      `;
+    }).join('');
+    
+    if (elements.resultsContent) {
+      elements.resultsContent.innerHTML = html;
+    }
+    showResultsPanel();
+  }
+  
+  // 显示无结果
+  function showNoResults(query: string) {
+    if (elements.resultsContent) {
+      elements.resultsContent.innerHTML = `
+        <div class="px-4 py-6 text-center">
+          <p class="text-dark-400 text-sm">未找到包含 "${query}" 的文章</p>
+        </div>
+      `;
+    }
+    showResultsPanel();
+  }
+  
+  // 显示结果面板
+  function showResultsPanel() {
+    elements.results?.classList.remove('hidden');
+  }
+  
+  // 隐藏结果面板
+  function hideResults() {
+    elements.results?.classList.add('hidden');
+  }
+  
+  // 清除搜索
+  function clearSearch() {
+    if (elements.input) {
+      elements.input.value = '';
+    }
+    elements.clearBtn?.classList.add('hidden');
+    hideResults();
+    elements.input?.focus();
+  }
+  
+  // 高亮文本
+  function highlightText(text: string, query: string): string {
+    const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+    return text.replace(regex, '<span class="search-highlight">$1</span>');
+  }
+  
+  // 转义正则特殊字符
+  function escapeRegExp(string: string): string {
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+  
+  // 移除书名号
+  function cleanTitle(title: string): string {
+    return title.replace(/《/g, '').replace(/》/g, '');
+  }
+  
+  // 格式化日期
+  function formatDate(timestamp: number): string {
+    const date = new Date(timestamp * 1000);
+    return date.toLocaleDateString('zh-CN', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
+  }
+  
+  // 启动
+  init();
+</script>
