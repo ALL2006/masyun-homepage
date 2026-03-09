@@ -1,0 +1,120 @@
+---
+/**
+ * RSS 订阅页面
+ */
+import articlesData from '../data/articles.json';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const totalArticles = articlesData.length;
+
+// 生成RSS XML
+const rssItems = articlesData.slice(0, 50).map(article => `
+  <item>
+    <title><![CDATA[${article.title}]]></title>
+    <link>${article.link}</link>
+    <description><![CDATA[${article.digest || ''}]]></description>
+    <pubDate>${new Date(article.create_time * 1000).toUTCString()}</pubDate>
+    <author>${article.author}</author>
+  </item>
+`).join('\n');
+
+const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>码上云开工 - 技术博客</title>
+    <link>https://www.masyun.site/blog/</link>
+    <description>郝彬珺的技术博客 - AI应用开发、RAG、全栈工程</description>
+    <language>zh-CN</language>
+    <atom:link href="https://www.masyun.site/rss.xml" rel="self" type="application/rss+xml"/>
+    ${rssItems}
+  </channel>
+</rss>`;
+---
+
+<BaseLayout title="RSS订阅" description="订阅码上云开工技术博客">
+  <section class="container mx-auto px-6 py-12">
+    <div class="max-w-2xl mx-auto">
+      <h1 class="text-4xl font-bold text-dark-100 mb-6">RSS 订阅</h1>
+      
+      <div class="card mb-8">
+        <h2 class="text-xl font-semibold text-dark-100 mb-4">什么是 RSS？</h2>
+        <p class="text-dark-400 leading-relaxed">
+          RSS（Really Simple Syndication）是一种内容分发格式。通过 RSS 订阅，您可以使用 RSS 阅读器
+          （如 Feedly、Inoreader 等）订阅本站文章，第一时间获取更新通知，无需手动访问网站。
+        </p>
+      </div>
+
+      <div class="card mb-8">
+        <h2 class="text-xl font-semibold text-dark-100 mb-4">订阅地址</h2>
+        <div class="bg-dark-800 rounded-lg p-4 flex items-center justify-between gap-4">
+          <code class="text-accent-primary text-sm break-all">
+            https://www.masyun.site/rss.xml
+          </code>
+          <button 
+            id="copy-rss-url" 
+            class="btn-secondary text-sm whitespace-nowrap"
+          >
+            复制链接
+          </button>
+        </div>
+      </div>
+
+      <div class="card mb-8">
+        <h2 class="text-xl font-semibold text-dark-100 mb-4">订阅内容</h2>
+        <ul class="space-y-2 text-dark-400">
+          <li class="flex items-center gap-2">
+            <span class="text-accent-primary">✓</span>
+            最新 {totalArticles} 篇技术文章
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-accent-primary">✓</span>
+            Docker、数据结构、网络安全、AI、RAG 等系列
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-accent-primary">✓</span>
+            自动更新，无需手动刷新
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="text-xl font-semibold text-dark-100 mb-4">推荐阅读器</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a href="https://feedly.com" target="_blank" rel="noopener" class="flex items-center gap-3 p-3 bg-dark-800 rounded-lg hover:bg-dark-700 transition-colors">
+            <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
+              <span class="text-green-500 text-xl">📰</span>
+            </div>
+            <div>
+              <h3 class="text-dark-100 font-medium">Feedly</h3>
+              <p class="text-dark-500 text-xs">主流 RSS 阅读器</p>
+            </div>
+          </a>
+          <a href="https://www.inoreader.com" target="_blank" rel="noopener" class="flex items-center gap-3 p-3 bg-dark-800 rounded-lg hover:bg-dark-700 transition-colors">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+              <span class="text-blue-500 text-xl">📲</span>
+            </div>
+            <div>
+              <h3 class="text-dark-100 font-medium">Inoreader</h3>
+              <p class="text-dark-500 text-xs">功能强大的阅读器</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const copyBtn = document.getElementById('copy-rss-url');
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('https://www.masyun.site/rss.xml');
+      copyBtn.textContent = '已复制！';
+      setTimeout(() => {
+        copyBtn.textContent = '复制链接';
+      }, 2000);
+    } catch (e) {
+      console.error('复制失败:', e);
+    }
+  });
+</script>

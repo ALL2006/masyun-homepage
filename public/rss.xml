@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>码上云开工 - 技术博客</title>
+    <link>https://www.masyun.site</link>
+    <atom:link href="https://www.masyun.site/rss.xml" rel="self" type="application/rss+xml" />
+    <description>郝彬珺的技术博客 - AI应用开发、全栈工程师、技术内容创作者</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Mon, 09 Mar 2026 00:00:00 +0800</lastBuildDate>
+    <generator>Astro</generator>
+    
+    <item>
+      <title>码上云开工技术博客</title>
+      <link>https://www.masyun.site/blog/</link>
+      <description>191篇原创技术文章，涵盖Docker、数据结构、网络安全、AI、RAG等系列</description>
+      <pubDate>Mon, 09 Mar 2026 00:00:00 +0800</pubDate>
+    </item>
+    
+    <item>
+      <title>关于码上云开工</title>
+      <link>https://www.masyun.site/about/</link>
+      <description>AI应用开发者 · 全栈工程师 · 技术内容创作者</description>
+      <pubDate>Mon, 09 Mar 2026 00:00:00 +0800</pubDate>
+    </item>
+    
+    <item>
+      <title>项目展示</title>
+      <link>https://www.masyun.site/projects/</link>
+      <description>文旅财报智能体、山西文旅智慧助手、梦境解析平台等实战项目</description>
+      <pubDate>Mon, 09 Mar 2026 00:00:00 +0800</pubDate>
+    </item>
+    
+  </channel>
+</rss>
