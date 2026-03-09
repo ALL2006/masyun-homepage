@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>命理测算 - 码上云开工</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+      min-height: 100vh;
+      color: #e2e8f0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #94a3b8;
+      text-decoration: none;
+      margin-bottom: 1.5rem;
+      transition: color 0.3s;
+    }
+    .back-link:hover { color: #f59e0b; }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #f59e0b, #ef4444, #dc2626);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+    .subtitle {
+      color: #94a3b8;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    /* Tab导航 */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      color: #94a3b8;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.1); color: #e2e8f0; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #dc2626);
+      color: white;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    /* 卡片 */
+    .card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+    .card-title {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      color: #f59e0b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    /* 表单 */
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .form-row .form-group { flex: 1; min-width: 120px; }
+    select, input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      background: rgba(0,0,0,0.3);
+      color: #e2e8f0;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    select:focus, input:focus {
+      outline: none;
+      border-color: #f59e0b;
+    }
+    select option { background: #1a1a2e; }
+    .btn {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #dc2626);
+      color: white;
+      width: 100%;
+      margin-top: 1rem;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    /* 结果展示 */
+    .result { display: none; margin-top: 1.5rem; }
+    .result.show { display: block; }
+    .result-header {
+      text-align: center;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(220,38,38,0.1));
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .result-header h2 { color: #f59e0b; margin-bottom: 0.5rem; }
+    .result-header p { color: #94a3b8; }
+    /* 八字展示 */
+    .bazi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .bazi-pillar {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+    }
+    .bazi-pillar .label { font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem; }
+    .bazi-pillar .gan { font-size: 1.8rem; color: #f59e0b; font-weight: bold; }
+    .bazi-pillar .zhi { font-size: 1.8rem; color: #ef4444; font-weight: bold; margin-top: 0.3rem; }
+    /* 五行展示 */
+    .wuxing-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .wuxing-item {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wuxing-item.jin { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1a1a2e; }
+    .wuxing-item.mu { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; }
+    .wuxing-item.shui { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; }
+    .wuxing-item.huo { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+    .wuxing-item.tu { background: linear-gradient(135deg, #a78bfa, #7c3aed); color: white; }
+    /* 运势等级展示 */
+    .fortune-levels {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .level-item {
+      background: rgba(0,0,0,0.2);
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .level-item .icon {
+      font-size: 1.5rem;
+    }
+    .level-item .content {
+      flex: 1;
+    }
+    .level-item .label {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 0.3rem;
+    }
+    .level-item .value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #f59e0b;
+    }
+    /* 详细解读 */
+    .detail-text {
+      white-space: pre-line;
+      line-height: 1.8;
+      color: #cbd5e1;
+      background: rgba(0,0,0,0.2);
+      padding: 1.5rem;
+      border-radius: 12px;
+    }
+    .detail-text p {
+      margin-bottom: 0.8rem;
+    }
+    .detail-text p:last-child {
+      margin-bottom: 0;
+    }
+    /* AI 分析区块 */
+    .ai-insight {
+      background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1));
+      border-left: 4px solid #8b5cf6;
+      padding: 1.2rem 1.5rem;
+      border-radius: 0 12px 12px 0;
+      margin-top: 1rem;
+    }
+    .ai-insight .title {
+      color: #a78bfa;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .ai-insight .content {
+      color: #e2e8f0;
+      line-height: 1.7;
+    }
+    /* AI 深度分析区块 */
+    .ai-section {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(139,92,246,0.08));
+      border-radius: 12px;
+      border: 1px solid rgba(139,92,246,0.2);
+    }
+    .ai-section h4 {
+      color: #a78bfa;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .ai-section p {
+      color: #cbd5e1;
+      line-height: 1.7;
+      margin-bottom: 0.8rem;
+    }
+    .ai-section p:last-child {
+      margin-bottom: 0;
+    }
+    /* 生肖/星座选择 */
+    .zodiac-grid, .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .zodiac-item, .sign-item {
+      padding: 1rem;
+      text-align: center;
+      background: rgba(0,0,0,0.2);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+    .zodiac-item:hover, .sign-item:hover {
+      background: rgba(245,158,11,0.1);
+      border-color: #f59e0b;
+    }
+    .zodiac-item.selected, .sign-item.selected {
+      background: rgba(245,158,11,0.2);
+      border-color: #f59e0b;
+    }
+    .zodiac-item .icon, .sign-item .icon { font-size: 1.5rem; margin-bottom: 0.3rem; }
+    .zodiac-item .name, .sign-item .name { font-size: 0.9rem; color: #e2e8f0; }
+    /* 提示 */
+    .tips {
+      background: rgba(245,158,11,0.1);
+      border-left: 4px solid #f59e0b;
+      padding: 1rem 1.5rem;
+      border-radius: 0 12px 12px 0;
+      margin-top: 1rem;
+    }
+    .tips h4 { color: #f59e0b; margin-bottom: 0.5rem; }
+    .tips ul { list-style: none; }
+    .tips li { color: #cbd5e1; padding: 0.3rem 0; }
+    .tips li::before { content: "💫 "; }
+    /* 加载动画 */
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #94a3b8;
+    }
+    .loading::after {
+      content: "";
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #f59e0b;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+    /* AI 加载动画 */
+    .ai-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      padding: 1.5rem;
+      color: #a78bfa;
+    }
+    .ai-loading .dots {
+      display: flex;
+      gap: 4px;
+    }
+    .ai-loading .dot {
+      width: 8px;
+      height: 8px;
+      background: #a78bfa;
+      border-radius: 50%;
+      animation: bounce 1.4s infinite ease-in-out both;
+    }
+    .ai-loading .dot:nth-child(1) { animation-delay: -0.32s; }
+    .ai-loading .dot:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    /* 响应式 */
+    @media (max-width: 600px) {
+      .bazi-grid, .fortune-levels { grid-template-columns: repeat(2, 1fr); }
+      .zodiac-grid, .sign-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link">← 返回首页</a>
+    <h1>🔮 命理测算</h1>
+    <p class="subtitle">探索八字命理，洞察运势玄机</p>
+
+    <!-- Tab导航 -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="bazi">📜 八字排盘</button>
+      <button class="tab-btn" data-tab="zodiac">🐉 生肖运势</button>
+      <button class="tab-btn" data-tab="constellation">⭐ 星座运势</button>
+    </div>
+
+    <!-- 八字排盘 -->
+    <div class="tab-content active" id="bazi-tab">
+      <div class="card">
+        <div class="card-title">📅 请输入出生信息</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">出生年份</label>
+            <select id="bazi-year"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">出生月份</label>
+            <select id="bazi-month"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">出生日期</label>
+            <select id="bazi-day"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">出生时辰 (可选)</label>
+            <select id="bazi-hour">
+              <option value="">不知道/不确定</option>
+              <option value="0">子时 (23:00-01:00)</option>
+              <option value="1">丑时 (01:00-03:00)</option>
+              <option value="2">寅时 (03:00-05:00)</option>
+              <option value="3">卯时 (05:00-07:00)</option>
+              <option value="4">辰时 (07:00-09:00)</option>
+              <option value="5">巳时 (09:00-11:00)</option>
+              <option value="6">午时 (11:00-13:00)</option>
+              <option value="7">未时 (13:00-15:00)</option>
+              <option value="8">申时 (15:00-17:00)</option>
+              <option value="9">酉时 (17:00-19:00)</option>
+              <option value="10">戌时 (19:00-21:00)</option>
+              <option value="11">亥时 (21:00-23:00)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">性别</label>
+            <select id="bazi-gender">
+              <option value="male">男</option>
+              <option value="female">女</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="calculateBazi()">开始排盘</button>
+
+        <div class="result" id="bazi-result">
+          <div class="result-header">
+            <h2 id="result-title">八字命盘</h2>
+            <p id="result-date"></p>
+          </div>
+          <div class="bazi-grid" id="bazi-pillars"></div>
+          <div class="card-title">⚡ 五行分布</div>
+          <div class="wuxing-bar" id="wuxing-bar"></div>
+          <div class="card-title">📖 基础解读</div>
+          <div class="detail-text" id="bazi-detail"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 生肖运势 -->
+    <div class="tab-content" id="zodiac-tab">
+      <div class="card">
+        <div class="card-title">🐉 请选择您的生肖</div>
+        <div class="zodiac-grid" id="zodiac-grid"></div>
+        <button class="btn btn-primary" onclick="getZodiacFortune()">查看运势</button>
+
+        <div class="result" id="zodiac-result">
+          <div class="result-header">
+            <h2 id="zodiac-title"></h2>
+            <p id="zodiac-date"></p>
+          </div>
+          <div class="fortune-levels" id="zodiac-levels"></div>
+          <div class="card-title">📝 今日运势</div>
+          <div class="detail-text" id="zodiac-detail"></div>
+          <div class="tips" id="zodiac-tips"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 星座运势 -->
+    <div class="tab-content" id="constellation-tab">
+      <div class="card">
+        <div class="card-title">⭐ 请选择您的星座</div>
+        <div class="sign-grid" id="sign-grid"></div>
+        <button class="btn btn-primary" onclick="getConstellationFortune()">查看运势</button>
+
+        <div class="result" id="constellation-result">
+          <div class="result-header">
+            <h2 id="sign-title"></h2>
+            <p id="sign-date"></p>
+          </div>
+          <div class="fortune-levels" id="sign-levels"></div>
+          <div class="card-title">📝 今日运势</div>
+          <div class="detail-text" id="sign-detail"></div>
+          <div class="tips" id="sign-tips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // API 基础地址
+    const API_BASE = window.location.origin + '/api/fortune';
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      initDateSelectors();
+      initZodiacGrid();
+      initSignGrid();
+      initTabs();
+    });
+
+    // Tab切换
+    function initTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.tab + '-tab').classList.add('active');
+        });
+      });
+    }
+
+    // 初始化日期选择器
+    function initDateSelectors() {
+      const yearSelect = document.getElementById('bazi-year');
+      const monthSelect = document.getElementById('bazi-month');
+      const daySelect = document.getElementById('bazi-day');
+      const now = new Date();
+
+      // 年份 (1900-今年)
+      for (let y = now.getFullYear(); y >= 1900; y--) {
+        yearSelect.innerHTML += `<option value="${y}">${y}年</option>`;
+      }
+      // 月份
+      for (let m = 1; m <= 12; m++) {
+        monthSelect.innerHTML += `<option value="${m}">${m}月</option>`;
+      }
+      // 日期
+      for (let d = 1; d <= 31; d++) {
+        daySelect.innerHTML += `<option value="${d}">${d}日</option>`;
+      }
+    }
+
+    // 初始化生肖网格
+    function initZodiacGrid() {
+      const zodiacs = ['鼠', '牛', '虎', '兔', '龙', '蛇', '马', '羊', '猴', '鸡', '狗', '猪'];
+      const icons = ['🐭', '🐮', '🐯', '🐰', '🐲', '🐍', '🐴', '🐑', '🐵', '🐔', '🐶', '🐷'];
+      const grid = document.getElementById('zodiac-grid');
+
+      zodiacs.forEach((z, i) => {
+        grid.innerHTML += `
+          <div class="zodiac-item" data-zodiac="${z}" onclick="selectZodiac(this)">
+            <div class="icon">${icons[i]}</div>
+            <div class="name">${z}</div>
+          </div>`;
+      });
+    }
+
+    let selectedZodiac = null;
+    function selectZodiac(el) {
+      document.querySelectorAll('.zodiac-item').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedZodiac = el.dataset.zodiac;
+    }
+
+    // 初始化星座网格
+    function initSignGrid() {
+      const signs = [
+        {name: '白羊座', icon: '♈'}, {name: '金牛座', icon: '♉'},
+        {name: '双子座', icon: '♊'}, {name: '巨蟹座', icon: '♋'},
+        {name: '狮子座', icon: '♌'}, {name: '处女座', icon: '♍'},
+        {name: '天秤座', icon: '♎'}, {name: '天蝎座', icon: '♏'},
+        {name: '射手座', icon: '♐'}, {name: '摩羯座', icon: '♑'},
+        {name: '水瓶座', icon: '♒'}, {name: '双鱼座', icon: '♓'}
+      ];
+      const grid = document.getElementById('sign-grid');
+
+      signs.forEach(s => {
+        grid.innerHTML += `
+          <div class="sign-item" data-sign="${s.name}" onclick="selectSign(this)">
+            <div class="icon">${s.icon}</div>
+            <div class="name">${s.name}</div>
+          </div>`;
+      });
+    }
+
+    let selectedSign = null;
+    function selectSign(el) {
+      document.querySelectorAll('.sign-item').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedSign = el.dataset.sign;
+    }
+
+    // 八字排盘
+    async function calculateBazi() {
+      const year = document.getElementById('bazi-year').value;
+      const month = document.getElementById('bazi-month').value;
+      const day = document.getElementById('bazi-day').value;
+      const hour = document.getElementById('bazi-hour').value;
+      const gender = document.getElementById('bazi-gender').value;
+
+      if (!year || !month || !day) {
+        alert('请填写完整的出生日期');
+        return;
+      }
+
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = 'AI 分析中...';
+
+      try {
+        const response = await fetch(`${API_BASE}/bazi`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            year: parseInt(year),
+            month: parseInt(month),
+            day: parseInt(day),
+            hour: hour ? parseInt(hour) : null,
+            gender
+          })
+        });
+
+        if (!response.ok) throw new Error('请求失败');
+        const data = await response.json();
+        displayBaziResult(data);
+      } catch (error) {
+        alert('计算失败: ' + error.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '开始排盘';
+      }
+    }
+
+    function displayBaziResult(data) {
+      const result = document.getElementById('bazi-result');
+      result.classList.add('show');
+
+      document.getElementById('result-title').textContent =
+        `八字命盘 · ${data.shengxiao} · ${data.xingzuo}`;
+      document.getElementById('result-date').textContent =
+        `公历: ${data.solar_date} | 农历: ${data.lunar_date}`;
+
+      // 八字四柱
+      const pillars = document.getElementById('bazi-pillars');
+      const pillarNames = ['年柱', '月柱', '日柱', '时柱'];
+      pillars.innerHTML = Object.keys(data.bazi).map((k, i) => `
+        <div class="bazi-pillar">
+          <div class="label">${pillarNames[i]}</div>
+          <div class="gan">${data.bazi[k].gan}</div>
+          <div class="zhi">${data.bazi[k].zhi}</div>
+        </div>
+      `).join('');
+
+      // 五行
+      const wuxing = document.getElementById('wuxing-bar');
+      const wxMap = {'金':'jin', '木':'mu', '水':'shui', '火':'huo', '土':'tu'};
+      wuxing.innerHTML = Object.entries(data.wuxing).map(([k, v]) =>
+        `<div class="wuxing-item ${wxMap[k]}">${k} × ${v}</div>`
+      ).join('');
+
+      // 详细解读 - 增强版
+      const detailEl = document.getElementById('bazi-detail');
+      let detailHTML = data.detail;
+
+      // AI 增强内容
+      if (data.ai_analysis) {
+        detailHTML += `
+          <div class="ai-section">
+            <h4>🤖 AI 深度分析</h4>
+            <p><strong>性格特质：</strong>${data.ai_analysis.personality || ''}</p>
+            <p><strong>事业方向：</strong>${data.ai_analysis.career || ''}</p>
+            <p><strong>感情婚姻：</strong>${data.ai_analysis.relationship || ''}</p>
+            <p><strong>财运分析：</strong>${data.ai_analysis.wealth || ''}</p>
+            ${data.ai_analysis.health ? `<p><strong>健康提醒：</strong>${data.ai_analysis.health}</p>` : ''}
+            ${data.ai_analysis.advice ? `<p><strong>综合建议：</strong>${data.ai_analysis.advice}</p>` : ''}
+          </div>
+        `;
+
+        if (data.ai_analysis.lucky_elements) {
+          detailHTML += `
+            <div class="tips" style="margin-top: 1rem;">
+              <h4>🍀 幸运元素</h4>
+              <ul>
+                <li>幸运颜色：${data.ai_analysis.lucky_elements.colors?.join('、') || '未分析'}</li>
+                <li>幸运数字：${data.ai_analysis.lucky_elements.numbers?.join('、') || '未分析'}</li>
+                <li>有利方位：${data.ai_analysis.lucky_elements.directions?.join('、') || '未分析'}</li>
+              </ul>
+            </div>
+          `;
+        }
+      }
+
+      detailEl.innerHTML = detailHTML;
+    }
+
+    // 生肖运势
+    async function getZodiacFortune() {
+      if (!selectedZodiac) {
+        alert('请选择您的生肖');
+        return;
+      }
+
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = 'AI 分析中...';
+
+      try {
+        const response = await fetch(`${API_BASE}/zodiac/${encodeURIComponent(selectedZodiac)}`);
+        if (!response.ok) throw new Error('请求失败');
+        const data = await response.json();
+        displayZodiacResult(data);
+      } catch (error) {
+        alert('查询失败: ' + error.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '查看运势';
+      }
+    }
+
+    function displayZodiacResult(data) {
+      const result = document.getElementById('zodiac-result');
+      result.classList.add('show');
+
+      document.getElementById('zodiac-title').textContent = `🐉 ${data.zodiac || '生肖'}年运势`;
+      document.getElementById('zodiac-date').textContent = data.date || '';
+
+      // 运势等级展示
+      const levels = document.getElementById('zodiac-levels');
+      const levelIcons = {'overall': '🌟', 'love': '💕', 'career': '📈', 'wealth': '💰'};
+      const levelLabels = {'overall': '综合运势', 'love': '爱情运势', 'career': '事业运势', 'wealth': '财富运势'};
+
+      // 添加空值检查
+      const fortuneLevel = data.fortune_level || {'overall': '运势良好', 'love': '桃花初现', 'career': '稳步前进', 'wealth': '小有收获'};
+      levels.innerHTML = Object.entries(fortuneLevel).map(([k, v]) => `
+        <div class="level-item">
+          <div class="icon">${levelIcons[k] || '🌟'}</div>
+          <div class="content">
+            <div class="label">${levelLabels[k] || k}</div>
+            <div class="value">${v}</div>
+          </div>
+        </div>
+      `).join('');
+
+      // 详细运势描述
+      const detail = document.getElementById('zodiac-detail');
+      const desc = data.description || {};
+      let detailHTML = `
+        <p><strong>综合：</strong>${desc.overall || '运势平稳'}</p>
+        <p><strong>爱情：</strong>${desc.love || '感情稳定'}</p>
+        <p><strong>事业：</strong>${desc.career || '工作顺利'}</p>
+        <p><strong>财富：</strong>${desc.wealth || '财运平稳'}</p>
+      `;
+
+      // AI 温馨寄语
+      if (data.ai_insight) {
+        detailHTML += `
+          <div class="ai-insight">
+            <div class="title">🤖 AI 温馨寄语</div>
+            <div class="content">${data.ai_insight}</div>
+          </div>
+        `;
+      }
+
+      detail.innerHTML = detailHTML;
+
+      // 提示
+      const tips = document.getElementById('zodiac-tips');
+      const tipsList = data.tips || ['保持积极心态', '注意休息'];
+      tips.innerHTML = `<h4>💡 今日提示</h4><ul>${tipsList.map(t => `<li>${t}</li>`).join('')}</ul>`;
+    }
+
+    // 星座运势
+    async function getConstellationFortune() {
+      if (!selectedSign) {
+        alert('请选择您的星座');
+        return;
+      }
+
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = 'AI 分析中...';
+
+      try {
+        const response = await fetch(`${API_BASE}/constellation/${encodeURIComponent(selectedSign)}`);
+        if (!response.ok) throw new Error('请求失败');
+        const data = await response.json();
+        displaySignResult(data);
+      } catch (error) {
+        alert('查询失败: ' + error.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '查看运势';
+      }
+    }
+
+    function displaySignResult(data) {
+      const result = document.getElementById('constellation-result');
+      result.classList.add('show');
+
+      document.getElementById('sign-title').textContent = `⭐ ${data.sign || '星座'}运势`;
+      document.getElementById('sign-date').textContent =
+        `${data.date || ''} | ${data.date_range || ''} | ${data.element || ''} | 守护星: ${data.ruler || ''}`;
+
+      // 运势等级展示
+      const levels = document.getElementById('sign-levels');
+      const levelIcons = {'overall': '🌟', 'love': '💕', 'career': '📈', 'wealth': '💰'};
+      const levelLabels = {'overall': '综合运势', 'love': '爱情运势', 'career': '事业运势', 'wealth': '财富运势'};
+
+      // 添加空值检查
+      const fortuneLevel = data.fortune_level || {'overall': '良好', 'love': '有缘', 'career': '顺利', 'wealth': '小财'};
+      levels.innerHTML = Object.entries(fortuneLevel).map(([k, v]) => `
+        <div class="level-item">
+          <div class="icon">${levelIcons[k] || '🌟'}</div>
+          <div class="content">
+            <div class="label">${levelLabels[k] || k}</div>
+            <div class="value">${v}</div>
+          </div>
+        </div>
+      `).join('');
+
+      // 详细运势描述
+      const detail = document.getElementById('sign-detail');
+      const desc = data.description || {};
+      let detailHTML = `
+        <p><strong>综合：</strong>${desc.overall || '运势平稳'}</p>
+        <p><strong>爱情：</strong>${desc.love || '感情稳定'}</p>
+        <p><strong>事业：</strong>${desc.career || '工作顺利'}</p>
+        <p><strong>财富：</strong>${desc.wealth || '财运平稳'}</p>
+        <p style="margin-top:1rem;color:#f59e0b;"><strong>每日箴言：</strong>${data.daily_affirmation || '相信自己，今天会是美好的一天'}</p>
+      `;
+
+      // AI 温馨寄语
+      if (data.ai_insight) {
+        detailHTML += `
+          <div class="ai-insight">
+            <div class="title">🤖 AI 温馨寄语</div>
+            <div class="content">${data.ai_insight}</div>
+          </div>
+        `;
+      }
+
+      detail.innerHTML = detailHTML;
+
+      // 幸运元素
+      const tips = document.getElementById('sign-tips');
+      const lucky = data.lucky || {};
+      tips.innerHTML = `
+        <h4>💡 幸运元素</h4>
+        <ul>
+          <li>幸运颜色：${lucky.color || '蓝色'}</li>
+          <li>幸运数字：${lucky.number || '7'}</li>
+          <li>有利方位：${lucky.direction || '南方'}</li>
+          ${lucky.time ? `<li>幸运时段：${lucky.time}</li>` : ''}
+        </ul>
+      `;
+    }
+  </script>
+</body>
+</html>
