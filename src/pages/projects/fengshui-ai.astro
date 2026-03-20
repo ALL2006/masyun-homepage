@@ -1,0 +1,314 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const project = {
+  name: '风水知识问答',
+  subtitle: 'FengShui AI - 生产级 RAG 智能问答系统',
+  status: '已上线',
+  statusColor: 'success',
+
+  overview: '基于 RAG（检索增强生成）技术的风水知识智能问答系统。采用混合检索策略（BM25 + 向量检索）、查询改写、HyDE 假设文档嵌入等先进技术，为用户提供专业的风水知识咨询服务。',
+
+  techStack: {
+    backend: ['FastAPI', 'Python 3.12', 'Pydantic', 'JWT 认证'],
+    embedding: ['智谱 AI Embedding-3', '2048维向量'],
+    llm: ['DeepSeek Chat', 'OpenAI SDK'],
+    database: ['ChromaDB', 'BM25 索引'],
+    frontend: ['Vue 3', 'Vite', 'TypeScript']
+  },
+
+  features: [
+    {
+      title: '混合检索',
+      description: 'BM25 稀疏检索 + 向量密集检索，加权融合与 RRF 融合双策略',
+      icon: 'search'
+    },
+    {
+      title: '查询改写',
+      description: '扩展/分解/澄清/多查询生成，四种策略优化检索效果',
+      icon: 'edit'
+    },
+    {
+      title: 'HyDE 增强',
+      description: '假设文档嵌入技术，生成假设性回答辅助检索',
+      icon: 'sparkles'
+    },
+    {
+      title: 'RAGAS 评估',
+      description: '忠实度/相关性/精确度/召回，四维质量评估体系',
+      icon: 'chart'
+    },
+    {
+      title: 'JWT 认证',
+      description: '完整的用户认证系统，支持 Token 刷新与权限控制',
+      icon: 'lock'
+    },
+    {
+      title: '流式响应',
+      description: 'SSE 流式输出，实时展示 AI 生成过程',
+      icon: 'bolt'
+    }
+  ],
+
+  knowledgeBase: {
+    documents: 45,
+    chunks: 560,
+    bm25Chunks: 280,
+    vocabulary: 9028
+  },
+
+  achievements: [
+    'P1/P2 优化任务全部完成，8/8 测试通过',
+    '混合检索预期提升 +10%，查询改写 +10%',
+    '知识库 45 文档 560 块，BM25 词表 9028',
+    '已部署上线 https://www.masyun.site/rag/',
+    'Gitee 开源 https://gitee.com/haobinjun/fengshui-rag'
+  ],
+
+  links: {
+    demo: 'https://www.masyun.site/rag/',
+    github: 'https://gitee.com/haobinjun/fengshui-rag'
+  }
+};
+
+const icons = {
+  search: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />`,
+  edit: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />`,
+  sparkles: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />`,
+  chart: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />`,
+  lock: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />`,
+  bolt: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />`
+};
+---
+
+<BaseLayout title={project.name} description={project.overview}>
+  <article class="container mx-auto px-6 py-12">
+    <!-- 返回按钮 -->
+    <a href="/projects" class="inline-flex items-center gap-2 text-dark-400 hover:text-accent-primary transition-colors mb-8">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+      返回项目列表
+    </a>
+
+    <!-- 项目头部 -->
+    <header class="mb-12">
+      <div class="flex items-center gap-4 mb-4 flex-wrap">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center">
+          <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-dark-100">{project.name}</h1>
+          <p class="text-dark-400 mt-1">{project.subtitle}</p>
+        </div>
+        <span class="ml-auto px-4 py-2 bg-accent-success/20 text-accent-success rounded-full font-medium">
+          {project.status}
+        </span>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- 主内容 -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- 项目概述 -->
+        <section class="card">
+          <h2 class="text-xl font-semibold text-dark-100 mb-4">项目概述</h2>
+          <p class="text-dark-300 leading-relaxed">{project.overview}</p>
+        </section>
+
+        <!-- 核心功能 -->
+        <section class="card">
+          <h2 class="text-xl font-semibold text-dark-100 mb-6">核心功能</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {project.features.map((feature) => (
+              <div class="flex gap-4 p-4 bg-dark-800/50 rounded-xl">
+                <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={icons[feature.icon]} />
+                </div>
+                <div>
+                  <h3 class="text-dark-100 font-medium mb-1">{feature.title}</h3>
+                  <p class="text-dark-400 text-sm">{feature.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 知识库统计 -->
+        <section class="card">
+          <h2 class="text-xl font-semibold text-dark-100 mb-6">知识库统计</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="text-center p-4 bg-dark-800/50 rounded-xl">
+              <div class="text-3xl font-bold text-green-400">{project.knowledgeBase.documents}</div>
+              <div class="text-dark-400 text-sm mt-1">原始文档</div>
+            </div>
+            <div class="text-center p-4 bg-dark-800/50 rounded-xl">
+              <div class="text-3xl font-bold text-blue-400">{project.knowledgeBase.chunks}</div>
+              <div class="text-dark-400 text-sm mt-1">向量块</div>
+            </div>
+            <div class="text-center p-4 bg-dark-800/50 rounded-xl">
+              <div class="text-3xl font-bold text-purple-400">{project.knowledgeBase.bm25Chunks}</div>
+              <div class="text-dark-400 text-sm mt-1">BM25 块</div>
+            </div>
+            <div class="text-center p-4 bg-dark-800/50 rounded-xl">
+              <div class="text-3xl font-bold text-orange-400">{project.knowledgeBase.vocabulary}</div>
+              <div class="text-dark-400 text-sm mt-1">词表大小</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 项目成果 -->
+        <section class="card">
+          <h2 class="text-xl font-semibold text-dark-100 mb-4">项目成果</h2>
+          <ul class="space-y-3">
+            {project.achievements.map((achievement) => (
+              <li class="flex items-center gap-3 text-dark-300">
+                <svg class="w-5 h-5 text-accent-success flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                {achievement}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 在线体验 -->
+        <section class="card bg-gradient-to-br from-green-900/30 to-emerald-900/30 border-green-500/20">
+          <h2 class="text-xl font-semibold text-green-200 mb-4">在线体验</h2>
+          <p class="text-green-300/80 mb-6">点击下方按钮直接访问风水知识问答系统，体验 AI 驱动的智能问答服务。</p>
+          <div class="flex flex-wrap gap-4">
+            <a href={project.links.demo} target="_blank" rel="noopener" class="btn-primary flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+              立即体验
+            </a>
+            <a href={project.links.github} target="_blank" rel="noopener" class="btn-secondary flex items-center gap-2">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+              Gitee 源码
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- 侧边栏 -->
+      <aside class="space-y-6">
+        <!-- 技术栈 -->
+        <div class="card">
+          <h3 class="text-lg font-semibold text-dark-100 mb-4">技术栈</h3>
+
+          <div class="space-y-4">
+            <div>
+              <h4 class="text-dark-400 text-sm mb-2">后端框架</h4>
+              <div class="flex flex-wrap gap-2">
+                {project.techStack.backend.map((tech) => (
+                  <span class="tag">{tech}</span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-dark-400 text-sm mb-2">嵌入模型</h4>
+              <div class="flex flex-wrap gap-2">
+                {project.techStack.embedding.map((tech) => (
+                  <span class="tag-accent">{tech}</span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-dark-400 text-sm mb-2">LLM 服务</h4>
+              <div class="flex flex-wrap gap-2">
+                {project.techStack.llm.map((tech) => (
+                  <span class="tag">{tech}</span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-dark-400 text-sm mb-2">向量数据库</h4>
+              <div class="flex flex-wrap gap-2">
+                {project.techStack.database.map((tech) => (
+                  <span class="tag">{tech}</span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-dark-400 text-sm mb-2">前端</h4>
+              <div class="flex flex-wrap gap-2">
+                {project.techStack.frontend.map((tech) => (
+                  <span class="tag">{tech}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 技术亮点 -->
+        <div class="card bg-gradient-to-br from-green-900/30 to-emerald-900/30 border-green-500/20">
+          <h3 class="text-lg font-semibold text-green-200 mb-3">技术亮点</h3>
+          <ul class="space-y-2 text-sm text-green-300">
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+              BM25 + 向量混合检索
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+              HyDE 假设文档嵌入
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+              RAGAS 质量评估
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+              智谱 AI 2048维嵌入
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+              DeepSeek Chat LLM
+            </li>
+          </ul>
+        </div>
+
+        <!-- API 信息 -->
+        <div class="card">
+          <h3 class="text-lg font-semibold text-dark-100 mb-4">API 端点</h3>
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-dark-400">健康检查</span>
+              <code class="text-green-400 text-xs">/rag/health</code>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-dark-400">用户登录</span>
+              <code class="text-blue-400 text-xs">/rag/api/auth/login</code>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-dark-400">智能问答</span>
+              <code class="text-purple-400 text-xs">/rag/api/chat/ask</code>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-dark-400">流式问答</span>
+              <code class="text-orange-400 text-xs">/rag/api/chat/ask/stream</code>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
