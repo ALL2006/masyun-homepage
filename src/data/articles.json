@@ -1,5 +1,149 @@
 [
   {
+    "title": "《爬虫死了怎么办——百度贴吧爬虫修复全记录》",
+    "link": "https://mp.weixin.qq.com/s/L2vqWbUyPdnCqQO1i3SH1w",
+    "author": "ALL2006",
+    "create_time": 1774771414,
+    "digest": "之前写了一个百度贴吧爬虫，用 Playwright 模拟浏览器操作，能爬帖子、回复、图片，保存成 Markdown。写的时候还好好的，今天再跑，发现——一个帖子都爬不到了。不是报错，不是超时，而是静默失败：页面能打开，但所有选择器返回空值。",
+    "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/gUlhQ4UViaqJLo2ibAXx1uAH93dInjibicDKLy3ZKeJ44u9IRtMuMS2p5ricB4yLibILGS7dx2vkI8l38h1mr72ON8oEtMKf20KO83uicO6Rw3icic2U/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《AI上下文持久化：如何构建标准化的“提示词交接协议”》",
+    "link": "https://mp.weixin.qq.com/s/YsJVK-CunLGICBmToZkJWg",
+    "author": "ALL2006",
+    "create_time": 1774704290,
+    "digest": "为了解决这个问题，我们需要一种机制，能够将项目的“心智”完整地传递给下一个AI实例。这就是AI上下文持久化的核心需求。",
+    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/gUlhQ4UViaqLEIA7XlZP90qHViczPVkjd2EueBkicia9ibMA6fjJewMoxj4l2ibrWP3F6OqnyvZLqEqqZhLFk4EDd1IJmS7oPKgiaib11P6OPhicgjXc/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《面向对象程序设计：设计模式核心考点复习笔记（观察者与工厂模式）》",
+    "link": "https://mp.weixin.qq.com/s/cjoVUIE699P0-_tWURRoJw",
+    "author": "ALL2006",
+    "create_time": 1774617107,
+    "digest": "今天，我们将基于经典的面向对象程序设计（OOP）课程考点，深入剖析三大核心模式：观察者模式、工厂方法模式与装饰模式，并通过代码实例演示它们的应用。",
+    "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/gUlhQ4UViaqJibQQGmzf23RFK4BsmT3icAiaHf3qvsMibzKpKbJlwyMDxb7JKooLoWyO1h7nPkJc4kaz6OkNFQHdEMkhcCtqdDTn1hBjPc0oeHAc/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《AI时代的知识金矿如何自动捕获编程对话中的隐性价值》",
+    "link": "https://mp.weixin.qq.com/s/SsP6mY6iOD13hRz4CrI1PA",
+    "author": "码上云开工",
+    "create_time": 1774533954,
+    "digest": "今天，我要分享如何利用AI自身的Hook机制，构建一个自动捕获并沉淀这些技术对话价值的系统——我们将这个过程称为\"被动式知识资产化\"。",
+    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/gUlhQ4UViaqLCju7D5u6WmWTODQ1G4fiaickD9XqNW1nGO5FkWFSD840AfCUibOp8p0ratODUdnLfAgwaxNdCpfyTCLsQiaiaW3ibibDhoSSzjsQFt0/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《极限运转》",
+    "link": "https://mp.weixin.qq.com/s/spQEIw3QqJS2Qf8MpQIcOQ",
+    "author": "码上云开工",
+    "create_time": 1774452739,
+    "digest": "今天，在极限上运转",
+    "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/gUlhQ4UViaqKGbodA23eFpx7GPicES4QlicddNIs2RAPicq1R2rUm2jGvEyOoAn4EtYBPbDhXHLW1mXXxO0n4M346iaaMnDHO9NvmOM2TalI6W20/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《数据飞轮》",
+    "link": "https://mp.weixin.qq.com/s/p5lBFfQsipoLWlVWuHQGZw",
+    "author": "ALL2006",
+    "create_time": 1774363179,
+    "digest": "技术问题好解决，格式问题才是真正的体力活",
+    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/gUlhQ4UViaqJquOkHLw6ZnAVibhpiaspywibe5MuW1wdWvXGXiaicoNREeoHzMykrHz5BaxntEs2g7M6X7tpwmuuT1xd8T2lhI3ribomianpmjsClM4/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《构建无感知的知识闭环：从Hook机制到全流程自动化》",
+    "link": "https://mp.weixin.qq.com/s/26_YbjrW8hl_RkU0n3EcPA",
+    "author": "ALL2006",
+    "create_time": 1774314666,
+    "digest": "在当今这个AI辅助编程的时代，我们的工作方式正在发生根本性的转变。作为开发者，我们每天产生大量的代码片段、架构思考、甚至是商业计划文档。",
+    "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/gUlhQ4UViaqJ4Rto7OS8soucdISjc9RaSoTRIAQOhEcoyfiaL1Iau0P6cpaOyUphqhxD1wUoRDiaB7K2PxGyT88oMtxJVNFhQSI0l6jibe0vrp8/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《连通》",
+    "link": "https://mp.weixin.qq.com/s/HI0uwGZz1dwxWA7xkVSOiw",
+    "author": "ALL2006",
+    "create_time": 1774277322,
+    "digest": "从捕获到发布，一个闭环完成了",
+    "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/gUlhQ4UViaqKs0EkkMKPxdZDfwdVu2NpBtHbgJjh2x9K0MOXmmrrcHIUs0wsRiaN8DoicMTom3jRGeqIKU0ibes63FUiberoplDdx9xvvwltfkns/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《无感知的沉淀》",
+    "link": "https://mp.weixin.qq.com/s/hvrFabiEb0AMfxD2KPScXg",
+    "author": "ALL2006",
+    "create_time": 1774188367,
+    "digest": "每一篇，都是我在和AI对话的过程中，无感知生成的。没有刻意去写，但文章自然沉淀。",
+    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/gUlhQ4UViaqIKk3zaGozNhPAw3YqbP04tcdN7UibcUU6npOEgb04AeicvWT6SkkHousBDl8GqavwmSB3klXa2l5bCKIemiaoTqSx3CGDkWODIt0/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《行车记录仪》",
+    "link": "https://mp.weixin.qq.com/s/yjy1NpZMHu29Q5P9QNo5Ow",
+    "author": "ALL2006",
+    "create_time": 1774104262,
+    "digest": "有些里程碑，值得被记住。",
+    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/gUlhQ4UViaqLChUCkVSRVsXO2ic7reficnia2IwubvwzfYS0sicedMI1lvewGICHrhqbKJ5VsDxQIdmgcBWBVvv9GQuiaA6h3Zc92XSHUfGcPhUwM/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《开源与连接》",
+    "link": "https://mp.weixin.qq.com/s/1yaCChjapHsXoIeRt6ZCRw",
+    "author": "ALL2006",
+    "create_time": 1774017402,
+    "digest": "当代码遇见传统，会碰撞出不一样的火花",
+    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/gUlhQ4UViaqLuSp3P2RqrbjftOU7gfQGOEPlfPZq3FHkSu5IS6oqWMy0HHbvnMs8R8dHKwXIfSic5w9bpbibYz2GLBExxdjvAOBvrHfSyWEVpQ/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《麻木中的光》",
+    "link": "https://mp.weixin.qq.com/s/c22PfiNFbg7bBPHWdxBVaw",
+    "author": "ALL2006",
+    "create_time": 1773930677,
+    "digest": "麻木是身体在告诉你：该休息一下了",
+    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/gUlhQ4UViaqJJcqCIXbibSvUG2BPRLUdWMcjEG3cyh3AXCK0cnbNOHJ2ZwLYZAIXRs87uia4rVMt4SD8IZ8AxfAsXrdzogdZc9BFSFCBnIrEnM/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《黄昏转瞬即逝》",
+    "link": "https://mp.weixin.qq.com/s/sXr5PkK5aDfYnDglNVKesw",
+    "author": "码上云开工",
+    "create_time": 1773844254,
+    "digest": "命不是躺平的理由，是接受结果的心态",
+    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/gUlhQ4UViaqIwzuCA2rpKqzU9hm5y2vBIalIjic6MWU1L3lAia2njTRtVicIBVNmBNBPRpJ7MaPsicSejibIFhQoNeicyX77y3ro4KR1gjgKndOAqU/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《人各有命》",
+    "link": "https://mp.weixin.qq.com/s/MJK2zr9etZxeGxkIatgt3w",
+    "author": "ALL2006",
+    "create_time": 1773757255,
+    "digest": "人是为了活着本身而活着的。不是为了追赶浪潮，不是为了成为别人，是为了活出自己的命。",
+    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/gUlhQ4UViaqJ27woNaicVGpbbCDXQwIfv10Ysm1NShNWKibTAic10mB1mje8PibYxxssCeaAt7fNn0WdJVQX5icYNXP0bbnJuMSn7whY8IbOKxJD4/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《充实而繁忙的一天》",
+    "link": "https://mp.weixin.qq.com/s/GFFgjpUynR5xdRzXYph6lA",
+    "author": "ALL2006",
+    "create_time": 1773669844,
+    "digest": "清晨的空气很清新，跑起来的时候，感觉自己还活着",
+    "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/gUlhQ4UViaqKEAHUicxfUXDciaR2PY0PQrAM1icw2ia7ibZM5HrTzYkCMGuUhib1IB1VTMAgy5nuZ2BhU4dGibEq9OEoiau4CRURQfyibhNjvfib9ZrFH8/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《架构狮与橘》",
+    "link": "https://mp.weixin.qq.com/s/Mx-Qw9Feq7Dtvs6nzPajlA",
+    "author": "ALL2006",
+    "create_time": 1773583977,
+    "digest": "今天下午，我和一位神秘女嘉宾去猫咖玩了三个小时",
+    "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/gUlhQ4UViaqJyb3duHJjQiajgnd6TNzLenkWx5zibXoljUzLnib2BdYXhGPKUJuicB8zNU8fOyyf1v0Zg3XAxSjoGicX42xvD7O9fVav2OWvticjyk/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《百度贴吧爬虫开发实战：从固定配置到通用交互式工具》",
+    "link": "https://mp.weixin.qq.com/s/F9MgGbdU_z65xpYVXSEiKw",
+    "author": "ALL2006",
+    "create_time": 1773455057,
+    "digest": "本文记录了开发百度贴吧爬虫的完整过程，包括遇到的反爬挑战、解决方案，以及从单一功能到通用工具的演进思路。。",
+    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/gUlhQ4UViaqJQMPOdicdiaH5hnzRibxQ38nCGuYRp4X9jXSFYBvwn8WMZlpSgIcH62INtzwut4A91ajHvricB9lsj6iaXdf9sWEKg4Aia29XvG2rEs/0?wx_fmt=jpeg"
+  },
+  {
+    "title": "《一个项目的多种可能》",
+    "link": "https://mp.weixin.qq.com/s/0jbe1AoXDvzyi1b6PdUJMg",
+    "author": "ALL2006",
+    "create_time": 1773411323,
+    "digest": "思考本身，就是学习的意义。",
+    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/gUlhQ4UViaqIEvG1hZ5h2tFeian3APkWT4492uOtcRE5bibl0icCJwZnicDP5YrtXaHAvCamL2CEibNBsFia77nJg2BpTPeQTmlmB6v6dfjbur62mw/0?wx_fmt=jpeg"
+  },
+  {
     "title": "《事事不如意的一天》",
     "link": "https://mp.weixin.qq.com/s/MC2JiEBLabq3XDgJN2FSfQ",
     "author": "ALL2006",
